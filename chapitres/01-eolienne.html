@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Énergie éolienne, Éolienne &amp; Aérodynamique — EEIA S5 (Slides 5–30)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Wind & Pistache — Mode Jour */
+      --background: #F6F3EC;
+      --surface: #FFFDF9;
+      --surface-container-low: #EFEAE0;
+      --surface-container: #E6DFD1;
+      --surface-container-high: #DDD4C3;
+
+      --on-surface: #1F2922;
+      --on-surface-variant: #4A574E;
+
+      --outline: #707D73;
+      --outline-variant: #D5CEBF;
+
+      /* Accents demandés + variantes text-safe (WCAG AA) */
+      --accent-pistache: #68A67D;
+      --accent-slate: #4A6B7C;
+      --accent-amber: #C88A2B;
+
+      --primary: #2D6A45;
+      --on-primary: #FFFDF9;
+      --primary-container: #DCEEE1;
+      --on-primary-container: #1A442B;
+
+      --secondary: #4A6B7C;
+      --secondary-container: #DCE6EB;
+      --on-secondary-container: #243944;
+
+      --tertiary: #8C5B10;
+      --tertiary-container: #F5E2C0;
+      --on-tertiary-container: #5C3A06;
+
+      --positive: #2D6A45;
+      --warning: #8C5B10;
+      --error: #B4322E;
+      --on-error: #FFFDF9;
+      --error-container: #FBE4E3;
+      --on-error-container: #6E1815;
+      --focus: #2D6A45;
+
+      /* Séries de données */
+      --data-1: #68A67D;
+      --data-2: #4A6B7C;
+      --data-3: #C88A2B;
+      --data-4: #B4322E;
+      --data-context: #B5AFA2;
+
+      /* Typographie */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.1rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.75rem;
+
+      /* Rayons & Espacements */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Mouvement */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Effets */
+      --nav-bg: rgba(246, 243, 236, 0.94);
+      --shadow-soft: 0 4px 18px rgba(31, 41, 34, 0.06);
+      --shadow-soft-hover: 0 8px 26px rgba(31, 41, 34, 0.10);
+      --border-soft: 1px solid rgba(112, 125, 115, 0.26);
+      --focus-glow: 0 0 0 3px rgba(45, 106, 69, 0.26);
+      --svg-sky-top: #E6EFEA;
+      --svg-sky-bot: #F6F3EC;
+      --svg-sea: #D2E1E8;
+      --svg-land: #E7DFCC;
+      --svg-metal: #CBD4D8;
+      --svg-metal-dark: #4A6B7C;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0F1A16;
+      --surface: #16251F;
+      --surface-container-low: #1D2F28;
+      --surface-container: #243A32;
+      --surface-container-high: #2D473D;
+
+      --on-surface: #EDF2EE;
+      --on-surface-variant: #B3C2B8;
+
+      --outline: #6B8275;
+      --outline-variant: #2D4239;
+
+      --accent-pistache: #68A67D;
+      --accent-slate: #7FA5B8;
+      --accent-amber: #C88A2B;
+
+      --primary: #68A67D;
+      --on-primary: #0B1913;
+      --primary-container: #1F4130;
+      --on-primary-container: #D7EFE0;
+
+      --secondary: #7FA5B8;
+      --secondary-container: #1E333E;
+      --on-secondary-container: #D3E6F0;
+
+      --tertiary: #E3AE57;
+      --tertiary-container: #3E2D13;
+      --on-tertiary-container: #F7DFB4;
+
+      --positive: #74C28E;
+      --warning: #E3AE57;
+      --error: #E5736E;
+      --on-error: #2B0B0A;
+      --error-container: #471A19;
+      --on-error-container: #FAD5D3;
+      --focus: #74C28E;
+
+      --data-1: #68A67D;
+      --data-2: #7FA5B8;
+      --data-3: #E3AE57;
+      --data-4: #E5736E;
+      --data-context: #475E53;
+
+      --nav-bg: rgba(15, 26, 22, 0.94);
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-soft-hover: 0 8px 28px rgba(0, 0, 0, 0.48);
+      --border-soft: 1px solid rgba(127, 165, 184, 0.22);
+      --focus-glow: 0 0 0 3px rgba(116, 194, 142, 0.32);
+      --svg-sky-top: #172721;
+      --svg-sky-bot: #12201A;
+      --svg-sea: #1B333E;
+      --svg-land: #2B2A21;
+      --svg-metal: #394F59;
+      --svg-metal-dark: #7FA5B8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Navigation fixe + Barre de progression */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--accent-pistache);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover, .nav-link.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .diag-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--accent-pistache);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .diag-badge.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--surface-container);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-pistache), var(--accent-slate), var(--accent-amber));
+      transition: width 80ms linear;
+    }
+
+    /* Mise en page principale */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: calc(74px + var(--space-xl)) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Boutons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      border: var(--border-soft);
+      background: var(--surface);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-low); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); color: var(--on-primary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--accent-pistache);
+    }
+
+    /* En-tête éditorial */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0;
+      max-width: 24ch;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .lede {
+      font-size: 1.125rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Bandeau d'avancement des slides (signature Canopy) */
+    .slide-strip {
+      background: var(--surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
+    .slide-cells {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .slide-cell {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .slide-cell.is-ch2 { background: var(--primary-container); color: var(--on-primary-container); }
+    .slide-cell.is-ch3 { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .slide-cell.is-ch4 { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+
+    /* Cartes & Grilles */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: 88px;
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--accent-pistache);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: 0.25rem;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .stat-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mise en page des 7 schémas SVG interactifs + panneau explicatif adjacent */
+    .interactive-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      background: var(--surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      align-items: start;
+    }
+    .svg-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-frame {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .explain-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--accent-pistache);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explain-panel.is-slate { border-left-color: var(--accent-slate); }
+    .explain-panel.is-amber { border-left-color: var(--accent-amber); }
+    .explain-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .explain-panel p { margin: 0; font-size: 0.96rem; }
+
+    /* Contrôles curseurs */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .control-group {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 28px;
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+
+    /* Styles SVG partagés (zéro hex inline) */
+    .svg-hit { cursor: pointer; transition: opacity var(--dur-micro) var(--ease-out); }
+    .svg-hit:hover, .svg-hit:focus-visible { opacity: 0.86; }
+    .svg-hit.is-selected { filter: drop-shadow(0 0 5px var(--accent-amber)); }
+    .svg-txt { font-family: var(--font-body); fill: var(--on-surface); font-size: 12px; }
+    .svg-mono { font-family: var(--font-label); fill: var(--on-surface); font-size: 11px; }
+    .svg-muted { font-family: var(--font-label); fill: var(--on-surface-variant); font-size: 10px; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-axis { stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-curve-pistache { stroke: var(--accent-pistache); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .svg-curve-slate { stroke: var(--accent-slate); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .svg-curve-amber { stroke: var(--accent-amber); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .svg-fill-pistache { fill: var(--accent-pistache); }
+    .svg-fill-slate { fill: var(--accent-slate); }
+    .svg-fill-amber { fill: var(--accent-amber); }
+    .svg-fill-surface { fill: var(--surface); stroke: var(--outline); stroke-width: 1.2; }
+
+    /* Formules & Démonstrations dépliables */
+    .formula-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      overflow-x: auto;
+      text-align: center;
+    }
+    details.proof-box {
+      background: var(--surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+    details.proof-box summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      color: var(--primary);
+    }
+    details.proof-box summary::-webkit-details-marker { display: none; }
+    .proof-steps {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .proof-step {
+      display: grid;
+      gap: 0.35rem;
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--accent-slate);
+    }
+    .proof-step-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Tableaux */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Évaluation : QCM & Examens */
+    .quiz-list { display: grid; gap: var(--space-md); }
+    .q-card {
+      background: var(--surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .q-options {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .q-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      padding: 0.65rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-opt:hover { background: var(--surface-container); }
+    .q-opt.is-chosen {
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 700;
+    }
+    .q-opt.is-correct {
+      border-color: var(--positive);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .q-opt.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .q-feedback {
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+    }
+    .q-feedback.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--positive);
+    }
+    .q-feedback.is-ko {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left-color: var(--error);
+    }
+    .exam-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+    }
+    .calc-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+      display: inline-block;
+    }
+    .pill-tag.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill-tag.is-slate {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .diag-drawer {
+      background: var(--surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: none;
+    }
+    .diag-drawer.is-open { display: block; }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .interactive-lab { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .page-grid { padding: calc(64px + var(--space-lg)) var(--space-md) var(--space-xl); }
+      .interactive-lab { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation fixe + barre de progression -->
+  <nav class="top-nav" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span>EEIA S5 · Éolien</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#ch2">Ch. II Vent</a>
+        <a class="nav-link" href="#ch3">Ch. III Éolienne &amp; Betz</a>
+        <a class="nav-link" href="#ch4">Ch. IV Aérodynamique</a>
+        <a class="nav-link" href="#exo300">Exo 300 kW</a>
+        <a class="nav-link" href="#eval">QCM &amp; Examens</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="diag-badge" class="diag-badge" onclick="toggleDiagDrawer()" aria-expanded="false">
+          <span id="diag-badge-text">Vérif SVG…</span>
+        </button>
+        <button type="button" id="theme-toggle" class="btn btn-sm" onclick="toggleTheme()" aria-label="Basculer le thème jour/nuit">
+          <span id="theme-label">Mode Nuit</span>
+        </button>
+        <button type="button" id="reset-btn" class="btn btn-sm btn-secondary" onclick="handleReset(this)">
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <div id="diag-drawer" class="diag-drawer" role="region" aria-label="Auto-diagnostic des 7 schémas SVG">
+      <strong>Auto-diagnostic des animations et schémas SVG :</strong>
+      <div id="diag-details" style="margin-top: var(--space-sm); font-family: var(--font-label); font-size: var(--label-size);"></div>
+    </div>
+
+    <!-- En-tête -->
+    <header class="hero">
+      <p class="kicker">EEIA S5 · Cours Énergie Renouvelable · Slides 5 à 30</p>
+      <h1>De l'énergie du vent à l'aérodynamique des éoliennes</h1>
+      <p class="lede">
+        Guide de révision complet des chapitres II, III et IV : physique du vent, loi cubique, architecture d'une nacelle, limite théorique de Betz ($16/27 \approx 59{,}3\%$), courbes de puissance et dimensionnement d'un aérogénérateur de $300\,\text{kW}$.
+      </p>
+
+      <div class="slide-strip" aria-label="Repères des diapositives">
+        <span class="stat-label">Parcours Slides 5–30</span>
+        <div class="slide-cells">
+          <a class="slide-cell is-ch2" href="#ch2">S05–06 Vent</a>
+          <a class="slide-cell is-ch2" href="#rotor-sec">S07–08 Rotor</a>
+          <a class="slide-cell is-ch2" href="#cubic-sec">S09–10 Loi $v^3$</a>
+          <a class="slide-cell is-ch3" href="#ch3">S11–12 Nacelle</a>
+          <a class="slide-cell is-ch3" href="#adwen-sec">S13–14 ADWEN 8 MW</a>
+          <a class="slide-cell is-ch3" href="#chain-sec">S15–16 Chaîne</a>
+          <a class="slide-cell is-ch3" href="#betz-sec">S17–21 Betz</a>
+          <a class="slide-cell is-ch4" href="#ch4">S22–26 Zones &amp; $\lambda$</a>
+          <a class="slide-cell is-ch4" href="#exo300">S27–30 Exo 300 kW</a>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="stat-card">
+          <span class="stat-label">Puissance du vent</span>
+          <span class="stat-value">$\frac{1}{2}\rho S v^3$</span>
+          <span class="stat-note">Doubler le vent ($2v$) multiplie la puissance par $8$.</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Limite de Betz</span>
+          <span class="stat-value">$59{,}3\,\%$</span>
+          <span class="stat-note">$C_{p,\max} = 16/27$ atteint pour $V_2/V_1 = 1/3$.</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Référence offshore</span>
+          <span class="stat-value">8 MW</span>
+          <span class="stat-note">ADWEN : $H = 210\,\text{m}$, $D = 180\,\text{m}$, $8{,}5\,\text{tr/min}$.</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Exercice 300 kW</span>
+          <span class="stat-value">$\lambda \approx 4{,}50$</span>
+          <span class="stat-note">Turbine rapide, $\eta \approx 29{,}0\%$, $N = 1\,505\,\text{tr/min}$.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE II : ÉNERGIE ÉOLIENNE (Slides 5–10)                          -->
+    <!-- ===================================================================== -->
+    <section id="ch2" class="section-block">
+      <div class="section-head">
+        <p class="kicker">Chapitre II · Slides 5 à 10</p>
+        <h2>Origine du vent, surface balayée et loi cubique de la puissance</h2>
+        <p>Le vent est une manifestation indirecte de l'énergie solaire : l'inégalité d'échauffement de l'atmosphère crée des gradients de pression qui mettent les masses d'air en mouvement.</p>
+      </div>
+
+      <!-- SCHÉMA SVG 1 : Formation du vent (Slide 6) -->
+      <div class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">1. Formation du vent (Slide 6)</h3>
+            <span class="pill-tag is-slate">Cliquez ou survolez les zones</span>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-wind-formation" viewBox="0 0 600 320" role="img" aria-label="Schéma animé de la formation du vent par différence de pression thermique">
+              <defs>
+                <linearGradient id="skyGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--svg-sky-top)"/>
+                  <stop offset="100%" stop-color="var(--svg-sky-bot)"/>
+                </linearGradient>
+                <marker id="arr-pistache" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" class="svg-fill-pistache"/>
+                </marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" class="svg-fill-amber"/>
+                </marker>
+                <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" class="svg-fill-slate"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="600" height="320" fill="url(#skyGrad1)"/>
+
+              <!-- Sol chaud / Mer fraîche -->
+              <rect x="0" y="255" width="300" height="65" fill="var(--svg-sea)"/>
+              <rect x="300" y="255" width="300" height="65" fill="var(--svg-land)"/>
+              <line x1="0" y1="255" x2="600" y2="255" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Zone 1 : Soleil & Rayonnement -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Rayonnement solaire" data-svg="1" data-part="sun">
+                <circle cx="485" cy="58" r="28" fill="var(--accent-amber)"/>
+                <g stroke="var(--accent-amber)" stroke-width="2.5" stroke-dasharray="6 4">
+                  <line x1="455" y1="88" x2="385" y2="242"/>
+                  <line x1="480" y1="92" x2="450" y2="242"/>
+                  <line x1="510" y1="88" x2="525" y2="242"/>
+                </g>
+                <text x="485" y="18" text-anchor="middle" class="svg-mono">Rayonnement solaire</text>
+              </g>
+
+              <!-- Zone 2 : Zone froide Haute Pression -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Zone fraîche haute pression" data-svg="1" data-part="cold">
+                <rect x="35" y="175" width="140" height="68" rx="8" class="svg-fill-surface" opacity="0.88"/>
+                <text x="105" y="198" text-anchor="middle" class="svg-mono" style="fill: var(--secondary); font-weight: 700;">H · Haute Pression</text>
+                <text x="105" y="216" text-anchor="middle" class="svg-txt">Air frais &amp; dense</text>
+                <text x="105" y="233" text-anchor="middle" class="svg-muted">Mer / hautes latitudes</text>
+                <path d="M105,85 L105,165" stroke="var(--accent-slate)" stroke-width="3" marker-end="url(#arr-slate)"/>
+              </g>
+
+              <!-- Zone 3 : Zone chaude Basse Pression -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Zone chaude basse pression" data-svg="1" data-part="hot">
+                <rect x="365" y="175" width="175" height="68" rx="8" class="svg-fill-surface" opacity="0.88"/>
+                <text x="452" y="198" text-anchor="middle" class="svg-mono" style="fill: var(--tertiary); font-weight: 700;">L · Basse Pression</text>
+                <text x="452" y="216" text-anchor="middle" class="svg-txt">Air réchauffé ascendant</text>
+                <text x="452" y="233" text-anchor="middle" class="svg-muted">Terre / équateur</text>
+                <path d="M350,245 L350,100" stroke="var(--accent-amber)" stroke-width="3" marker-end="url(#arr-amber)"/>
+              </g>
+
+              <!-- Zone 4 : Flux d'air animé H -> L -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Gradient de pression et vent" data-svg="1" data-part="wind">
+                <path d="M185,220 L338,220" stroke="var(--accent-pistache)" stroke-width="4" marker-end="url(#arr-pistache)"/>
+                <path d="M340,78 L115,78" stroke="var(--accent-slate)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-slate)"/>
+                <text x="262" y="208" text-anchor="middle" class="svg-mono" style="fill: var(--primary); font-weight: 700;">VENT (H → L)</text>
+                <text x="230" y="66" text-anchor="middle" class="svg-muted">Boucle de retour en altitude</text>
+                <g id="wind-particles"></g>
+              </g>
+
+              <text x="150" y="288" text-anchor="middle" class="svg-txt">Zone refroidie (T faible)</text>
+              <text x="450" y="288" text-anchor="middle" class="svg-txt">Zone chauffée (T élevée)</text>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel" id="explain-svg-1" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-1">Vue d'ensemble · Slide 6</span>
+          <h3 id="title-svg-1">Pourquoi le vent souffle-t-il ?</h3>
+          <p id="body-svg-1">Le rayonnement solaire chauffe inégalement la surface terrestre (selon la latitude, l'alternance terre/mer et le relief). L'air chaud se dilate, devient moins dense et s'élève (dépression L), tandis que l'air froid redescend (anticyclone H). L'air s'écoule alors des hautes pressions vers les basses pressions : c'est le vent.</p>
+        </aside>
+      </div>
+
+      <!-- SCHÉMA SVG 2 : Disque rotor & surface balayée (Slides 7–8) -->
+      <div id="rotor-sec" class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">2. Disque rotor &amp; surface balayée (Slides 7–8)</h3>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-sm" onclick="setRotorPreset(28)">Exo 28 m</button>
+              <button type="button" class="btn btn-sm" onclick="setRotorPreset(180)">ADWEN 180 m</button>
+            </div>
+          </div>
+          <div class="controls-bar">
+            <div class="control-group">
+              <label class="control-label" for="slider-D">
+                <span>Diamètre du rotor $D$</span>
+                <span class="control-val" id="val-D">28 m</span>
+              </label>
+              <input type="range" id="slider-D" min="10" max="180" step="2" value="28" oninput="updateRotorControls(this.value)">
+            </div>
+            <div class="control-group">
+              <span class="control-label"><span>Rayon $R = D/2$</span><span class="control-val" id="val-R">14,0 m</span></span>
+              <span class="control-label"><span>Surface $A = \pi R^2$</span><span class="control-val" id="val-A">615,8 m²</span></span>
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-rotor-disk" viewBox="0 0 560 320" role="img" aria-label="Rotor à trois pales tournant autour de son moyeu et surface balayée">
+              <rect x="0" y="0" width="560" height="320" fill="var(--svg-sky-bot)"/>
+              <!-- Mât et sol -->
+              <line x1="60" y1="296" x2="500" y2="296" stroke="var(--outline)" stroke-width="2"/>
+              <path d="M210,296 L216,150 L224,150 L230,296 Z" fill="var(--svg-metal)" stroke="var(--outline)" stroke-width="1.2"/>
+
+              <!-- Surface balayée dynamique -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Surface balayée A = pi R carré" data-svg="2" data-part="disk">
+                <circle id="swept-circle" cx="220" cy="150" r="95" fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--accent-pistache)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              </g>
+
+              <!-- Rayon R -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Rayon R du rotor" data-svg="2" data-part="radius">
+                <line id="radius-line" x1="220" y1="150" x2="315" y2="150" stroke="var(--accent-amber)" stroke-width="2.5"/>
+                <text id="radius-label" x="268" y="142" text-anchor="middle" class="svg-mono" style="fill: var(--tertiary); font-weight: 700;">R = 14 m</text>
+              </g>
+
+              <!-- Rotor centré en (220, 150) -->
+              <g id="rotor-group" transform="translate(220,150) rotate(0)" class="svg-hit" tabindex="0" role="button" aria-label="Rotor à 3 pales" data-svg="2" data-part="blades">
+                <g transform="rotate(0)">
+                  <path d="M-5,-8 L-3,-88 Q0,-96 4,-88 L6,-8 Z" class="svg-fill-surface" stroke="var(--accent-slate)" stroke-width="1.5"/>
+                </g>
+                <g transform="rotate(120)">
+                  <path d="M-5,-8 L-3,-88 Q0,-96 4,-88 L6,-8 Z" class="svg-fill-surface" stroke="var(--accent-slate)" stroke-width="1.5"/>
+                </g>
+                <g transform="rotate(240)">
+                  <path d="M-5,-8 L-3,-88 Q0,-96 4,-88 L6,-8 Z" class="svg-fill-surface" stroke="var(--accent-slate)" stroke-width="1.5"/>
+                </g>
+                <circle cx="0" cy="0" r="11" fill="var(--accent-slate)"/>
+                <circle cx="0" cy="0" r="4" fill="var(--accent-amber)"/>
+              </g>
+
+              <!-- Encadré métriques temps réel -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Formule de puissance" data-svg="2" data-part="power">
+                <rect x="355" y="40" width="185" height="190" rx="10" class="svg-fill-surface"/>
+                <text x="370" y="68" class="svg-muted">DISQUE BALAYÉ</text>
+                <text x="370" y="90" class="svg-mono" id="svg-rotor-d" style="font-size: 13px; font-weight: 700;">D = 28 m</text>
+                <text x="370" y="114" class="svg-mono" id="svg-rotor-a" style="font-size: 13px; fill: var(--primary); font-weight: 700;">A = 615,8 m²</text>
+                <line x1="370" y1="130" x2="525" y2="130" stroke="var(--outline-variant)"/>
+                <text x="370" y="152" class="svg-muted">À v = 10 m/s (ρ = 1,225)</text>
+                <text x="370" y="175" class="svg-mono" id="svg-rotor-p" style="font-size: 13px; fill: var(--tertiary); font-weight: 700;">P_vent = 377,2 kW</text>
+                <text x="370" y="205" class="svg-muted">A croît comme D²</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel" id="explain-svg-2" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-2">Géométrie · Slides 7–8</span>
+          <h3 id="title-svg-2">La surface balayée $A = \pi R^2$</h3>
+          <p id="body-svg-2">L'éolienne capte l'énergie cinétique de l'air traversant le disque balayé par ses pales. Doubler le diamètre $D$ quadruple la surface $A = \pi R^2 = \frac{\pi D^2}{4}$ et donc quadruple la puissance disponible du vent.</p>
+        </aside>
+      </div>
+
+      <!-- Formules & Démonstration Ec -> P_vent -->
+      <div class="card">
+        <h3>Formules fondamentales de l'énergie éolienne</h3>
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <div class="formula-box">$$E_c = \frac{1}{2} m v^2$$</div>
+          <div class="formula-box">$$A = \pi R^2 = \frac{\pi D^2}{4}$$</div>
+          <div class="formula-box">$$P_{\text{vent}} = \frac{1}{2} \rho S v^3 \quad (\rho = 1{,}225\,\text{kg/m}^3)$$</div>
+        </div>
+        <details class="proof-box" style="margin-top: var(--space-md);" data-proof="p-vent">
+          <summary><span>Démonstration étape par étape : passer de $E_c$ à $P_{\text{vent}} = \frac{1}{2}\rho S v^3$</span><span>Déplier ▾</span></summary>
+          <div class="proof-steps">
+            <div class="proof-step">
+              <span class="proof-step-title">Étape 1 · Masse d'air traversant le rotor pendant $dt$</span>
+              <p>Un cylindre d'air de section $S$ (ou $A$) avançant à la vitesse $v$ parcourt une longueur $dx = v\,dt$. Son volume vaut $dV = S\,v\,dt$, donc sa masse vaut $dm = \rho\,S\,v\,dt$, soit un débit massique $\dot{m} = \frac{dm}{dt} = \rho S v$.</p>
+            </div>
+            <div class="proof-step">
+              <span class="proof-step-title">Étape 2 · Énergie cinétique élémentaire $dE_c$</span>
+              <p>L'énergie cinétique contenue dans cette tranche d'air est $dE_c = \frac{1}{2}\,dm\,v^2 = \frac{1}{2}(\rho S v\,dt) v^2 = \frac{1}{2}\rho S v^3\,dt$.</p>
+            </div>
+            <div class="proof-step">
+              <span class="proof-step-title">Étape 3 · Puissance disponible du vent</span>
+              <p>En dérivant par rapport au temps : $P_{\text{vent}} = \frac{dE_c}{dt} = \frac{1}{2}\rho S v^3$. Avec $\rho = 1{,}225\,\text{kg/m}^3$ (air sec à $15\,^\circ\text{C}$, $1\,\text{atm}$).</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- SCHÉMA SVG 3 : Courbe cubique P(v) (Slides 9–10) -->
+      <div id="cubic-sec" class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">3. Loi cubique $P(v)$ : effet de $2v \implies 8P$ (Slides 9–10)</h3>
+            <span class="pill-tag">$(2v)^3 = 8 v^3$</span>
+          </div>
+          <div class="controls-bar">
+            <div class="control-group">
+              <label class="control-label" for="slider-v-cubic">
+                <span>Vitesse de référence $v$</span>
+                <span class="control-val" id="val-v-cubic">5,0 m/s</span>
+              </label>
+              <input type="range" id="slider-v-cubic" min="2" max="12" step="0.5" value="5" oninput="updateCubicGraph(this.value)">
+            </div>
+            <div class="control-group">
+              <span class="control-label"><span>À $v$ (pour $S=1\,\text{m}^2$)</span><span class="control-val" id="val-p1-cubic">76,6 W/m²</span></span>
+              <span class="control-label"><span>À $2v$ (vitesse doublée)</span><span class="control-val" id="val-p2-cubic">612,5 W/m² (×8)</span></span>
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-cubic-curve" viewBox="0 0 560 300" role="img" aria-label="Courbe cubique de la densité de puissance du vent en fonction de la vitesse">
+              <rect x="0" y="0" width="560" height="300" fill="var(--svg-sky-bot)"/>
+              <!-- Grille horizontale -->
+              <g id="cubic-grid"></g>
+              <!-- Axes -->
+              <line x1="65" y1="250" x2="525" y2="250" class="svg-axis"/>
+              <line x1="65" y1="25" x2="65" y2="250" class="svg-axis"/>
+              <text x="295" y="286" text-anchor="middle" class="svg-mono">Vitesse du vent v (m/s)</text>
+              <text x="18" y="138" text-anchor="middle" transform="rotate(-90 18 138)" class="svg-mono">Densité P/S (W/m²)</text>
+
+              <!-- Courbe P(v) -->
+              <path id="cubic-path" d="" class="svg-curve-pistache"/>
+
+              <!-- Repères v et 2v -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Point à vitesse v" data-svg="3" data-part="v1">
+                <line id="cubic-v1-vx" x1="160" y1="250" x2="160" y2="240" stroke="var(--accent-slate)" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <line id="cubic-v1-hy" x1="65" y1="240" x2="160" y2="240" stroke="var(--accent-slate)" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <circle id="cubic-dot1" cx="160" cy="240" r="6" class="svg-fill-slate"/>
+                <text id="cubic-lbl1" x="160" y="228" text-anchor="middle" class="svg-mono" style="fill: var(--secondary); font-weight: 700;">v</text>
+              </g>
+
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Point à vitesse doublée 2v donnant 8P" data-svg="3" data-part="v2">
+                <line id="cubic-v2-vx" x1="255" y1="250" x2="255" y2="170" stroke="var(--accent-amber)" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <line id="cubic-v2-hy" x1="65" y1="170" x2="255" y2="170" stroke="var(--accent-amber)" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <circle id="cubic-dot2" cx="255" cy="170" r="7" class="svg-fill-amber"/>
+                <text id="cubic-lbl2" x="265" y="158" class="svg-mono" style="fill: var(--tertiary); font-weight: 700;">2v ⇒ 8P</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel is-amber" id="explain-svg-3" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-3">Sensibilité cubique · Slides 9–10</span>
+          <h3 id="title-svg-3">Pourquoi le choix du site est crucial</h3>
+          <p id="body-svg-3">La puissance évoluant comme $v^3$, une faible variation de vitesse change radicalement le gisement éolien. Passer de $5\,\text{m/s}$ à $10\,\text{m/s}$ fait passer la densité surfacique de $76{,}6\,\text{W/m}^2$ à $612{,}5\,\text{W/m}^2$, soit exactement $8$ fois plus d'énergie.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE III : ÉOLIENNE, ADWEN, CHAÎNE & BETZ (Slides 11–21)          -->
+    <!-- ===================================================================== -->
+    <section id="ch3" class="section-block">
+      <div class="section-head">
+        <p class="kicker">Chapitre III · Slides 11 à 21</p>
+        <h2>Architecture de l'éolienne, chaîne de conversion et limite de Betz</h2>
+        <p>Analyse mécanique de la nacelle, échelles de puissance et démonstration du plafond théorique de Betz ($16/27$).</p>
+      </div>
+
+      <!-- SCHÉMA SVG 4 : Éolienne & vue éclatée nacelle (Slides 11–12) -->
+      <div class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">4. Éolienne &amp; vue éclatée de la nacelle (Slides 11–12)</h3>
+            <button type="button" id="btn-explode" class="btn btn-sm btn-primary" onclick="toggleExplodedView()">
+              Activer vue éclatée
+            </button>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-nacelle-exploded" viewBox="0 0 600 340" role="img" aria-label="Vue éclatée interactive d'une éolienne et des organes internes de sa nacelle">
+              <rect x="0" y="0" width="600" height="340" fill="var(--svg-sky-bot)"/>
+              <line x1="20" y1="305" x2="580" y2="305" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Fondation -->
+              <g id="nac-fondation" class="svg-hit" tabindex="0" role="button" aria-label="Fondation en béton armé" data-svg="4" data-part="fondation">
+                <rect x="200" y="305" width="90" height="24" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="245" y="321" text-anchor="middle" class="svg-mono">Fondation</text>
+              </g>
+
+              <!-- Mât -->
+              <g id="nac-mat" class="svg-hit" tabindex="0" role="button" aria-label="Mât tubulaire" data-svg="4" data-part="mat">
+                <path d="M225,305 L233,142 L257,142 L265,305 Z" fill="var(--svg-metal)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="245" y="232" text-anchor="middle" class="svg-mono">Mât</text>
+              </g>
+
+              <!-- Transformateur (en pied de mât / intégré) -->
+              <g id="nac-transfo" class="svg-hit" tabindex="0" role="button" aria-label="Transformateur élévateur" data-svg="4" data-part="transfo">
+                <rect x="285" y="262" width="62" height="43" rx="5" fill="var(--tertiary-container)" stroke="var(--accent-amber)" stroke-width="1.8"/>
+                <text x="316" y="281" text-anchor="middle" class="svg-mono" style="font-weight:700;">Transfo</text>
+                <text x="316" y="295" text-anchor="middle" class="svg-muted">HTA / HTB</text>
+              </g>
+
+              <!-- Enveloppe Nacelle (arrière-plan) -->
+              <rect id="nac-shell" x="205" y="72" width="275" height="62" rx="14" fill="var(--surface)" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+              <!-- Moteur d'orientation (Yaw) -->
+              <g id="nac-yaw" class="svg-hit" tabindex="0" role="button" aria-label="Moteur d'orientation" data-svg="4" data-part="yaw">
+                <rect x="228" y="128" width="34" height="14" rx="3" fill="var(--accent-slate)"/>
+                <circle cx="272" cy="135" r="9" fill="var(--accent-amber)"/>
+                <text x="275" y="162" class="svg-muted">Orientation (Yaw)</text>
+              </g>
+
+              <!-- Pale -->
+              <g id="nac-pale" class="svg-hit" tabindex="0" role="button" aria-label="Pale aérodynamique" data-svg="4" data-part="pale">
+                <path d="M136,88 L122,18 Q128,12 135,18 L152,88 Z" fill="var(--primary-container)" stroke="var(--accent-pistache)" stroke-width="2"/>
+                <path d="M136,118 L125,212 Q132,218 139,212 L152,118 Z" fill="var(--primary-container)" stroke="var(--accent-pistache)" stroke-width="2"/>
+                <text x="95" y="45" class="svg-mono" style="fill: var(--primary); font-weight: 700;">Pale</text>
+              </g>
+
+              <!-- Moyeu -->
+              <g id="nac-moyeu" class="svg-hit" tabindex="0" role="button" aria-label="Moyeu du rotor" data-svg="4" data-part="moyeu">
+                <path d="M105,103 C105,82 145,80 158,86 L158,120 C145,126 105,124 105,103 Z" fill="var(--accent-slate)" stroke="var(--on-surface)" stroke-width="1.2"/>
+                <text x="88" y="142" class="svg-mono">Moyeu</text>
+              </g>
+
+              <!-- Arbre lent + Frein à disque -->
+              <g id="nac-frein" class="svg-hit" tabindex="0" role="button" aria-label="Frein à disque" data-svg="4" data-part="frein">
+                <rect x="158" y="99" width="70" height="8" fill="var(--outline)"/>
+                <ellipse cx="222" cy="103" rx="6" ry="18" fill="var(--error)" stroke="var(--on-surface)" stroke-width="1"/>
+                <text x="200" y="64" text-anchor="middle" class="svg-mono" style="fill: var(--error);">Frein à disque</text>
+              </g>
+
+              <!-- Multiplicateur -->
+              <g id="nac-multi" class="svg-hit" tabindex="0" role="button" aria-label="Multiplicateur de vitesse" data-svg="4" data-part="multi">
+                <rect x="242" y="82" width="76" height="42" rx="6" fill="var(--secondary-container)" stroke="var(--accent-slate)" stroke-width="2"/>
+                <circle cx="265" cy="103" r="12" fill="none" stroke="var(--accent-slate)" stroke-width="2"/>
+                <circle cx="294" cy="103" r="8" fill="none" stroke="var(--accent-amber)" stroke-width="2"/>
+                <text x="280" y="64" text-anchor="middle" class="svg-mono" style="fill: var(--secondary); font-weight:700;">Multiplicateur</text>
+              </g>
+
+              <!-- Alternateur -->
+              <g id="nac-alter" class="svg-hit" tabindex="0" role="button" aria-label="Alternateur générateur" data-svg="4" data-part="alter">
+                <rect x="318" y="99" width="38" height="7" fill="var(--outline)"/>
+                <rect x="356" y="84" width="94" height="38" rx="6" fill="var(--primary-container)" stroke="var(--accent-pistache)" stroke-width="2"/>
+                <text x="403" y="107" text-anchor="middle" class="svg-mono" style="font-weight:700;">Alternateur</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel is-slate" id="explain-svg-4" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-4">Sous-ensembles · Slides 11–12</span>
+          <h3 id="title-svg-4">9 organes clés de l'éolienne</h3>
+          <p id="body-svg-4">Activez la « vue éclatée » puis cliquez sur un composant (fondation, mât, pale, moyeu, frein à disque, multiplicateur, alternateur, moteur d'orientation, transformateur) pour afficher son rôle mécanique ou électrique.</p>
+        </aside>
+      </div>
+
+      <!-- Fiche ADWEN 8 MW + Tableau Petite/Moyenne/Grande (Slides 13–14) -->
+      <div id="adwen-sec" class="card-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: stretch;">
+        <article class="card is-leaf-highlight">
+          <p class="kicker" style="color: var(--on-primary-container);">Référence Industrielle · Slide 13</p>
+          <h3>ADWEN 8 MW Offshore</h3>
+          <p>Éolienne géante conçue pour le milieu marin, illustrant le passage aux très grandes surfaces balayées.</p>
+          <ul style="padding-left: 1.2rem; margin: var(--space-sm) 0 0 0; display: grid; gap: 0.4rem;">
+            <li><strong>Puissance nominale :</strong> $8\,\text{MW}$ ($8\,000\,\text{kW}$)</li>
+            <li><strong>Hauteur totale :</strong> $210\,\text{m}$</li>
+            <li><strong>Diamètre du rotor :</strong> $D = 180\,\text{m}$ ($A \approx 25\,447\,\text{m}^2$)</li>
+            <li><strong>Vitesse nominale rotor :</strong> $n = 8{,}5\,\text{tr/min}$</li>
+          </ul>
+        </article>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Catégorie (Slide 14)</th>
+                <th>Puissance</th>
+                <th>Diamètre $D$</th>
+                <th>Hauteur mât</th>
+                <th>Usage typique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Petite éolienne</strong></td>
+                <td>$&lt; 36\,\text{kW}$ (souvent $0{,}1$–$20\,\text{kW}$)</td>
+                <td>$1$ à $12\,\text{m}$</td>
+                <td>$10$ à $25\,\text{m}$</td>
+                <td>Site isolé, habitat, pompage, autoconsommation</td>
+              </tr>
+              <tr>
+                <td><strong>Moyenne éolienne</strong></td>
+                <td>$36\,\text{kW}$ à $1\,\text{MW}$</td>
+                <td>$15$ à $50\,\text{m}$</td>
+                <td>$25$ à $60\,\text{m}$</td>
+                <td>Exploitation agricole, PME, micro-réseau (ex : Exo $300\,\text{kW}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Grande éolienne</strong></td>
+                <td>$1\,\text{MW}$ à $10{+}\,\text{MW}$</td>
+                <td>$60$ à $180{+}\,\text{m}$</td>
+                <td>$80$ à $210\,\text{m}$</td>
+                <td>Parcs terrestres ou offshore raccordés HTB (ex : ADWEN $8\,\text{MW}$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SCHÉMA SVG 5 : Chaîne de conversion (Slides 15–16) -->
+      <div id="chain-sec" class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">5. Chaîne de conversion électromécanique (Slides 15–16)</h3>
+            <span class="pill-tag is-green">Flux animé · 7 maillons</span>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-conversion-chain" viewBox="0 0 640 210" role="img" aria-label="Chaîne de conversion énergétique en 7 étapes du vent jusqu'au réseau électrique">
+              <rect x="0" y="0" width="640" height="210" fill="var(--svg-sky-bot)"/>
+              <!-- Conduit principal -->
+              <line x1="40" y1="95" x2="600" y2="95" stroke="var(--outline-variant)" stroke-width="6" stroke-linecap="round"/>
+              <g id="chain-particles"></g>
+
+              <!-- 7 Blocs -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Vent énergie cinétique" data-svg="5" data-part="vent">
+                <rect x="14" y="64" width="76" height="62" rx="8" fill="var(--primary-container)" stroke="var(--accent-pistache)" stroke-width="1.8"/>
+                <text x="52" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Vent</text>
+                <text x="52" y="109" text-anchor="middle" class="svg-muted">Cinétique</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Turbine rotor" data-svg="5" data-part="turbine">
+                <rect x="102" y="64" width="78" height="62" rx="8" fill="var(--surface)" stroke="var(--accent-pistache)" stroke-width="1.8"/>
+                <text x="141" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Turbine</text>
+                <text x="141" y="109" text-anchor="middle" class="svg-muted">Méca lente</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Multiplicateur" data-svg="5" data-part="multi">
+                <rect x="192" y="64" width="84" height="62" rx="8" fill="var(--secondary-container)" stroke="var(--accent-slate)" stroke-width="1.8"/>
+                <text x="234" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Multipli.</text>
+                <text x="234" y="109" text-anchor="middle" class="svg-muted">N = k·n</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Générateur" data-svg="5" data-part="gen">
+                <rect x="288" y="64" width="82" height="62" rx="8" fill="var(--surface)" stroke="var(--accent-slate)" stroke-width="1.8"/>
+                <text x="329" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Générat.</text>
+                <text x="329" y="109" text-anchor="middle" class="svg-muted">Électrique</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Convertisseur" data-svg="5" data-part="conv">
+                <rect x="382" y="64" width="82" height="62" rx="8" fill="var(--tertiary-container)" stroke="var(--accent-amber)" stroke-width="1.8"/>
+                <text x="423" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Convert.</text>
+                <text x="423" y="109" text-anchor="middle" class="svg-muted">50 Hz stable</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Transformateur" data-svg="5" data-part="transfo">
+                <rect x="476" y="64" width="76" height="62" rx="8" fill="var(--surface)" stroke="var(--accent-amber)" stroke-width="1.8"/>
+                <text x="514" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Transfo</text>
+                <text x="514" y="109" text-anchor="middle" class="svg-muted">Élévateur</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Réseau électrique" data-svg="5" data-part="reseau">
+                <rect x="564" y="64" width="64" height="62" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+                <text x="596" y="92" text-anchor="middle" class="svg-mono" style="font-weight:700;">Réseau</text>
+                <text x="596" y="109" text-anchor="middle" class="svg-muted">HTA/HTB</text>
+              </g>
+
+              <text x="52" y="156" text-anchor="middle" class="svg-muted">P_vent</text>
+              <text x="141" y="156" text-anchor="middle" class="svg-muted">η_aéro ≤ 59,3%</text>
+              <text x="234" y="156" text-anchor="middle" class="svg-muted">η_méca ≈ 96%</text>
+              <text x="329" y="156" text-anchor="middle" class="svg-muted">η_élec ≈ 95%</text>
+              <text x="423" y="156" text-anchor="middle" class="svg-muted">AC-DC-AC</text>
+              <text x="514" y="156" text-anchor="middle" class="svg-muted">20 kV / HTB</text>
+              <text x="596" y="156" text-anchor="middle" class="svg-muted">P_élec</text>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel" id="explain-svg-5" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-5">Conversion · Slides 15–16</span>
+          <h3 id="title-svg-5">Du vent au réseau : rendement global $\eta$</h3>
+          <p id="body-svg-5">Chaque maillon possède son rendement propre ($\eta_{\text{global}} = \eta_{\text{aéro}} \cdot \eta_{\text{méca}} \cdot \eta_{\text{élec}}$). Cliquez sur n'importe lequel des 7 maillons pour consulter sa fonction physique exacte.</p>
+        </aside>
+      </div>
+
+      <!-- SCHÉMA SVG 6 : Tube de courant de Betz + Cp(lambda) (Slides 18–21) -->
+      <div id="betz-sec" class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">6. Tube de courant de Betz &amp; $C_p(\lambda)$ (Slides 18–21)</h3>
+            <button type="button" class="btn btn-sm" onclick="setBetzLambda(0.333)">Optimum $\lambda = 1/3$</button>
+          </div>
+          <div class="controls-bar">
+            <div class="control-group">
+              <label class="control-label" for="slider-betz">
+                <span>Rapport des vitesses $\lambda = V_2 / V_1$</span>
+                <span class="control-val" id="val-betz-lam">0,333</span>
+              </label>
+              <input type="range" id="slider-betz" min="0.05" max="0.95" step="0.01" value="0.33" oninput="updateBetzDiagram(this.value)">
+            </div>
+            <div class="control-group">
+              <span class="control-label"><span>$V_d / V_1 = (1+\lambda)/2$</span><span class="control-val" id="val-betz-vd">0,667</span></span>
+              <span class="control-label"><span>Coefficient $C_p$</span><span class="control-val" id="val-betz-cp">0,593 (59,3 %)</span></span>
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-betz-cp" viewBox="0 0 600 320" role="img" aria-label="Tube de courant élargi de Betz avec pressions et courbe du coefficient de puissance Cp">
+              <rect x="0" y="0" width="600" height="320" fill="var(--svg-sky-bot)"/>
+
+              <!-- Gauche : Tube de courant (x: 15..330) -->
+              <text x="170" y="22" text-anchor="middle" class="svg-mono" style="font-weight:700;">Tube de courant : A₁ &lt; A &lt; A₂</text>
+              <path id="betz-tube-fill" d="M35,105 Q175,85 315,60 L315,210 Q175,185 35,165 Z" fill="var(--primary-container)" fill-opacity="0.45"/>
+              <path id="betz-top-wall" d="M35,105 Q175,85 315,60" class="svg-curve-slate"/>
+              <path id="betz-bot-wall" d="M35,165 Q175,185 315,210" class="svg-curve-slate"/>
+
+              <!-- Disque capteur A -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Disque capteur et saut de pression" data-svg="6" data-part="disk">
+                <line x1="175" y1="78" x2="175" y2="192" stroke="var(--accent-pistache)" stroke-width="5" stroke-linecap="round"/>
+                <text x="175" y="70" text-anchor="middle" class="svg-mono" style="fill: var(--primary); font-weight:700;">Disque A, V_d</text>
+                <text x="150" y="132" text-anchor="end" class="svg-mono" style="fill: var(--tertiary);">p_d⁻</text>
+                <text x="200" y="132" text-anchor="start" class="svg-mono" style="fill: var(--secondary);">p_d⁺</text>
+              </g>
+
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Section amont A1 V1" data-svg="6" data-part="upstream">
+                <line x1="35" y1="105" x2="35" y2="165" stroke="var(--accent-amber)" stroke-width="2.5"/>
+                <text x="35" y="96" text-anchor="middle" class="svg-mono">A₁, V₁</text>
+                <text x="35" y="184" text-anchor="middle" class="svg-muted">p₁ = p_atm</text>
+              </g>
+
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Section aval A2 V2" data-svg="6" data-part="downstream">
+                <line id="betz-a2-line" x1="315" y1="60" x2="315" y2="210" stroke="var(--accent-slate)" stroke-width="2.5"/>
+                <text x="315" y="50" text-anchor="middle" class="svg-mono">A₂, V₂</text>
+                <text x="315" y="226" text-anchor="middle" class="svg-muted">p₂ = p_atm</text>
+              </g>
+
+              <!-- Profil de pression simplifié en bas gauche -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Saut de pression à travers le rotor" data-svg="6" data-part="pressure">
+                <path d="M35,275 L100,275 Q145,275 173,252 L177,298 Q205,275 250,275 L315,275" class="svg-curve-amber"/>
+                <line x1="35" y1="275" x2="315" y2="275" class="svg-grid"/>
+                <text x="175" y="313" text-anchor="middle" class="svg-muted">Profil de pression : saut (p_d⁻ &gt; p_d⁺) puis retour à p_atm</text>
+              </g>
+
+              <!-- Droite : Courbe Cp(lambda) (x: 365..575) -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Courbe Cp en fonction de V2 sur V1" data-svg="6" data-part="cpcurve">
+                <text x="470" y="22" text-anchor="middle" class="svg-mono" style="font-weight:700;">C_p(λ) = ½(1+λ)²(1−λ)</text>
+                <line x1="375" y1="245" x2="575" y2="245" class="svg-axis"/>
+                <line x1="375" y1="45" x2="375" y2="245" class="svg-axis"/>
+                <line x1="375" y1="67" x2="575" y2="67" class="svg-grid"/>
+                <text x="370" y="71" text-anchor="end" class="svg-muted">0,593</text>
+                <text x="475" y="264" text-anchor="middle" class="svg-muted">λ = V₂/V₁ (0 → 1)</text>
+                <path id="betz-cp-path" d="" class="svg-curve-pistache"/>
+                <circle cx="441.7" cy="67.2" r="4" fill="var(--accent-amber)"/>
+                <text x="452" y="56" class="svg-mono" style="fill: var(--tertiary); font-weight:700;">16/27 (λ=1/3)</text>
+                <circle id="betz-cp-dot" cx="441.7" cy="67.2" r="6.5" class="svg-fill-slate"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel is-amber" id="explain-svg-6" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-6">Théorie de Betz · Slides 18–21</span>
+          <h3 id="title-svg-6">Pourquoi on ne peut pas extraire 100 % du vent</h3>
+          <p id="body-svg-6">Si le rotor arrêtait totalement l'air ($V_2 = 0$), plus aucun air ne traverserait le disque ! Inversement, si $V_2 = V_1$, aucune énergie n'est prélevée. L'optimum se trouve à $V_2/V_1 = 1/3$, donnant $C_{p,\max} = 16/27 \approx 0{,}593$.</p>
+        </aside>
+      </div>
+
+      <!-- Démonstration complète de Betz dépliable -->
+      <details class="proof-box" data-proof="betz-full">
+        <summary><span>Démonstration complète de la Limite de Betz (8 étapes LaTeX)</span><span>Déplier ▾</span></summary>
+        <div class="proof-steps">
+          <div class="proof-step">
+            <span class="proof-step-title">1. Conservation de la masse (débit massique)</span>
+            <div class="formula-box">$$\dot{m} = \rho A_1 V_1 = \rho A V_d = \rho A_2 V_2$$</div>
+            <p>L'écoulement étant ralenti ($V_1 &gt; V_d &gt; V_2$), la section du tube de courant s'élargit : $A_1 &lt; A &lt; A_2$.</p>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">2. Théorème de Bernoulli en amont (1) et en aval (2)</span>
+            <div class="formula-box">$$p_1 + \frac{1}{2}\rho V_1^2 = p_d^- + \frac{1}{2}\rho V_d^2 \qquad \text{et} \qquad p_d^+ + \frac{1}{2}\rho V_d^2 = p_2 + \frac{1}{2}\rho V_2^2$$</div>
+            <p>Avec $p_d^-$ la pression juste avant le disque ($0^-$) et $p_d^+$ juste après ($0^+$).</p>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">3. Saut de pression (3) et Force sur le disque (4)</span>
+            <p>Loin en amont et loin en aval, la pression redevient atmosphérique : $p_1 = p_2 = p_{\text{atm}}$. En soustrayant les deux équations de Bernoulli, le terme $\frac{1}{2}\rho V_d^2$ s'élimine :</p>
+            <div class="formula-box">$$p_d^- - p_d^+ = \frac{1}{2}\rho\left(V_1^2 - V_2^2\right) \implies F = (p_d^- - p_d^+) A = \frac{1}{2}\rho A \left(V_1^2 - V_2^2\right)$$</div>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">4. Théorème de la quantité de mouvement (5) &amp; vitesse au disque (6)</span>
+            <div class="formula-box">$$F = \dot{m}(V_1 - V_2) = \rho A V_d (V_1 - V_2)$$</div>
+            <p>En égalisant (4) et (5) et en simplifiant par $\rho A (V_1 - V_2)$ :</p>
+            <div class="formula-box">$$\frac{1}{2}(V_1 + V_2) = V_d \implies V_d = \frac{V_1 + V_2}{2}$$</div>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">5. Puissance extraite $P$ et Coefficient de puissance $C_p$</span>
+            <div class="formula-box">$$P = F \cdot V_d = \frac{1}{2}\rho A (V_1^2 - V_2^2) \cdot \frac{V_1 + V_2}{2} = \frac{1}{4}\rho A (V_1 + V_2)^2 (V_1 - V_2)$$</div>
+            <p>En posant $\lambda = \frac{V_2}{V_1}$ (rapport des vitesses dans le tube) et en divisant par $P_{\text{vent}} = \frac{1}{2}\rho A V_1^3$ :</p>
+            <div class="formula-box">$$C_p = \frac{P}{P_{\text{vent}}} = \frac{1}{2}(1 + \lambda)^2(1 - \lambda)$$</div>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">6. Recherche du maximum : $dC_p/d\lambda = 0$</span>
+            <div class="formula-box">$$\frac{dC_p}{d\lambda} = \frac{1}{2}\left[2(1+\lambda)(1-\lambda) - (1+\lambda)^2\right] = \frac{1}{2}(1 - 2\lambda - 3\lambda^2) = 0$$</div>
+            <p>La factorisation donne $(1 - 3\lambda)(1 + \lambda) = 0$. Comme $\lambda \ge 0$, la seule racine physique est $\lambda = \frac{1}{3}$ :</p>
+            <div class="formula-box">$$C_{p,\max} = \frac{1}{2}\left(1 + \frac{1}{3}\right)^2\left(1 - \frac{1}{3}\right) = \frac{1}{2}\cdot\frac{16}{9}\cdot\frac{2}{3} = \frac{16}{27} \approx 0{,}593 \;(59{,}3\,\%)$$</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE IV : AÉRODYNAMIQUE & EXERCICE 300 KW (Slides 22–30)          -->
+    <!-- ===================================================================== -->
+    <section id="ch4" class="section-block">
+      <div class="section-head">
+        <p class="kicker">Chapitre IV · Slides 22 à 30</p>
+        <h2>Courbe de puissance à 4 zones, vitesse spécifique $\lambda$ et dimensionnement</h2>
+        <p>Comment une éolienne réelle régule sa puissance selon la vitesse du vent, et comment distinguer éoliennes lentes et rapides.</p>
+      </div>
+
+      <!-- SCHÉMA SVG 7 : Courbe de puissance 4 zones + curseur lambda (Slides 22–26) -->
+      <div class="interactive-lab">
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="margin:0;">7. Courbe de puissance 4 zones &amp; curseur $\lambda$ (Slides 22–26)</h3>
+            <span class="pill-tag is-green" id="lambda-type-badge">Rapide ($\lambda &gt; 3$)</span>
+          </div>
+          <div class="controls-bar">
+            <div class="control-group">
+              <label class="control-label" for="slider-v-zone">
+                <span>Vitesse du vent $V$</span>
+                <span class="control-val" id="val-v-zone">10,0 m/s</span>
+              </label>
+              <input type="range" id="slider-v-zone" min="0" max="30" step="0.5" value="10" oninput="updateZoneGraph()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="slider-tsr">
+                <span>Vitesse spécifique $\lambda = \frac{\Omega R}{V}$</span>
+                <span class="control-val" id="val-tsr">5,0</span>
+              </label>
+              <input type="range" id="slider-tsr" min="0.5" max="10" step="0.2" value="5" oninput="updateZoneGraph()">
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-power-zones" viewBox="0 0 600 310" role="img" aria-label="Courbe de puissance en 4 zones avec Vd=3 m/s, Vn=10 m/s et Vm=25 m/s">
+              <rect x="0" y="0" width="600" height="310" fill="var(--svg-sky-bot)"/>
+              <!-- Bandes des 4 zones (x: 60..560 pour V=0..30, soit 16.67 px par m/s) -->
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Zone I arrêt vent faible" data-svg="7" data-part="z1">
+                <rect x="60" y="30" width="50" height="220" fill="var(--surface-container-high)" fill-opacity="0.55"/>
+                <text x="85" y="48" text-anchor="middle" class="svg-mono" style="font-weight:700;">Zone I</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Zone II montée cubique" data-svg="7" data-part="z2">
+                <rect x="110" y="30" width="116.7" height="220" fill="var(--primary-container)" fill-opacity="0.45"/>
+                <text x="168" y="48" text-anchor="middle" class="svg-mono" style="fill: var(--primary); font-weight:700;">Zone II</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Zone III régulation à Pn" data-svg="7" data-part="z3">
+                <rect x="226.7" y="30" width="250" height="220" fill="var(--secondary-container)" fill-opacity="0.45"/>
+                <text x="351" y="48" text-anchor="middle" class="svg-mono" style="fill: var(--secondary); font-weight:700;">Zone III (P_n)</text>
+              </g>
+              <g class="svg-hit" tabindex="0" role="button" aria-label="Zone IV arrêt tempête" data-svg="7" data-part="z4">
+                <rect x="476.7" y="30" width="83.3" height="220" fill="var(--error-container)" fill-opacity="0.45"/>
+                <text x="518" y="48" text-anchor="middle" class="svg-mono" style="fill: var(--error); font-weight:700;">Zone IV</text>
+              </g>
+
+              <!-- Axes & Repères Vd, Vn, Vm -->
+              <line x1="60" y1="250" x2="565" y2="250" class="svg-axis"/>
+              <line x1="60" y1="25" x2="60" y2="250" class="svg-axis"/>
+              <line x1="110" y1="250" x2="110" y2="236" class="svg-grid"/>
+              <line x1="226.7" y1="250" x2="226.7" y2="75" class="svg-grid"/>
+              <line x1="476.7" y1="250" x2="476.7" y2="75" class="svg-grid"/>
+              <line x1="60" y1="75" x2="476.7" y2="75" class="svg-grid"/>
+
+              <!-- Courbe de puissance (Vd=3 -> 0.14 kW ; Vn=10 -> 1.81 kW ; Vm=25 -> arrêt) -->
+              <path d="M60,250 L110,250 L110,236.5 Q168,200 226.7,75 L476.7,75 L476.7,250 L560,250" class="svg-curve-pistache"/>
+
+              <!-- Labels clés -->
+              <text x="110" y="268" text-anchor="middle" class="svg-mono">V_d=3</text>
+              <text x="226.7" y="268" text-anchor="middle" class="svg-mono">V_n=10</text>
+              <text x="476.7" y="268" text-anchor="middle" class="svg-mono">V_m=25 m/s</text>
+              <text x="54" y="79" text-anchor="end" class="svg-mono">1,81 kW</text>
+              <text x="54" y="239" text-anchor="end" class="svg-muted">0,14</text>
+
+              <!-- Marqueur dynamique -->
+              <circle id="zone-dot" cx="226.7" cy="75" r="7" class="svg-fill-amber"/>
+              <text id="zone-readout" x="236" y="96" class="svg-mono" style="fill: var(--tertiary); font-weight:700;">P = 1,81 kW</text>
+            </svg>
+          </div>
+        </div>
+        <aside class="explain-panel" id="explain-svg-7" aria-live="polite">
+          <span class="explain-tag" id="tag-svg-7">Régulation · Slides 22–26</span>
+          <h3 id="title-svg-7">Zone III · Puissance nominale $P_n$</h3>
+          <p id="body-svg-7">Entre $V_n = 10\,\text{m/s}$ et $V_m = 25\,\text{m/s}$, la turbine limite sa puissance à $P_n = 1{,}81\,\text{kW}$ (par calage des pales / pitch ou décrochage aérodynamique). Avec $\lambda = 5{,}0 &gt; 3$, il s'agit d'une <strong>éolienne rapide</strong> (2 à 3 pales, meilleur $C_p$).</p>
+        </aside>
+      </div>
+
+      <!-- Formules aérodynamiques & mécaniques -->
+      <div class="card">
+        <h3>Grandeurs aérodynamiques &amp; mécaniques</h3>
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <div class="formula-box">$$\lambda = \frac{\Omega R}{V}$$<div class="stat-note" style="margin-top:0.4rem;">$\lambda &lt; 3$ : lente (couple élevé) · $\lambda &gt; 3$ : rapide ($C_p$ élevé)</div></div>
+          <div class="formula-box">$$\Gamma = \frac{1}{2} C_\Gamma \pi R^3 V^2$$<div class="stat-note" style="margin-top:0.4rem;">Couple aérodynamique ($C_p = \lambda \cdot C_\Gamma$)</div></div>
+          <div class="formula-box">$$k = \frac{N}{n} = \frac{\Omega_{\text{gén}}}{\Omega_{\text{rotor}}}$$<div class="stat-note" style="margin-top:0.4rem;">Rapport de multiplication de vitesse</div></div>
+        </div>
+      </div>
+
+      <!-- EXERCICE RÉSOLU 300 kW (Slides 27–30) -->
+      <article id="exo300" class="card">
+        <p class="kicker">Exercice d'application résolu · Slides 27 à 30</p>
+        <h2>Étude complète d'une éolienne de $300\,\text{kW}$</h2>
+        <p>
+          Une éolienne fournit une puissance électrique nominale $P_{\text{élec}} = 300\,\text{kW}$ pour un vent de vitesse $V = 14\,\text{m/s}$ ($\rho = 1{,}225\,\text{kg/m}^3$). Son rotor de diamètre $D = 28\,\text{m}$ tourne à $n = 43\,\text{tr/min}$, et son multiplicateur possède un rapport $k = 35$.
+        </p>
+
+        <div class="card-grid" style="margin: var(--space-md) 0;">
+          <div class="stat-card">
+            <span class="stat-label">Puissance du vent $P_{\text{vent}}$</span>
+            <span class="stat-value" id="exo-pvent">1 033 630,5 W</span>
+            <span class="stat-note">$\frac{1}{2}\rho (\pi R^2) V^3$</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Rendement global $\eta$</span>
+            <span class="stat-value" id="exo-eta">29,0 %</span>
+            <span class="stat-note">$P_{\text{élec}} / P_{\text{vent}}$</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Vitesse angulaire $\Omega$</span>
+            <span class="stat-value" id="exo-omega">4,503 rad/s</span>
+            <span class="stat-note">$2\pi n / 60$</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Vitesse spécifique $\lambda$</span>
+            <span class="stat-value" id="exo-lam">4,50</span>
+            <span class="stat-note">$\lambda &gt; 3 \implies$ rapide</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Vitesse générateur $N$</span>
+            <span class="stat-value" id="exo-N">1 505 tr/min</span>
+            <span class="stat-note">$N = k \cdot n = 35 \times 43$</span>
+          </div>
+        </div>
+
+        <details class="proof-box" data-proof="exo-300">
+          <summary><span>Correction détaillée étape par étape de l'exercice 300 kW</span><span>Déplier ▾</span></summary>
+          <div class="proof-steps">
+            <div class="proof-step">
+              <span class="proof-step-title">1. Calcul de la surface balayée $A$ et de $P_{\text{vent}}$</span>
+              <div class="formula-box">$$R = \frac{D}{2} = 14\,\text{m} \implies A = \pi \times 14^2 \approx 615{,}752\,\text{m}^2$$</div>
+              <div class="formula-box">$$P_{\text{vent}} = \frac{1}{2} \times 1{,}225 \times 615{,}752 \times 14^3 \approx 1\,033\,630{,}5\,\text{W}$$</div>
+            </div>
+            <div class="proof-step">
+              <span class="proof-step-title">2. Rendement global $\eta$ de l'aérogénérateur</span>
+              <div class="formula-box">$$\eta = \frac{P_{\text{élec}}}{P_{\text{vent}}} = \frac{300\,000}{1\,033\,630{,}5} \approx 0{,}2902 \approx 29{,}0\,\%$$</div>
+            </div>
+            <div class="proof-step">
+              <span class="proof-step-title">3. Vitesse angulaire $\Omega$ et vitesse spécifique $\lambda$</span>
+              <div class="formula-box">$$\Omega = \frac{2\pi n}{60} = \frac{2\pi \times 43}{60} \approx 4{,}503\,\text{rad/s}$$</div>
+              <div class="formula-box">$$\lambda = \frac{\Omega R}{V} = \frac{4{,}503 \times 14}{14} \approx 4{,}50 &gt; 3 \implies \text{Éolienne rapide}$$</div>
+            </div>
+            <div class="proof-step">
+              <span class="proof-step-title">4. Vitesse de rotation du générateur $N$</span>
+              <div class="formula-box">$$N = k \cdot n = 35 \times 43 = 1\,505\,\text{tr/min}$$</div>
+              <p>Cette valeur est très proche du synchronisme $1\,500\,\text{tr/min}$ d'un générateur asynchrone à $2$ paires de pôles sur réseau $50\,\text{Hz}$ (léger glissement négatif en fonctionnement générateur).</p>
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÉVALUATION : QCM + EXAMEN BLANC 1 + EXAMEN BLANC 2                    -->
+    <!-- ===================================================================== -->
+    <section id="eval" class="section-block">
+      <div class="section-head">
+        <p class="kicker">Auto-évaluation &amp; Préparation EEIA S5</p>
+        <h2>QCM d'entraînement et Examens Blancs</h2>
+        <p>Le QCM fournit une correction immédiate à chaque réponse. Les Examens Blancs 1 et 2 masquent toutes les corrections jusqu'à ce que vous soumettiez votre copie.</p>
+      </div>
+
+      <!-- QCM 8 questions (correction immédiate) -->
+      <div class="card">
+        <div class="exam-bar" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="margin:0;">QCM d'entraînement (8 questions · correction immédiate)</h3>
+            <span class="stat-note">Testez vos réflexes sur les chapitres II, III et IV.</span>
+          </div>
+          <span class="pill-tag is-green" id="qcm-score">Score : 0 / 8</span>
+        </div>
+        <div class="quiz-list" id="qcm-container"></div>
+      </div>
+
+      <!-- EXAMEN BLANC 1 (5 questions · correction masquée jusqu'à soumission) -->
+      <div class="card">
+        <div class="exam-bar" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="margin:0;">Examen Blanc 1 (5 questions · correction masquée)</h3>
+            <span class="stat-note">Répondez aux 5 questions puis cliquez sur « Soumettre l'examen 1 ».</span>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); align-items:center;">
+            <span class="pill-tag is-slate" id="exam1-status">En cours</span>
+            <button type="button" class="btn btn-primary btn-sm" id="exam1-submit" onclick="submitExam1()">Soumettre l'examen 1</button>
+          </div>
+        </div>
+        <div class="quiz-list" id="exam1-container"></div>
+        <div id="exam1-summary" style="margin-top: var(--space-md); font-weight: 700;"></div>
+      </div>
+
+      <!-- EXAMEN BLANC 2 (5 questions mixtes : QCM, Vrai/Faux, Calcul · correction masquée) -->
+      <div class="card">
+        <div class="exam-bar" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="margin:0;">Examen Blanc 2 (5 questions : QCM, Vrai/Faux, Calcul · correction masquée)</h3>
+            <span class="stat-note">Épreuve complète mixte : la correction s'affiche uniquement après soumission.</span>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); align-items:center;">
+            <span class="pill-tag is-slate" id="exam2-status">En cours</span>
+            <button type="button" class="btn btn-primary btn-sm" id="exam2-submit" onclick="submitExam2()">Soumettre l'examen 2</button>
+          </div>
+        </div>
+        <div class="quiz-list" id="exam2-container"></div>
+        <div id="exam2-summary" style="margin-top: var(--space-md); font-weight: 700;"></div>
+      </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-lg); color: var(--on-surface-variant); font-size: 0.9rem;">
+      Source : support de cours « Énergie renouvelable » (EEIA S5, Chapitres II, III &amp; IV, diapositives 5 à 30).
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DONNÉES PÉDAGOGIQUES (template literals backticks uniquement)
+    // =========================================================================
+    const EXPLAINS = {
+      1: {
+        sun: { tag: `Soleil · Slide 6`, title: `Rayonnement solaire incident`, body: `Le Soleil chauffe la Terre de façon inégale (angle d'incidence plus fort à l'équateur, albédo et capacité thermique différents entre continents et océans).` },
+        cold: { tag: `Anticyclone (H) · Slide 6`, title: `Zone froide et haute pression`, body: `L'air refroidi se contracte, devient plus dense et redescend vers le sol, créant une zone de haute pression (H).` },
+        hot: { tag: `Dépression (L) · Slide 6`, title: `Zone chaude et basse pression`, body: `L'air au-dessus d'un sol chaud se dilate, s'allège et s'élève par convection, créant une dépression (L) au niveau du sol.` },
+        wind: { tag: `Flux d'air · Slide 6`, title: `Gradient de pression H → L`, body: `La différence de pression horizontale met l'air en mouvement de H vers L : ce flux d'air est le vent, complété par une boucle de retour en altitude.` }
+      },
+      2: {
+        disk: { tag: `Disque balayé · Slide 7`, title: `Surface balayée A = πR²`, body: `Le rotor capte la veine d'air de section circulaire A = πR² = πD²/4. Doubler le diamètre D multiplie la surface (et la puissance) par 4.` },
+        radius: { tag: `Rayon R · Slide 7`, title: `Rayon R = D/2`, body: `La longueur d'une pale fixe le rayon R du disque. Pour D = 28 m, R = 14 m (A = 615,8 m²). Pour l'ADWEN D = 180 m, R = 90 m (A = 25 447 m²).` },
+        blades: { tag: `Rotor 3 pales · Slide 8`, title: `Pales à 0°, 120° et 240°`, body: `L'architecture tripale offre un excellent compromis entre équilibre gyroscopique, rendement aérodynamique (Cp élevé) et coût mécanique.` },
+        power: { tag: `Énergie du vent · Slide 8`, title: `Puissance disponible P_vent = ½ρAv³`, body: `La puissance du vent est proportionnelle à la masse volumique ρ (1,225 kg/m³), à la surface A et au cube de la vitesse v.` }
+      },
+      3: {
+        v1: { tag: `Référence v · Slide 9`, title: `Puissance au vent v`, body: `La densité de puissance surfacique vaut P/S = ½ ρ v³. À faible vent, la puissance reste très modeste.` },
+        v2: { tag: `Vitesse doublée 2v · Slide 10`, title: `Effet cubique : 2v ⇒ 8P`, body: `Puisque P(2v) = ½ ρ S (2v)³ = 8 × (½ ρ S v³) = 8 P(v), doubler la vitesse du vent multiplie la puissance disponible par 8 !` }
+      },
+      4: {
+        fondation: { tag: `Génie civil · Slide 11`, title: `Fondation`, body: `Socle massif en béton armé (ou monopieu/jacket en mer) assurant la reprise des efforts de poussée du vent et du couple de renversement.` },
+        mat: { tag: `Structure · Slide 11`, title: `Mât`, body: `Tour tubulaire en acier (ou béton) plaçant le rotor en altitude là où le vent est plus fort et moins turbulent.` },
+        pale: { tag: `Aérodynamique · Slide 12`, title: `Pale`, body: `Profil d'aile créant portance et couple moteur sous l'effet du vent relatif ; souvent orientable autour de son axe (calage/pitch).` },
+        moyeu: { tag: `Rotor · Slide 12`, title: `Moyeu`, body: `Pièce centrale reliant les 3 pales à l'arbre lent et abritant les actionneurs de réglage de pas (pitch).` },
+        frein: { tag: `Sécurité · Slide 12`, title: `Frein à disque`, body: `Frein mécanique monté sur l'arbre pour immobiliser le rotor lors des arrêts de maintenance ou d'urgence.` },
+        multi: { tag: `Transmission · Slide 12`, title: `Multiplicateur`, body: `Boîte d'engrenages (rapport k = N/n) transformant la rotation lente du rotor (ex. 43 tr/min) en rotation rapide pour l'alternateur (ex. 1 505 tr/min).` },
+        alter: { tag: `Conversion · Slide 12`, title: `Alternateur (Générateur)`, body: `Machine électrique (asynchrone ou synchrone) convertissant l'énergie mécanique de rotation en énergie électrique.` },
+        yaw: { tag: `Orientation · Slide 12`, title: `Moteur d'orientation (Yaw)`, body: `Motoréducteur engrené sur une couronne dentée qui fait pivoter toute la nacelle face au vent (guidé par la girouette).` },
+        transfo: { tag: `Raccordement · Slide 12`, title: `Transformateur`, body: `Élève la tension produite par l'alternateur (ex. 690 V) vers la moyenne/haute tension (20 kV HTA / HTB) afin de limiter les pertes en ligne.` }
+      },
+      5: {
+        vent: { tag: `Étape 1 · Slide 15`, title: `Vent (énergie cinétique)`, body: `Flux d'air animé d'une puissance brute P_vent = ½ ρ A v³.` },
+        turbine: { tag: `Étape 2 · Slide 15`, title: `Turbine / Rotor`, body: `Capte une fraction Cp ≤ 59,3 % de l'énergie cinétique et la transforme en énergie mécanique sur l'arbre lent.` },
+        multi: { tag: `Étape 3 · Slide 16`, title: `Multiplicateur (k = N/n)`, body: `Adapte le couple élevé et la faible vitesse du rotor vers la haute vitesse exigée par le générateur.` },
+        gen: { tag: `Étape 4 · Slide 16`, title: `Générateur électrique`, body: `Convertit le travail mécanique (Γ · Ω) en puissance électrique brute.` },
+        conv: { tag: `Étape 5 · Slide 16`, title: `Convertisseur électronique`, body: `Adapte la fréquence et la tension variables (selon le vent) à la fréquence fixe 50 Hz du réseau.` },
+        transfo: { tag: `Étape 6 · Slide 16`, title: `Transformateur`, body: `Élève la tension pour l'injection sur le réseau de distribution HTA ou de transport HTB.` },
+        reseau: { tag: `Étape 7 · Slide 16`, title: `Réseau électrique`, body: `Distribue la puissance électrique finale P_élec aux consommateurs (rendement global typique η ≈ 25 à 40 %).` }
+      },
+      6: {
+        upstream: { tag: `Amont (1) · Slide 18`, title: `Veine libre amont (A₁, V₁)`, body: `Loin devant l'éolienne, l'air n'est pas encore perturbé : pression atmosphérique p₁ = p_atm, vitesse V₁ et section A₁.` },
+        disk: { tag: `Disque capteur · Slide 19`, title: `Saut de pression au rotor`, body: `Au passage du rotor (section A, vitesse V_d), la pression chute brutalement de p_d⁻ (juste en amont) à p_d⁺ (juste en aval), créant la poussée F = (p_d⁻ − p_d⁺) A.` },
+        downstream: { tag: `Aval (2) · Slide 18`, title: `Sillage ralenti (A₂, V₂)`, body: `La conservation du débit impose A₁V₁ = AV_d = A₂V₂ : comme V₂ < V₁, le tube de courant s'élargit (A₂ > A > A₁) et p₂ revient à p_atm.` },
+        pressure: { tag: `Bernoulli · Slide 19`, title: `Discontinuité de pression`, body: `Bernoulli s'applique séparément en amont (1 → d⁻) et en aval (d⁺ → 2), car le disque extrait un travail mécanique à l'écoulement.` },
+        cpcurve: { tag: `Maximum de Betz · Slide 21`, title: `Pic Cp = 16/27 ≈ 0,593`, body: `La fonction Cp(λ) = ½(1+λ)²(1−λ) admet un maximum unique pour λ = V₂/V₁ = 1/3, soit Cp,max = 16/27 ≈ 59,3 %.` }
+      },
+      7: {
+        z1: { tag: `Zone I · Slide 22`, title: `V < V_d = 3 m/s : Arrêt`, body: `Couple aérodynamique insuffisant pour vaincre les frottements : l'éolienne reste à l'arrêt (P = 0 kW).` },
+        z2: { tag: `Zone II · Slide 23`, title: `3 ≤ V < 10 m/s : Montée MPPT`, body: `De V_d = 3 m/s (0,14 kW) à V_n = 10 m/s (1,81 kW), on ajuste Ω pour maintenir λ optimal et suivre P ∝ V³.` },
+        z3: { tag: `Zone III · Slide 24`, title: `10 ≤ V ≤ 25 m/s : Puissance nominale`, body: `La puissance est régulée à P_n = 1,81 kW (pitch des pales ou décrochage) pour protéger le générateur.` },
+        z4: { tag: `Zone IV · Slide 25`, title: `V > V_m = 25 m/s : Arrêt de sécurité`, body: `Au-delà de la vitesse maximale V_m = 25 m/s, les pales sont mises en drapeau et le frein est serré (P = 0 kW).` }
+      }
+    };
+
+    const QCM_DATA = [
+      { q: `Quelle est l'origine physique principale des vents à l'échelle planétaire ?`, opts: [`La rotation lunaire`, `L'échauffement inégal de l'atmosphère par le Soleil créant des gradients de pression`, `Le champ magnétique terrestre`, `Les marées océaniques`], ans: 1, exp: `Le rayonnement solaire chauffe inégalement la Terre, générant des zones de haute et basse pression.` },
+      { q: `Si la vitesse du vent est doublée (2v), comment évolue la puissance disponible du vent ?`, opts: [`Elle est multipliée par 2`, `Elle est multipliée par 4`, `Elle est multipliée par 8`, `Elle reste identique`], ans: 2, exp: `Puisque P = ½ ρ S v³, multiplier v par 2 multiplie la puissance par 2³ = 8.` },
+      { q: `Quelle est la valeur exacte de la limite de Betz $C_{p,\\max}$ ?`, opts: [`1/2 = 50 %`, `16/27 ≈ 59,3 %`, `3/4 = 75 %`, `9/16 ≈ 56,3 %`], ans: 1, exp: `Atteinte pour $V_2/V_1 = 1/3$, la limite de Betz vaut $16/27 \\approx 0{,}593$.` },
+      { q: `Dans la démonstration de Betz, que vaut la vitesse V_d au niveau du disque rotor ?`, opts: [`(V₁ + V₂) / 2`, `√(V₁ · V₂)`, `V₁ − V₂`, `2 V₁ / 3`], ans: 0, exp: `L'égalisation des deux expressions de la poussée F donne V_d = (V₁ + V₂)/2.` },
+      { q: `Quel organe adapte la faible vitesse du rotor à la vitesse rapide du générateur ?`, opts: [`Le moteur d'orientation`, `Le multiplicateur (rapport k = N/n)`, `Le frein à disque`, `La fondation`], ans: 1, exp: `Le multiplicateur élève la vitesse de rotation selon N = k · n.` },
+      { q: `Comment classe-t-on une éolienne dont la vitesse spécifique est λ = 4,50 ?`, opts: [`Éolienne lente (λ < 3)`, `Éolienne rapide (λ > 3)`, `Éolienne statique`, `Éolienne à axe vertical uniquement`], ans: 1, exp: `Une éolienne est dite rapide dès que λ = ΩR/V > 3.` },
+      { q: `Sur la courbe à 4 zones (V_d = 3, V_n = 10, V_m = 25 m/s), que se passe-t-il pour V > 25 m/s ?`, opts: [`La puissance continue de croître en v³`, `L'éolienne reste à P_n`, `Arrêt de sécurité (Zone IV, P = 0)`, `La vitesse du rotor double`], ans: 2, exp: `Au-delà de V_m = 25 m/s (Zone IV), la turbine est arrêtée par sécurité.` },
+      { q: `Quelles sont les caractéristiques de l'ADWEN 8 MW ?`, opts: [`H = 100 m, D = 80 m`, `H = 210 m, D = 180 m, n = 8,5 tr/min`, `H = 50 m, D = 28 m, n = 43 tr/min`, `H = 300 m, D = 250 m`], ans: 1, exp: `La fiche ADWEN 8 MW indique une hauteur totale de 210 m, un diamètre D = 180 m et n = 8,5 tr/min.` }
+    ];
+
+    const EXAM1_DATA = [
+      { q: `Dans la formule P_vent = ½ ρ S v³, quelle masse volumique standard de l'air sec retient-on ?`, opts: [`0,850 kg/m³`, `1,000 kg/m³`, `1,225 kg/m³`, `2,450 kg/m³`], ans: 2, exp: `À 15 °C et 1 atm, ρ = 1,225 kg/m³.` },
+      { q: `Si l'on multiplie par 2 le diamètre D d'un rotor, par combien est multipliée la surface balayée A ?`, opts: [`Par 2`, `Par 4`, `Par 8`, `Par π`], ans: 1, exp: `A = π(D/2)² = πD²/4, donc doubler D multiplie A par 2² = 4.` },
+      { q: `Dans le tube de courant de Betz, quelle relation lie les sections amont A₁, rotor A et aval A₂ ?`, opts: [`A₁ > A > A₂`, `A₁ = A = A₂`, `A₁ < A < A₂`, `A < A₁ < A₂`], ans: 2, exp: `Comme le vent ralentit (V₁ > V_d > V₂), la conservation du débit impose A₁ < A < A₂.` },
+      { q: `Quelle est l'expression correcte du couple aérodynamique Γ ?`, opts: [`Γ = ½ C_Γ π R³ V²`, `Γ = ½ ρ π R² V³`, `Γ = Ω R / V`, `Γ = k · n`], ans: 0, exp: `Le couple s'écrit Γ = ½ C_Γ π R³ V² (ou ½ ρ C_Γ π R³ V² selon normalisation).` },
+      { q: `Pour l'éolienne de 300 kW (n = 43 tr/min, k = 35), quelle est la vitesse du générateur N ?`, opts: [`78 tr/min`, `1 228 tr/min`, `1 505 tr/min`, `1 800 tr/min`], ans: 2, exp: `N = k · n = 35 × 43 = 1 505 tr/min.` }
+    ];
+
+    const EXAM2_DATA = [
+      { type: `tf`, q: `Vrai ou Faux : Dans la théorie de Betz, la pression loin en aval p₂ est égale à la pression atmosphérique p₁.`, opts: [`Vrai`, `Faux`], ans: 0, exp: `Vrai : loin en amont et loin en aval, l'écoulement retrouve la pression atmosphérique p₁ = p₂ = p_atm.` },
+      { type: `tf`, q: `Vrai ou Faux : En Zone III (entre V_n et V_m), la puissance électrique augmente proportionnellement à V³.`, opts: [`Vrai`, `Faux`], ans: 1, exp: `Faux : en Zone III, la puissance est régulée à valeur constante égale à la puissance nominale P_n.` },
+      { type: `qcm`, q: `Dans l'exercice 300 kW (D = 28 m, V = 14 m/s), que vaut approximativement le rendement global η ?`, opts: [`15,2 %`, `29,0 %`, `59,3 %`, `45,0 %`], ans: 1, exp: `η = 300 000 / 1 033 630,5 ≈ 0,290 soit 29,0 %.` },
+      { type: `calc`, q: `Calcul numérique : Calculez la vitesse angulaire Ω (en rad/s, arrondie à 0,01 près) d'un rotor tournant à n = 43 tr/min.`, unit: `rad/s`, target: 4.503, tol: 0.05, exp: `Ω = 2πn / 60 = 2π × 43 / 60 ≈ 4,503 rad/s.` },
+      { type: `calc`, q: `Calcul numérique : Un vent souffle à V₁ = 12 m/s en amont d'une turbine fonctionnant à l'optimum de Betz (V₂/V₁ = 1/3). Quelle est la vitesse V_d (en m/s) au niveau du disque rotor ?`, unit: `m/s`, target: 8, tol: 0.1, exp: `V₂ = 12/3 = 4 m/s, donc V_d = (V₁ + V₂)/2 = (12 + 4)/2 = 8 m/s.` }
+    ];
+
+    // =========================================================================
+    // ÉTAT GLOBAL & PERSISTANCE (notebookAppApi)
+    // =========================================================================
+    const APP_STATE = {
+      theme: `light`,
+      D: 28,
+      vCubic: 5,
+      betzLambda: 0.33,
+      vZone: 10,
+      tsr: 5,
+      exploded: false,
+      proofs: {},
+      qcm: {},
+      exam1: { answers: {}, submitted: false },
+      exam2: { answers: {}, submitted: false }
+    };
+
+    let rotorAngle = 0;
+    let particlePhase = 0;
+    let animFrameId = null;
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try { await window.notebookAppApi.setAppState(APP_STATE); } catch (e) {}
+      }
+    }
+
+    function applyTheme(theme) {
+      APP_STATE.theme = theme === `dark` ? `dark` : `light`;
+      if (APP_STATE.theme === `dark`) {
+        document.documentElement.setAttribute(`data-theme`, `dark`);
+      } else {
+        document.documentElement.removeAttribute(`data-theme`);
+      }
+      const lbl = document.getElementById(`theme-label`);
+      if (lbl) lbl.textContent = APP_STATE.theme === `dark` ? `Mode Jour` : `Mode Nuit`;
+    }
+
+    function toggleTheme() {
+      applyTheme(APP_STATE.theme === `dark` ? `light` : `dark`);
+      saveState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer ?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Réinitialiser`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser`;
+      APP_STATE.D = 28;
+      APP_STATE.vCubic = 5;
+      APP_STATE.betzLambda = 0.33;
+      APP_STATE.vZone = 10;
+      APP_STATE.tsr = 5;
+      APP_STATE.exploded = false;
+      APP_STATE.proofs = {};
+      APP_STATE.qcm = {};
+      APP_STATE.exam1 = { answers: {}, submitted: false };
+      APP_STATE.exam2 = { answers: {}, submitted: false };
+      applyAllUI();
+      saveState();
+    }
+
+    function renderMath(target) {
+      if (target && typeof renderMathInElement === `function`) {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIONS DES 7 SCHÉMAS SVG
+    // =========================================================================
+    function showExplain(svgNum, partKey) {
+      const bank = EXPLAINS[svgNum];
+      if (!bank || !bank[partKey]) return;
+      const d = bank[partKey];
+      const tag = document.getElementById(`tag-svg-${svgNum}`);
+      const title = document.getElementById(`title-svg-${svgNum}`);
+      const body = document.getElementById(`body-svg-${svgNum}`);
+      if (tag) tag.textContent = d.tag;
+      if (title) title.textContent = d.title;
+      if (body) body.textContent = d.body;
+      renderMath(document.getElementById(`explain-svg-${svgNum}`));
+
+      document.querySelectorAll(`[data-svg="${svgNum}"]`).forEach(el => {
+        el.classList.toggle(`is-selected`, el.getAttribute(`data-part`) === partKey);
+      });
+    }
+
+    function bindSvgHits() {
+      document.querySelectorAll(`.svg-hit`).forEach(el => {
+        const s = Number(el.getAttribute(`data-svg`));
+        const p = el.getAttribute(`data-part`);
+        el.addEventListener(`click`, () => showExplain(s, p));
+        el.addEventListener(`mouseenter`, () => showExplain(s, p));
+        el.addEventListener(`keydown`, e => {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            showExplain(s, p);
+          }
+        });
+      });
+    }
+
+    // SVG 2 : Rotor & Diamètre D
+    function setRotorPreset(dVal) {
+      const sl = document.getElementById(`slider-D`);
+      if (sl) sl.value = dVal;
+      updateRotorControls(dVal);
+    }
+
+    function updateRotorControls(val) {
+      const D = Math.max(10, Math.min(180, Number(val) || 28));
+      APP_STATE.D = D;
+      const R = D / 2;
+      const A = Math.PI * R * R;
+      const P10 = 0.5 * 1.225 * A * 1000;
+
+      const vD = document.getElementById(`val-D`);
+      const vR = document.getElementById(`val-R`);
+      const vA = document.getElementById(`val-A`);
+      if (vD) vD.textContent = `${D} m`;
+      if (vR) vR.textContent = `${R.toFixed(1).replace(`.`, `,`)} m`;
+      if (vA) vA.textContent = `${A.toFixed(1).replace(`.`, `,`)} m²`;
+
+      const svgD = document.getElementById(`svg-rotor-d`);
+      const svgA = document.getElementById(`svg-rotor-a`);
+      const svgP = document.getElementById(`svg-rotor-p`);
+      if (svgD) svgD.textContent = `D = ${D} m`;
+      if (svgA) svgA.textContent = `A = ${Math.round(A).toLocaleString(`fr-FR`)} m²`;
+      if (svgP) {
+        svgP.textContent = P10 >= 1e6
+          ? `P_vent = ${(P10 / 1e6).toFixed(2).replace(`.`, `,`)} MW`
+          : `P_vent = ${(P10 / 1e3).toFixed(1).replace(`.`, `,`)} kW`;
+      }
+
+      const rPx = 42 + ((D - 10) / 170) * 68;
+      const circle = document.getElementById(`swept-circle`);
+      const rLine = document.getElementById(`radius-line`);
+      const rLbl = document.getElementById(`radius-label`);
+      if (circle) circle.setAttribute(`r`, rPx.toFixed(1));
+      if (rLine) rLine.setAttribute(`x2`, (220 + rPx).toFixed(1));
+      if (rLbl) {
+        rLbl.setAttribute(`x`, (220 + rPx / 2).toFixed(1));
+        rLbl.textContent = `R = ${R} m`;
+      }
+      saveState();
+    }
+
+    // SVG 3 : Courbe cubique P(v)
+    function initCubicCurve() {
+      const grid = document.getElementById(`cubic-grid`);
+      const path = document.getElementById(`cubic-path`);
+      if (!grid || !path) return;
+      // v in [0, 25], P/S max at v=25 is 0.5*1.225*25^3 = 9570 W/m²
+      const pMax = 10000;
+      let gHtml = ``;
+      [2500, 5000, 7500, 10000].forEach(pVal => {
+        const y = 250 - (pVal / pMax) * 215;
+        gHtml += `<line x1="65" y1="${y.toFixed(1)}" x2="525" y2="${y.toFixed(1)}" class="svg-grid"/>`;
+        gHtml += `<text x="58" y="${(y + 4).toFixed(1)}" text-anchor="end" class="svg-muted">${pVal}</text>`;
+      });
+      [0, 5, 10, 15, 20, 25].forEach(v => {
+        const x = 65 + (v / 25) * 460;
+        gHtml += `<text x="${x.toFixed(1)}" y="266" text-anchor="middle" class="svg-muted">${v}</text>`;
+      });
+      grid.innerHTML = gHtml;
+
+      let d = `M 65 250`;
+      for (let v = 0.5; v <= 25; v += 0.5) {
+        const x = 65 + (v / 25) * 460;
+        const p = 0.5 * 1.225 * v * v * v;
+        const y = 250 - (p / pMax) * 215;
+        d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      path.setAttribute(`d`, d);
+    }
+
+    function updateCubicGraph(val) {
+      const v1 = Math.max(2, Math.min(12, Number(val) || 5));
+      APP_STATE.vCubic = v1;
+      const v2 = v1 * 2;
+      const p1 = 0.5 * 1.225 * Math.pow(v1, 3);
+      const p2 = 8 * p1;
+      const pMax = 10000;
+
+      const lblV = document.getElementById(`val-v-cubic`);
+      const lblP1 = document.getElementById(`val-p1-cubic`);
+      const lblP2 = document.getElementById(`val-p2-cubic`);
+      if (lblV) lblV.textContent = `${v1.toFixed(1).replace(`.`, `,`)} m/s`;
+      if (lblP1) lblP1.textContent = `${p1.toFixed(1).replace(`.`, `,`)} W/m²`;
+      if (lblP2) lblP2.textContent = `${p2.toFixed(1).replace(`.`, `,`)} W/m² (×8)`;
+
+      const x1 = 65 + (v1 / 25) * 460;
+      const y1 = 250 - (p1 / pMax) * 215;
+      const x2 = 65 + (v2 / 25) * 460;
+      const y2 = 250 - (p2 / pMax) * 215;
+
+      const setAttrs = (id, attrs) => {
+        const el = document.getElementById(id);
+        if (el) Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+      };
+      setAttrs(`cubic-v1-vx`, { x1, x2: x1, y1: 250, y2: y1 });
+      setAttrs(`cubic-v1-hy`, { x1: 65, x2: x1, y1, y2: y1 });
+      setAttrs(`cubic-dot1`, { cx: x1, cy: y1 });
+      setAttrs(`cubic-lbl1`, { x: x1, y: Math.max(36, y1 - 12) });
+      const l1 = document.getElementById(`cubic-lbl1`);
+      if (l1) l1.textContent = `v=${v1} m/s`;
+
+      setAttrs(`cubic-v2-vx`, { x1: x2, x2, y1: 250, y2: y2 });
+      setAttrs(`cubic-v2-hy`, { x1: 65, x2, y1: y2, y2 });
+      setAttrs(`cubic-dot2`, { cx: x2, cy: y2 });
+      setAttrs(`cubic-lbl2`, { x: Math.min(435, x2 + 10), y: Math.max(36, y2 - 8) });
+      const l2 = document.getElementById(`cubic-lbl2`);
+      if (l2) l2.textContent = `2v=${v2} ⇒ 8P`;
+
+      saveState();
+    }
+
+    // SVG 4 : Vue éclatée nacelle
+    function applyExplodedState() {
+      const exp = APP_STATE.exploded;
+      const btn = document.getElementById(`btn-explode`);
+      if (btn) btn.textContent = exp ? `Revenir en vue assemblée` : `Activer vue éclatée`;
+
+      const shifts = {
+        'nac-pale': exp ? `translate(-34, 0)` : `translate(0, 0)`,
+        'nac-moyeu': exp ? `translate(-18, 0)` : `translate(0, 0)`,
+        'nac-frein': exp ? `translate(0, -14)` : `translate(0, 0)`,
+        'nac-multi': exp ? `translate(16, -10)` : `translate(0, 0)`,
+        'nac-alter': exp ? `translate(36, 0)` : `translate(0, 0)`,
+        'nac-yaw': exp ? `translate(0, 14)` : `translate(0, 0)`,
+        'nac-transfo': exp ? `translate(22, 0)` : `translate(0, 0)`
+      };
+      Object.keys(shifts).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.transition = `transform 360ms cubic-bezier(0.16, 1, 0.3, 1)`;
+          el.setAttribute(`transform`, shifts[id]);
+        }
+      });
+    }
+
+    function toggleExplodedView() {
+      APP_STATE.exploded = !APP_STATE.exploded;
+      applyExplodedState();
+      saveState();
+    }
+
+    // SVG 6 : Betz & Cp(lambda)
+    function initBetzCurve() {
+      const path = document.getElementById(`betz-cp-path`);
+      if (!path) return;
+      let d = ``;
+      for (let lam = 0; lam <= 1.001; lam += 0.025) {
+        const cp = 0.5 * Math.pow(1 + lam, 2) * (1 - lam);
+        const x = 375 + lam * 200;
+        const y = 245 - (cp / 0.667) * 200;
+        d += (lam === 0 ? `M ` : ` L `) + `${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      path.setAttribute(`d`, d);
+    }
+
+    function setBetzLambda(val) {
+      const sl = document.getElementById(`slider-betz`);
+      if (sl) sl.value = val;
+      updateBetzDiagram(val);
+    }
+
+    function updateBetzDiagram(val) {
+      const lam = Math.max(0.05, Math.min(0.95, Number(val) || 0.333));
+      APP_STATE.betzLambda = lam;
+      const vdRatio = (1 + lam) / 2;
+      const cp = 0.5 * Math.pow(1 + lam, 2) * (1 - lam);
+
+      const lEl = document.getElementById(`val-betz-lam`);
+      const vdEl = document.getElementById(`val-betz-vd`);
+      const cpEl = document.getElementById(`val-betz-cp`);
+      if (lEl) lEl.textContent = lam.toFixed(3).replace(`.`, `,`);
+      if (vdEl) vdEl.textContent = vdRatio.toFixed(3).replace(`.`, `,`);
+      if (cpEl) cpEl.textContent = `${cp.toFixed(3).replace(`.`, `,`)} (${(cp * 100).toFixed(1).replace(`.`, `,`)} %)`;
+
+      // Élargissement A2 selon V1/V2 (borné visuellement)
+      const halfH2 = Math.min(100, 30 / Math.max(0.28, lam));
+      const yTop2 = 135 - halfH2;
+      const yBot2 = 135 + halfH2;
+      const topWall = document.getElementById(`betz-top-wall`);
+      const botWall = document.getElementById(`betz-bot-wall`);
+      const fillWall = document.getElementById(`betz-tube-fill`);
+      const a2Line = document.getElementById(`betz-a2-line`);
+
+      const topD = `M35,105 Q175,85 315,${yTop2.toFixed(1)}`;
+      const botD = `M35,165 Q175,185 315,${yBot2.toFixed(1)}`;
+      if (topWall) topWall.setAttribute(`d`, topD);
+      if (botWall) botWall.setAttribute(`d`, botD);
+      if (fillWall) fillWall.setAttribute(`d`, `${topD} L315,${yBot2.toFixed(1)} Q175,185 35,165 Z`);
+      if (a2Line) {
+        a2Line.setAttribute(`y1`, yTop2.toFixed(1));
+        a2Line.setAttribute(`y2`, yBot2.toFixed(1));
+      }
+
+      const dot = document.getElementById(`betz-cp-dot`);
+      if (dot) {
+        dot.setAttribute(`cx`, (375 + lam * 200).toFixed(1));
+        dot.setAttribute(`cy`, (245 - (cp / 0.667) * 200).toFixed(1));
+      }
+      saveState();
+    }
+
+    // SVG 7 : Courbe 4 zones + curseur lambda
+    function updateZoneGraph() {
+      const slV = document.getElementById(`slider-v-zone`);
+      const slT = document.getElementById(`slider-tsr`);
+      const V = slV ? Number(slV.value) : APP_STATE.vZone;
+      const tsr = slT ? Number(slT.value) : APP_STATE.tsr;
+      APP_STATE.vZone = V;
+      APP_STATE.tsr = tsr;
+
+      const vLbl = document.getElementById(`val-v-zone`);
+      const tLbl = document.getElementById(`val-tsr`);
+      const badge = document.getElementById(`lambda-type-badge`);
+      if (vLbl) vLbl.textContent = `${V.toFixed(1).replace(`.`, `,`)} m/s`;
+      if (tLbl) tLbl.textContent = tsr.toFixed(1).replace(`.`, `,`);
+
+      const isFast = tsr >= 3;
+      if (badge) {
+        badge.textContent = isFast ? `Rapide (λ = ${tsr.toFixed(1)} > 3)` : `Lente (λ = ${tsr.toFixed(1)} < 3)`;
+        badge.className = `pill-tag ${isFast ? `is-green` : ``}`;
+      }
+
+      let P = 0;
+      let zoneKey = `z1`;
+      if (V < 3) {
+        P = 0; zoneKey = `z1`;
+      } else if (V < 10) {
+        const t = (V - 3) / 7;
+        P = 0.14 + (1.81 - 0.14) * Math.pow(t, 1.85);
+        zoneKey = `z2`;
+      } else if (V <= 25) {
+        P = 1.81; zoneKey = `z3`;
+      } else {
+        P = 0; zoneKey = `z4`;
+      }
+
+      const x = 60 + (V / 30) * 500;
+      const y = 250 - (P / 1.81) * 175;
+      const dot = document.getElementById(`zone-dot`);
+      const read = document.getElementById(`zone-readout`);
+      if (dot) { dot.setAttribute(`cx`, x.toFixed(1)); dot.setAttribute(`cy`, y.toFixed(1)); }
+      if (read) {
+        read.setAttribute(`x`, Math.min(470, x + 10).toFixed(1));
+        read.setAttribute(`y`, Math.max(66, y - 10).toFixed(1));
+        read.textContent = `P = ${P.toFixed(2).replace(`.`, `,`)} kW`;
+      }
+
+      showExplain(7, zoneKey);
+      const b7 = document.getElementById(`body-svg-7`);
+      if (b7) {
+        b7.innerHTML += ` (λ = ${tsr.toFixed(1)} : <strong>${isFast ? `éolienne rapide` : `éolienne lente`}</strong>).`;
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // BOUCLE D'ANIMATION UNIQUE (Rotor SVG 2 + Particules SVG 1 & SVG 5)
+    // =========================================================================
+    function startAnimationLoop() {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const rotor = document.getElementById(`rotor-group`);
+      const windPartG = document.getElementById(`wind-particles`);
+      const chainPartG = document.getElementById(`chain-particles`);
+
+      // Créer particules SVG 1 et SVG 5 une seule fois
+      if (windPartG && !windPartG.hasChildNodes()) {
+        let wHtml = ``;
+        for (let i = 0; i < 4; i++) {
+          wHtml += `<circle id="wp-${i}" cx="190" cy="${212 + (i % 2) * 16}" r="3.5" class="svg-fill-pistache"/>`;
+        }
+        windPartG.innerHTML = wHtml;
+      }
+      if (chainPartG && !chainPartG.hasChildNodes()) {
+        let cHtml = ``;
+        for (let i = 0; i < 6; i++) {
+          cHtml += `<circle id="cp-${i}" cx="45" cy="95" r="4" class="svg-fill-amber"/>`;
+        }
+        chainPartG.innerHTML = cHtml;
+      }
+
+      function tick() {
+        const speed = 0.7 + (APP_STATE.vZone / 30) * 1.8;
+        rotorAngle = Number.isFinite(rotorAngle) ? (rotorAngle + speed) % 360 : 0;
+        particlePhase = (particlePhase + 0.012) % 1;
+
+        if (rotor) {
+          rotor.setAttribute(`transform`, `translate(220,150) rotate(${rotorAngle.toFixed(2)})`);
+        }
+        for (let i = 0; i < 4; i++) {
+          const wp = document.getElementById(`wp-${i}`);
+          if (wp) {
+            const p = (particlePhase + i * 0.25) % 1;
+            wp.setAttribute(`cx`, (186 + p * 145).toFixed(1));
+          }
+        }
+        for (let i = 0; i < 6; i++) {
+          const cp = document.getElementById(`cp-${i}`);
+          if (cp) {
+            const p = (particlePhase + i / 6) % 1;
+            cp.setAttribute(`cx`, (42 + p * 555).toFixed(1));
+          }
+        }
+        animFrameId = requestAnimationFrame(tick);
+      }
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // AUTO-DIAGNOSTIC DES 7 SCHÉMAS SVG
+    // =========================================================================
+    function runSvgDiagnostic() {
+      const ids = [
+        `svg-wind-formation`,
+        `svg-rotor-disk`,
+        `svg-cubic-curve`,
+        `svg-nacelle-exploded`,
+        `svg-conversion-chain`,
+        `svg-betz-cp`,
+        `svg-power-zones`
+      ];
+      let okCount = 0;
+      const report = [];
+      ids.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        const exists = !!(el && el.tagName.toLowerCase() === `svg`);
+        if (exists) okCount++;
+        report.push(`SVG ${idx + 1} (${id}) : ${exists ? `OK` : `MANQUANT`}`);
+      });
+
+      const rotor = document.getElementById(`rotor-group`);
+      const tf = rotor ? (rotor.getAttribute(`transform`) || ``) : ``;
+      const rotorOk = !!(rotor && tf.includes(`rotate(`) && !tf.includes(`NaN`));
+      report.push(`Rotor #rotor-group transform="${tf}" : ${rotorOk ? `OK (aucun NaN)` : `ERREUR`}`);
+
+      const badge = document.getElementById(`diag-badge`);
+      const bText = document.getElementById(`diag-badge-text`);
+      const det = document.getElementById(`diag-details`);
+      const allOk = okCount === 7 && rotorOk;
+      if (bText) bText.textContent = allOk ? `7/7 SVG OK` : `${okCount}/7 SVG`;
+      if (badge) badge.classList.toggle(`is-error`, !allOk);
+      if (det) det.innerHTML = report.map(r => `<div>${r}</div>`).join(``);
+    }
+
+    function toggleDiagDrawer() {
+      const d = document.getElementById(`diag-drawer`);
+      const b = document.getElementById(`diag-badge`);
+      if (!d || !b) return;
+      const open = d.classList.toggle(`is-open`);
+      b.setAttribute(`aria-expanded`, open ? `true` : `false`);
+    }
+
+    // =========================================================================
+    // QCM & EXAMENS BLANCS
+    // =========================================================================
+    function renderQcm() {
+      const wrap = document.getElementById(`qcm-container`);
+      if (!wrap) return;
+      let score = 0;
+      let html = ``;
+      QCM_DATA.forEach((item, idx) => {
+        const chosen = APP_STATE.qcm[idx];
+        const answered = typeof chosen === `number`;
+        if (answered && chosen === item.ans) score++;
+        html += `<div class="q-card">
+          <div class="q-head"><span class="q-num">Question ${idx + 1} / ${QCM_DATA.length}</span></div>
+          <div><strong>${item.q}</strong></div>
+          <div class="q-options">
+            ${item.opts.map((opt, oi) => {
+              let cls = `q-opt`;
+              if (answered) {
+                if (oi === item.ans) cls += ` is-correct`;
+                else if (oi === chosen) cls += ` is-wrong`;
+              }
+              return `<button type="button" class="${cls}" onclick="pickQcm(${idx}, ${oi})">${opt}</button>`;
+            }).join(``)}
+          </div>
+          ${answered ? `<div class="q-feedback ${chosen === item.ans ? `is-ok` : `is-ko`}">
+            <strong>${chosen === item.ans ? `Correct.` : `À revoir.`}</strong> ${item.exp}
+          </div>` : ``}
+        </div>`;
+      });
+      wrap.innerHTML = html;
+      renderMath(wrap);
+      const scEl = document.getElementById(`qcm-score`);
+      if (scEl) scEl.textContent = `Score : ${score} / ${QCM_DATA.length}`;
+    }
+
+    function pickQcm(qi, oi) {
+      APP_STATE.qcm[qi] = oi;
+      renderQcm();
+      saveState();
+    }
+
+    function renderExam1() {
+      const wrap = document.getElementById(`exam1-container`);
+      const sum = document.getElementById(`exam1-summary`);
+      const st = document.getElementById(`exam1-status`);
+      const btn = document.getElementById(`exam1-submit`);
+      if (!wrap) return;
+
+      const sub = !!APP_STATE.exam1.submitted;
+      let score = 0;
+      let html = ``;
+      EXAM1_DATA.forEach((item, idx) => {
+        const chosen = APP_STATE.exam1.answers[idx];
+        const ok = sub && chosen === item.ans;
+        if (ok) score++;
+        html += `<div class="q-card">
+          <div class="q-head"><span class="q-num">Examen 1 · Q${idx + 1}</span></div>
+          <div><strong>${item.q}</strong></div>
+          <div class="q-options">
+            ${item.opts.map((opt, oi) => {
+              let cls = `q-opt`;
+              if (!sub && chosen === oi) cls += ` is-chosen`;
+              if (sub) {
+                if (oi === item.ans) cls += ` is-correct`;
+                else if (oi === chosen) cls += ` is-wrong`;
+              }
+              return `<button type="button" class="${cls}" ${sub ? `disabled` : ``} onclick="pickExam1(${idx}, ${oi})">${opt}</button>`;
+            }).join(``)}
+          </div>
+          ${sub ? `<div class="q-feedback ${ok ? `is-ok` : `is-ko`}">
+            <strong>${ok ? `Validé.` : `Incorrect.`}</strong> ${item.exp}
+          </div>` : ``}
+        </div>`;
+      });
+      wrap.innerHTML = html;
+      renderMath(wrap);
+      if (st) st.textContent = sub ? `Corrigé (${score}/5)` : `Correction masquée`;
+      if (btn) btn.textContent = sub ? `Refaire l'examen 1` : `Soumettre l'examen 1`;
+      if (sum) sum.textContent = sub ? `Résultat Examen Blanc 1 : ${score} / 5` : ``;
+    }
+
+    function pickExam1(qi, oi) {
+      if (APP_STATE.exam1.submitted) return;
+      APP_STATE.exam1.answers[qi] = oi;
+      renderExam1();
+      saveState();
+    }
+
+    function submitExam1() {
+      if (APP_STATE.exam1.submitted) {
+        APP_STATE.exam1 = { answers: {}, submitted: false };
+      } else {
+        APP_STATE.exam1.submitted = true;
+      }
+      renderExam1();
+      saveState();
+    }
+
+    function renderExam2() {
+      const wrap = document.getElementById(`exam2-container`);
+      const sum = document.getElementById(`exam2-summary`);
+      const st = document.getElementById(`exam2-status`);
+      const btn = document.getElementById(`exam2-submit`);
+      if (!wrap) return;
+
+      const sub = !!APP_STATE.exam2.submitted;
+      let score = 0;
+      let html = ``;
+      EXAM2_DATA.forEach((item, idx) => {
+        const val = APP_STATE.exam2.answers[idx];
+        let isOk = false;
+        if (sub) {
+          if (item.type === `calc`) {
+            const num = Number(String(val ?? ``).replace(`,`, `.`));
+            isOk = Number.isFinite(num) && Math.abs(num - item.target) <= item.tol;
+          } else {
+            isOk = val === item.ans;
+          }
+          if (isOk) score++;
+        }
+
+        html += `<div class="q-card">
+          <div class="q-head">
+            <span class="q-num">Examen 2 · Q${idx + 1} (${item.type === `tf` ? `Vrai/Faux` : item.type === `calc` ? `Calcul` : `QCM`})</span>
+          </div>
+          <div><strong>${item.q}</strong></div>`;
+
+        if (item.type === `calc`) {
+          const id = `ex2-calc-${idx}`;
+          html += `<div class="calc-row">
+            <div class="control-group">
+              <label class="control-label" for="${id}">Votre réponse (${item.unit})</label>
+              <input id="${id}" type="number" step="any" ${sub ? `disabled` : ``} value="${val !== undefined ? val : ``}" oninput="inputExam2Calc(${idx}, this.value)">
+            </div>
+          </div>`;
+        } else {
+          html += `<div class="q-options">
+            ${item.opts.map((opt, oi) => {
+              let cls = `q-opt`;
+              if (!sub && val === oi) cls += ` is-chosen`;
+              if (sub) {
+                if (oi === item.ans) cls += ` is-correct`;
+                else if (oi === val) cls += ` is-wrong`;
+              }
+              return `<button type="button" class="${cls}" ${sub ? `disabled` : ``} onclick="pickExam2(${idx}, ${oi})">${opt}</button>`;
+            }).join(``)}
+          </div>`;
+        }
+
+        if (sub) {
+          html += `<div class="q-feedback ${isOk ? `is-ok` : `is-ko`}">
+            <strong>${isOk ? `Exact.` : `À revoir.`}</strong> ${item.exp}
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      wrap.innerHTML = html;
+      renderMath(wrap);
+      if (st) st.textContent = sub ? `Corrigé (${score}/5)` : `Correction masquée`;
+      if (btn) btn.textContent = sub ? `Refaire l'examen 2` : `Soumettre l'examen 2`;
+      if (sum) sum.textContent = sub ? `Résultat Examen Blanc 2 : ${score} / 5` : ``;
+    }
+
+    function pickExam2(qi, oi) {
+      if (APP_STATE.exam2.submitted) return;
+      APP_STATE.exam2.answers[qi] = oi;
+      renderExam2();
+      saveState();
+    }
+
+    function inputExam2Calc(qi, val) {
+      if (APP_STATE.exam2.submitted) return;
+      APP_STATE.exam2.answers[qi] = val;
+      saveState();
+    }
+
+    function submitExam2() {
+      if (APP_STATE.exam2.submitted) {
+        APP_STATE.exam2 = { answers: {}, submitted: false };
+      } else {
+        APP_STATE.exam2.submitted = true;
+      }
+      renderExam2();
+      saveState();
+    }
+
+    // =========================================================================
+    // PROGRESSION & DÉPLIABLES
+    // =========================================================================
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      const fill = document.getElementById(`progress-fill`);
+      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    function bindProofs() {
+      document.querySelectorAll(`details.proof-box`).forEach(det => {
+        const key = det.getAttribute(`data-proof`);
+        if (key && APP_STATE.proofs[key]) det.open = true;
+        det.addEventListener(`toggle`, () => {
+          if (key) {
+            APP_STATE.proofs[key] = det.open;
+            saveState();
+          }
+        });
+      });
+    }
+
+    function applyAllUI() {
+      applyTheme(APP_STATE.theme);
+      const slD = document.getElementById(`slider-D`);
+      const slC = document.getElementById(`slider-v-cubic`);
+      const slB = document.getElementById(`slider-betz`);
+      const slV = document.getElementById(`slider-v-zone`);
+      const slT = document.getElementById(`slider-tsr`);
+      if (slD) slD.value = APP_STATE.D;
+      if (slC) slC.value = APP_STATE.vCubic;
+      if (slB) slB.value = APP_STATE.betzLambda;
+      if (slV) slV.value = APP_STATE.vZone;
+      if (slT) slT.value = APP_STATE.tsr;
+
+      updateRotorControls(APP_STATE.D);
+      updateCubicGraph(APP_STATE.vCubic);
+      applyExplodedState();
+      updateBetzDiagram(APP_STATE.betzLambda);
+      updateZoneGraph();
+      renderQcm();
+      renderExam1();
+      renderExam2();
+      bindProofs();
+    }
+
+    // =========================================================================
+    // INITIALISATION
+    // =========================================================================
+    window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      initCubicCurve();
+      initBetzCurve();
+      bindSvgHits();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(APP_STATE, saved);
+          }
+        } catch (e) {}
+      }
+
+      applyAllUI();
+      startAnimationLoop();
+      updateScrollProgress();
+
+      // Vérifier KaTeX & icônes Lucide
+      if (typeof renderMathInElement === `function`) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      // Auto-diagnostic après premier cycle d'animation
+      requestAnimationFrame(() => {
+        runSvgDiagnostic();
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Chapitre VI : Panneau solaire photovoltaïque — Révision EEIA S5 (Slides 55–83)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted semantic surfaces */
+      --secondary-tint: #eaf2f5;
+      --amber-tint: #fdf5dc;
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-tint: #e8f3ee;
+      --warning: #d99000;
+      --error-tint: #fdeceb;
+      --chip-bg: #f5e6c4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --nav-shadow: 0 2px 10px color-mix(in srgb, var(--on-surface) 6%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sticky navigation bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--background) 96%, var(--surface-container-low));
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--nav-shadow);
+    }
+    .top-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover, .nav-link.is-current {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .nav-progress-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary-container));
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing dossier bars & typography */
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.45;
+      max-width: 72ch;
+      margin: 0 0 var(--space-lg);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-card.is-amber { border-top-color: var(--warning); }
+    .kpi-card.is-green { border-top-color: var(--positive); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--input-border);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-accent:hover { background: var(--primary); }
+    .btn-amber {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-amber:hover { background: var(--surface-container-high); }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* Pedagogical progressive steps & callouts */
+    .step-flow {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .step-item {
+      border-left: 3px solid var(--secondary);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    .callout-trap {
+      background: var(--amber-tint);
+      border-left: 4px solid var(--warning);
+    }
+    .callout-keep {
+      background: var(--positive-tint);
+      border-left: 4px solid var(--positive);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .callout-trap .callout-title { color: var(--tertiary); }
+    .callout-keep .callout-title { color: var(--positive); }
+
+    /* Formula display box */
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Toggleable reveal blocks */
+    .reveal-panel {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .reveal-panel[hidden] { display: none; }
+
+    /* Mastery checkbox pill */
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-toggle.is-done {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive SVG Panels */
+    .viz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .viz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--input-border);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--surface-container); }
+    .tab-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 310px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover, .svg-hotspot.is-selected {
+      opacity: 0.9;
+    }
+    .svg-hotspot:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .inspector-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 260px;
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Slider controls */
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin: var(--space-md) 0;
+    }
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .readout-pill {
+      font-family: var(--font-label);
+      font-weight: 600;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--secondary);
+    }
+
+    .live-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .mini-stat {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .mini-stat-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Quiz & Mock Exam styles */
+    .quiz-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border-top: var(--section-rule);
+      margin-bottom: var(--space-lg);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--input-border);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn.is-selected {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .feedback-box.is-ok {
+      background: var(--positive-tint);
+      border-left-color: var(--positive);
+    }
+    .feedback-box.is-ko {
+      background: var(--error-tint);
+      border-left-color: var(--error);
+    }
+
+    /* Exam inputs */
+    .exam-select, .exam-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .exam-select { padding-right: var(--space-xl); }
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .match-row:last-child { border-bottom: none; }
+    .exam-summary-banner {
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background: var(--secondary-tint);
+      border: 1px solid var(--secondary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .theme-section[hidden] { display: none; }
+
+    /* Container query example on card wrapper */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .spec-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .spec-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .top-nav-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .nav-links {
+        display: none;
+      }
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+      .figure-card, .viz-shell, .inspector-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de navigation fixe avec barre de progression -->
+  <nav class="top-nav" aria-label="Navigation du chapitre VI">
+    <div class="top-nav-inner">
+      <div class="nav-brand">
+        <span class="dossier-pill">EEIA S5 · Chap. VI</span>
+        <span class="dossier-meta">Slides 55–83</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#sec-tech">01 Tech &amp; STC</a>
+        <a class="nav-link" href="#sec-curves">02 Courbes &amp; Modèles</a>
+        <a class="nav-link" href="#sec-env">03 Temp. &amp; Éclairement</a>
+        <a class="nav-link" href="#sec-assoc">04 Associations &amp; Pose</a>
+        <a class="nav-link" href="#sec-qcm">05 QCM</a>
+        <a class="nav-link" href="#sec-exam">06 Examens blancs</a>
+      </div>
+      <div class="nav-progress-status">
+        <span id="nav-mastery-count">0/6 fiches</span>
+        <span aria-hidden="true">·</span>
+        <span id="nav-qcm-score">QCM 0/10</span>
+      </div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Progression globale de révision" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progressbar">
+      <div class="progress-fill" id="global-progress-fill"></div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+
+    <!-- En-tête éditorial statique -->
+    <header class="hero">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Cours Énergies Renouvelables</span>
+          <span class="dossier-meta">Chapitre VI · Panneau solaire photovoltaïque · Slides 55 à 83</span>
+        </div>
+        <span class="dossier-meta">Révision &amp; Simulation Interactive</span>
+      </div>
+
+      <h1 class="hero-title">Panneau solaire photovoltaïque</h1>
+      <p class="standfirst">
+        Maîtrise complète des slides 55 à 83 : technologies monocristalline et polycristalline, conditions STC, point de puissance maximale (MPP), schémas équivalents, simulations LTspice, dérives thermiques, éclairement, associations et modes d'installation.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Conditions STC</div>
+          <div class="kpi-value">$1000\,\text{W/m}^2$ · $25\,^\circ\text{C}$</div>
+          <div class="kpi-sub">Spectre $\text{AM } 1{,}5$ · Plage $-40$ à $+85\,^\circ\text{C}$</div>
+        </div>
+        <div class="kpi-card is-amber">
+          <div class="kpi-label">Sunmodule Plus SW 255 mono</div>
+          <div class="kpi-value">$255\,\text{W}_p$ · $\eta = 15{,}21\,\%$</div>
+          <div class="kpi-sub">$V_{mpp}=31{,}4\,\text{V}$ · $I_{mpp}=8{,}15\,\text{A}$ · $S=1{,}6767\,\text{m}^2$</div>
+        </div>
+        <div class="kpi-card is-amber">
+          <div class="kpi-label">Effet thermique ($\gamma_P$)</div>
+          <div class="kpi-value">$-0{,}45\,\%/^\circ\text{C}$</div>
+          <div class="kpi-sub">À $45\,^\circ\text{C}$ : $-9\,\%$ ($P_{\max}\approx 232{,}1\,\text{W}$)</div>
+        </div>
+        <div class="kpi-card is-green">
+          <div class="kpi-label">Cellule LTspice (1N914)</div>
+          <div class="kpi-value">$V_{\text{MPP}}\approx 0{,}60\,\text{V}$</div>
+          <div class="kpi-sub">$I_{\text{MPP}}\approx 31{,}8\,\text{mA}$ · $P_{\text{MPP}}\approx 19{,}1\,\text{mW}$</div>
+        </div>
+      </div>
+
+      <!-- Filtres par thème -->
+      <div class="filter-bar" aria-label="Filtrer le cours par thème">
+        <div class="filter-group">
+          <span class="dossier-meta">Filtrer par thème :</span>
+          <button type="button" class="filter-btn is-active" data-filter="all" onclick="setThemeFilter('all')">Tous les thèmes</button>
+          <button type="button" class="filter-btn" data-filter="tech-stc" onclick="setThemeFilter('tech-stc')">Technologies &amp; STC</button>
+          <button type="button" class="filter-btn" data-filter="curves-models" onclick="setThemeFilter('curves-models')">Courbes, MPP &amp; LTspice</button>
+          <button type="button" class="filter-btn" data-filter="temp-irradiance" onclick="setThemeFilter('temp-irradiance')">Température &amp; Éclairement</button>
+          <button type="button" class="filter-btn" data-filter="assoc-install" onclick="setThemeFilter('assoc-install')">Associations &amp; Installation</button>
+        </div>
+        <span class="dossier-meta" id="filter-status-label">Affichage : chapitre complet (slides 55–83)</span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         SECTION 01 : TECHNOLOGIES, STC & RENDEMENT
+    ========================================================= -->
+    <section id="sec-tech" class="theme-section" data-theme="tech-stc">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill">Technologies &amp; STC</span>
+          <span class="dossier-meta">Comparatif panneaux · Conditions STC · Puissance &amp; Rendement</span>
+        </div>
+        <button type="button" class="mastery-toggle" data-mastery="tech-stc" onclick="toggleMastery('tech-stc')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Marquer comme maîtrisé</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Technologies photovoltaïques, conditions STC et rendement</h2>
+      <p class="section-deck">
+        Les performances nominales d'un panneau photovoltaïque sont toujours définies dans des conditions de référence normalisées (STC) et comparées entre filières monocristalline et polycristalline.
+      </p>
+
+      <div class="card-grid">
+        <!-- Fiche 1 : STC & plage admissible -->
+        <article class="figure-card">
+          <div class="dossier-left" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <h3 class="card-title" style="margin: 0;">Conditions STC et plage admissible</h3>
+            <span class="index-num">Fiche 1A</span>
+          </div>
+          <div class="step-flow">
+            <div class="step-item">
+              <span class="step-tag">Définition</span>
+              Les <strong>STC (Standard Test Conditions)</strong> fixent un éclairement $G = 1000\,\text{W/m}^2$, une température de cellule $T_{\text{cellule}} = 25\,^\circ\text{C}$ et un spectre lumineux $\text{AM } 1{,}5$.
+            </div>
+            <div class="step-item">
+              <span class="step-tag">Sens physique</span>
+              $G = 1000\,\text{W/m}^2$ correspond au flux solaire maximal reçu par mètre carré sous un ciel dégagé à la masse d'air $\text{AM } 1{,}5$, avec une cellule maintenue à $25\,^\circ\text{C}$ (température de laboratoire, inférieure à la température réelle en plein soleil).
+            </div>
+            <div class="step-item">
+              <span class="step-tag">Rôle</span>
+              Permettre de comparer objectivement tous les modules photovoltaïques sur une base identique (puissance crête $\text{W}_p$). En fonctionnement réel, la plage de température admissible des modules est $-40\,^\circ\text{C} \le T \le +85\,^\circ\text{C}$.
+            </div>
+          </div>
+
+          <div class="callout callout-trap">
+            <div class="callout-title"><i data-lucide="alert-triangle" aria-hidden="true"></i> Piège d'examen</div>
+            Dans les conditions STC, $25\,^\circ\text{C}$ désigne la <strong>température de la cellule</strong> ($T_{\text{cellule}}$) et non la température ambiante de l'air extérieur. En plein soleil, la cellule chauffe au-delà de l'air ambiant (ex. $45\,^\circ\text{C}$).
+          </div>
+        </article>
+
+        <!-- Fiche 2 : Puissance MPP & Rendement -->
+        <article class="figure-card">
+          <div class="dossier-left" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <h3 class="card-title" style="margin: 0;">Puissance au MPP et rendement $\eta$</h3>
+            <span class="index-num">Fiche 1B</span>
+          </div>
+          <div class="formula-box">
+            <div class="formula-label">Formules exactes du cours</div>
+            $$P_{\max} = V_{mp} \times I_{mp}$$
+            $$\eta = \frac{P_{\max}}{G \times S} \times 100 = \frac{P_{\max}}{P_{\text{incidente}}} \times 100 \quad \text{avec} \quad P_{\text{incidente}} = G \times S \quad \text{et} \quad S = L \times l$$
+          </div>
+          <div class="step-flow">
+            <div class="step-item">
+              <span class="step-tag">Exemple du cours — Sunmodule Plus SW 255 mono</span>
+              $P_{\max} = 255\,\text{W}_p$, $V_{mpp} = 31{,}4\,\text{V}$, $I_{mpp} = 8{,}15\,\text{A}$, $L = 1{,}675\,\text{m}$, $l = 1{,}001\,\text{m}$.
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleReveal('rev-rendement', this)">
+            Afficher le détail du calcul
+          </button>
+          <div id="rev-rendement" class="reveal-panel" hidden>
+            <p style="margin-top: 0;"><strong>1. Surface du module :</strong> $S = L \times l = 1{,}675 \times 1{,}001 = 1{,}6767\,\text{m}^2$.</p>
+            <p><strong>2. Puissance lumineuse incidente (STC, $G = 1000\,\text{W/m}^2$) :</strong> $P_{\text{incidente}} = G \times S = 1000 \times 1{,}6767 = 1676{,}7\,\text{W}$.</p>
+            <p style="margin-bottom: 0;"><strong>3. Rendement :</strong> $\eta = \frac{255}{1676{,}7} \times 100 = 15{,}21\,\%$.</p>
+          </div>
+
+          <div class="callout callout-keep">
+            <div class="callout-title"><i data-lucide="check-square" aria-hidden="true"></i> À retenir</div>
+            Toujours convertir les dimensions du panneau données en millimètres ($1675\,\text{mm} \times 1001\,\text{mm}$) en mètres avant de calculer $S = L \times l$ en $\text{m}^2$.
+          </div>
+        </article>
+      </div>
+
+      <!-- Tableau comparatif Monocristallin vs Polycristallin -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="card-title">Comparatif technologique : Monocristallin vs Polycristallin</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Technologie</th>
+                <th>Module du cours</th>
+                <th>Puissance</th>
+                <th>Rendement $\eta$ (module)</th>
+                <th>Plage typique $\eta$</th>
+                <th>Dimensions &amp; Repères</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monocristallin</strong></td>
+                <td>BenQ Solar</td>
+                <td class="mono-num">$320\text{--}333\,\text{W}$</td>
+                <td class="mono-num">$19{,}6\text{--}20{,}4\,\%$</td>
+                <td class="mono-num">$12\text{--}22\,\%$</td>
+                <td class="mono-num">$1559 \times 1046 \times 46\,\text{mm}$ · $V_{mp} = 54{,}7\,\text{V}$</td>
+              </tr>
+              <tr>
+                <td><strong>Polycristallin</strong></td>
+                <td>Trina Solar TSM-PC/PA14</td>
+                <td class="mono-num">$285\text{--}305\,\text{W}_p$</td>
+                <td class="mono-num">$14{,}7\text{--}15{,}7\,\%$</td>
+                <td class="mono-num">$11\text{--}15\,\%$</td>
+                <td class="mono-num">$1956 \times 972 \times 40\,\text{mm}$</td>
+              </tr>
+              <tr>
+                <td><strong>Monocristallin (cas d'étude)</strong></td>
+                <td>Sunmodule Plus SW 255 mono</td>
+                <td class="mono-num">$255\,\text{W}_p$</td>
+                <td class="mono-num">$15{,}21\,\%$</td>
+                <td class="mono-num">$12\text{--}22\,\%$</td>
+                <td class="mono-num">$L=1{,}675\,\text{m} \times l=1{,}001\,\text{m}$ · $V_{mpp}=31{,}4\,\text{V}$, $I_{mpp}=8{,}15\,\text{A}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02 : COURBES I-V / P-V, SCHÉMAS ÉQUIVALENTS & LTSPICE
+    ========================================================= -->
+    <section id="sec-curves" class="theme-section" data-theme="curves-models">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill">Courbes &amp; Modèles</span>
+          <span class="dossier-meta">Courbes $I\text{-}V$ et $P\text{-}V$ · Schémas équivalents · Modèles LTspice</span>
+        </div>
+        <button type="button" class="mastery-toggle" data-mastery="curves-models" onclick="toggleMastery('curves-models')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Marquer comme maîtrisé</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Caractéristique $I\text{-}V$, courbe $P\text{-}V$ et modèles électriques</h2>
+      <p class="section-deck">
+        Cliquez sur les points remarquables des courbes et sur les dipôles des schémas équivalents pour afficher leur sens physique et leur rôle dans l'inspecteur latéral.
+      </p>
+
+      <!-- 2.1 Courbes I-V et P-V interactives -->
+      <div class="viz-shell" style="margin-bottom: var(--space-lg);">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">Courbes $I\text{-}V$ et $P\text{-}V$ — Sunmodule Plus SW 255 mono (STC)</h3>
+            <div class="dossier-meta">Cliquez sur $I_{cc}$, $\text{MPP}(U_{pm}, I_{pm})$ ou $U_v$, ou déplacez le point de fonctionnement</div>
+          </div>
+          <button type="button" class="btn btn-amber btn-sm" onclick="jumpToMpp()">Placer au point MPP</button>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="svg-stage" style="min-height: 330px;">
+              <svg id="iv-pv-svg" viewBox="0 0 640 340" role="img" aria-label="Courbes caractéristiques I-V et P-V du panneau Sunmodule Plus SW 255 mono">
+                <!-- Gridlines -->
+                <line x1="65" y1="40" x2="575" y2="40" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+                <line x1="65" y1="100" x2="575" y2="100" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+                <line x1="65" y1="160" x2="575" y2="160" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+                <line x1="65" y1="220" x2="575" y2="220" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+                <line x1="192" y1="40" x2="192" y2="280" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+                <line x1="320" y1="40" x2="320" y2="280" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+                <line x1="447" y1="40" x2="447" y2="280" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+
+                <!-- Axes -->
+                <line x1="65" y1="280" x2="585" y2="280" stroke="var(--on-surface)" stroke-width="1.5" />
+                <line x1="65" y1="30" x2="65" y2="280" stroke="var(--data-1)" stroke-width="1.5" />
+                <line x1="575" y1="30" x2="575" y2="280" stroke="var(--data-2)" stroke-width="1.5" />
+
+                <!-- Power rectangle under operating point -->
+                <rect id="iv-op-rect" x="65" y="102" width="415" height="178" fill="var(--primary-container)" fill-opacity="0.16" stroke="var(--data-2)" stroke-dasharray="4 3" />
+
+                <!-- Curves rendered by JS -->
+                <path id="iv-curve-path" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" />
+                <path id="pv-curve-path" fill="none" stroke="var(--data-2)" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Guide dashed lines for MPP -->
+                <line id="mpp-v-guide" x1="480" y1="62" x2="480" y2="280" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <line id="mpp-i-guide" x1="65" y1="102" x2="480" y2="102" stroke="var(--data-1)" stroke-width="1.2" stroke-dasharray="4 3" />
+
+                <!-- Axis labels -->
+                <text x="65" y="22" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">I (A)</text>
+                <text x="552" y="22" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">P (W)</text>
+                <text x="320" y="325" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" font-weight="600">Tension U (V)</text>
+
+                <!-- Ticks -->
+                <text x="65" y="298" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0</text>
+                <text x="192" y="298" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">10 V</text>
+                <text x="320" y="298" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">20 V</text>
+                <text x="447" y="298" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">30 V</text>
+                <text x="555" y="298" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Uv</text>
+
+                <text x="55" y="284" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0</text>
+                <text x="55" y="164" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">5 A</text>
+                <text x="55" y="76" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">Icc</text>
+
+                <text x="583" y="284" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0 W</text>
+                <text x="583" y="164" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">130 W</text>
+                <text x="583" y="66" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">255 Wp</text>
+
+                <!-- Dynamic operating point -->
+                <circle id="iv-op-dot" cx="480" cy="102" r="5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2" />
+                <circle id="pv-op-dot" cx="480" cy="62" r="5" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2" />
+
+                <!-- Clickable hotspots -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Point Icc court-circuit" onclick="selectCurvePoint('icc')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCurvePoint('icc')">
+                  <circle cx="65" cy="72" r="14" fill="transparent" />
+                  <circle cx="65" cy="72" r="6" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2" />
+                  <text x="80" y="68" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">Icc (U = 0)</text>
+                </g>
+
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Point MPP puissance maximale" onclick="selectCurvePoint('mpp')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCurvePoint('mpp')">
+                  <circle id="hotspot-mpp-pv" cx="466" cy="62" r="16" fill="transparent" />
+                  <circle id="hotspot-mpp-dot" cx="466" cy="62" r="7" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+                  <text x="415" y="48" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">MPP (Upm, Ipm)</text>
+                </g>
+
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Point Uv circuit ouvert" onclick="selectCurvePoint('uv')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCurvePoint('uv')">
+                  <circle cx="555" cy="280" r="14" fill="transparent" />
+                  <circle cx="555" cy="280" r="6" fill="var(--data-4)" stroke="var(--surface-container-low)" stroke-width="2" />
+                  <text x="530" y="264" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">Uv (I = 0)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="control-row">
+              <div>
+                <label class="control-label" for="slider-voltage">Tension de fonctionnement $U$ (V)</label>
+                <input type="range" id="slider-voltage" min="0" max="38" step="0.2" value="31.4" oninput="updateOperatingPoint(this.value)">
+              </div>
+              <div class="readout-pill" id="readout-voltage">31.4 V</div>
+            </div>
+
+            <div class="live-metrics">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Tension $U$</div>
+                <div class="mini-stat-val" id="op-u-val">31.4 V</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Courant $I$</div>
+                <div class="mini-stat-val" id="op-i-val">8.15 A</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Puissance $P = U \cdot I$</div>
+                <div class="mini-stat-val" id="op-p-val">255.9 W</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Régime</div>
+                <div class="mini-stat-val" id="op-regime-val">Point MPP</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector-panel" aria-live="polite">
+            <div class="inspector-kicker" id="curve-insp-kicker">Point caractéristique sélectionné</div>
+            <h4 class="inspector-title" id="curve-insp-title">Point MPP $(U_{pm}, I_{pm})$ — Maximum Power Point</h4>
+            <div id="curve-insp-body">
+              <p><strong>Définition :</strong> Couple tension-courant $(V_{mp}, I_{mp})$ ou $(U_{pm}, I_{pm})$ pour lequel le produit $P = U \times I$ atteint son maximum $P_{\max}$.</p>
+              <p><strong>Sens physique :</strong> Au coude de la courbe $I\text{-}V$, le panneau délivre simultanément une tension élevée et un courant encore proche de $I_{cc}$. La surface du rectangle $U \times I$ est maximale.</p>
+              <p><strong>Cas Sunmodule Plus SW 255 mono :</strong> $V_{mpp} = 31{,}4\,\text{V}$, $I_{mpp} = 8{,}15\,\text{A}$, $P_{\max} = 255\,\text{W}_p$.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 2.2 Schémas équivalents de la cellule PV -->
+      <div class="viz-shell" style="margin-bottom: var(--space-lg);">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">Schémas équivalents d'une cellule photovoltaïque</h3>
+            <div class="dossier-meta">Basculez entre les 3 modèles et cliquez sur chaque composant du circuit</div>
+          </div>
+          <div class="tab-row" role="tablist" aria-label="Modèles équivalents de la cellule PV">
+            <button type="button" class="tab-btn" id="eq-tab-dark" onclick="setEquivMode('dark')">1. Sans lumière</button>
+            <button type="button" class="tab-btn" id="eq-tab-ideal" onclick="setEquivMode('ideal')">2. Sous éclairage</button>
+            <button type="button" class="tab-btn is-active" id="eq-tab-real" onclick="setEquivMode('real')">3. Avec pertes</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage" style="min-height: 290px;">
+            <svg id="equiv-svg" viewBox="0 0 600 260" role="img" aria-label="Schéma électrique équivalent de la cellule photovoltaïque">
+              <!-- Outer bus lines -->
+              <line x1="70" y1="60" x2="500" y2="60" stroke="var(--on-surface)" stroke-width="2" />
+              <line x1="70" y1="200" x2="500" y2="200" stroke="var(--on-surface)" stroke-width="2" />
+
+              <!-- Photodiode current source Iph (hidden in dark mode) -->
+              <g id="eq-comp-iph" class="svg-hotspot" tabindex="0" role="button" aria-label="Source de courant Iph" onclick="selectEquivPart('iph')" onkeydown="if(event.key==='Enter'||event.key===' ')selectEquivPart('iph')">
+                <line x1="110" y1="60" x2="110" y2="105" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="110" y1="155" x2="110" y2="200" stroke="var(--on-surface)" stroke-width="2" />
+                <circle cx="110" cy="130" r="25" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2.5" />
+                <line x1="110" y1="145" x2="110" y2="117" stroke="var(--secondary)" stroke-width="2" />
+                <polygon points="110,111 104,121 116,121" fill="var(--secondary)" />
+                <text x="110" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--secondary)">Iph</text>
+              </g>
+
+              <!-- Diode (always present) -->
+              <g id="eq-comp-diode" class="svg-hotspot" tabindex="0" role="button" aria-label="Diode de jonction PN" onclick="selectEquivPart('diode')" onkeydown="if(event.key==='Enter'||event.key===' ')selectEquivPart('diode')">
+                <line x1="220" y1="60" x2="220" y2="112" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="220" y1="148" x2="220" y2="200" stroke="var(--on-surface)" stroke-width="2" />
+                <polygon points="200,148 240,148 220,114" fill="var(--amber-tint)" stroke="var(--tertiary)" stroke-width="2.5" />
+                <line x1="200" y1="112" x2="240" y2="112" stroke="var(--tertiary)" stroke-width="3" />
+                <text x="220" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">Diode D</text>
+              </g>
+
+              <!-- Rsh (only in real mode) -->
+              <g id="eq-comp-rsh" class="svg-hotspot" tabindex="0" role="button" aria-label="Résistance parallèle Rsh" onclick="selectEquivPart('rsh')" onkeydown="if(event.key==='Enter'||event.key===' ')selectEquivPart('rsh')">
+                <line x1="330" y1="60" x2="330" y2="95" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="330" y1="165" x2="330" y2="200" stroke="var(--on-surface)" stroke-width="2" />
+                <rect x="316" y="95" width="28" height="70" rx="2" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2.5" />
+                <text x="330" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">Rsh</text>
+              </g>
+
+              <!-- Rs (only in real mode) -->
+              <g id="eq-comp-rs" class="svg-hotspot" tabindex="0" role="button" aria-label="Résistance série Rs" onclick="selectEquivPart('rs')" onkeydown="if(event.key==='Enter'||event.key===' ')selectEquivPart('rs')">
+                <rect x="390" y="46" width="68" height="28" rx="2" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2.5" />
+                <text x="424" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">Rs</text>
+              </g>
+
+              <!-- Output terminals & Load -->
+              <g id="eq-comp-load" class="svg-hotspot" tabindex="0" role="button" aria-label="Bornes de sortie et charge" onclick="selectEquivPart('load')" onkeydown="if(event.key==='Enter'||event.key===' ')selectEquivPart('load')">
+                <circle cx="500" cy="60" r="5" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+                <circle cx="500" cy="200" r="5" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="500" y1="60" x2="540" y2="60" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="500" y1="200" x2="540" y2="200" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="540" y1="60" x2="540" y2="95" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="540" y1="165" x2="540" y2="200" stroke="var(--on-surface)" stroke-width="2" />
+                <rect x="524" y="95" width="32" height="70" rx="2" fill="var(--positive-tint)" stroke="var(--positive)" stroke-width="2" />
+                <text x="540" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--positive)">Charge</text>
+              </g>
+
+              <!-- Mode caption -->
+              <text id="eq-svg-caption" x="300" y="240" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">Modèle complet avec pertes : Iph // Diode // Rsh et Rs en série</text>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-live="polite">
+            <div class="inspector-kicker" id="eq-insp-kicker">Composant du schéma équivalent</div>
+            <h4 class="inspector-title" id="eq-insp-title">Modèle complet avec pertes ($R_s$ et $R_{sh}$)</h4>
+            <div id="eq-insp-body">
+              <p><strong>Définition :</strong> Modèle électrique réaliste associant la source de photocourant $I_{ph}$, la diode de jonction, la résistance parallèle $R_{sh}$ et la résistance série $R_s$.</p>
+              <p><strong>Rôle :</strong> Représenter fidèlement la chute de tension interne ($R_s$) et les courants de fuite ($R_{sh}$) afin de simuler la courbe $I\text{-}V$ réelle sous LTspice.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 2.3 Modèles LTspice : 1N914, 1 cellule vs 4 cellules parallèle -->
+      <div class="viz-shell">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">Simulation LTspice : 1 cellule vs 4 cellules en parallèle</h3>
+            <div class="dossier-meta">Diode <code>1N914</code> · $I_{ph}=35\,\text{mA}$ · $R_{sh}=1500\,\Omega$ · $R_s=1\,\Omega$</div>
+          </div>
+          <div class="tab-row">
+            <button type="button" class="tab-btn is-active" id="lt-tab-1" onclick="setLtspiceMode(1)">1 cellule</button>
+            <button type="button" class="tab-btn" id="lt-tab-4" onclick="setLtspiceMode(4)">4 cellules en parallèle</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="svg-stage" style="min-height: 260px;">
+              <svg id="ltspice-svg" viewBox="0 0 600 240" role="img" aria-label="Schéma LTspice de la cellule PV avec diode 1N914">
+                <rect x="20" y="18" width="560" height="204" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="36" y="42" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">NETLIST LTSPICE — PARAMÈTRES DU COURS</text>
+
+                <!-- Wires -->
+                <line x1="70" y1="75" x2="500" y2="75" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="70" y1="185" x2="500" y2="185" stroke="var(--on-surface)" stroke-width="2" />
+
+                <!-- Iph -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Iph 35 mA" onclick="selectLtPart('iph')" onkeydown="if(event.key==='Enter'||event.key===' ')selectLtPart('iph')">
+                  <line x1="115" y1="75" x2="115" y2="105" stroke="var(--on-surface)" stroke-width="2" />
+                  <line x1="115" y1="155" x2="115" y2="185" stroke="var(--on-surface)" stroke-width="2" />
+                  <circle cx="115" cy="130" r="22" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2" />
+                  <line x1="115" y1="144" x2="115" y2="118" stroke="var(--secondary)" stroke-width="2" />
+                  <polygon points="115,112 110,121 120,121" fill="var(--secondary)" />
+                  <text id="lt-iph-label" x="115" y="204" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">Iph = 35 mA</text>
+                </g>
+
+                <!-- Diode 1N914 -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Diode 1N914" onclick="selectLtPart('diode')" onkeydown="if(event.key==='Enter'||event.key===' ')selectLtPart('diode')">
+                  <line x1="225" y1="75" x2="225" y2="112" stroke="var(--on-surface)" stroke-width="2" />
+                  <line x1="225" y1="148" x2="225" y2="185" stroke="var(--on-surface)" stroke-width="2" />
+                  <polygon points="208,148 242,148 225,114" fill="var(--amber-tint)" stroke="var(--tertiary)" stroke-width="2" />
+                  <line x1="208" y1="112" x2="242" y2="112" stroke="var(--tertiary)" stroke-width="2.5" />
+                  <text x="225" y="204" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">1N914</text>
+                </g>
+
+                <!-- Rsh 1500 Ohm -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Rsh 1500 ohms" onclick="selectLtPart('rsh')" onkeydown="if(event.key==='Enter'||event.key===' ')selectLtPart('rsh')">
+                  <line x1="330" y1="75" x2="330" y2="100" stroke="var(--on-surface)" stroke-width="2" />
+                  <line x1="330" y1="160" x2="330" y2="185" stroke="var(--on-surface)" stroke-width="2" />
+                  <rect x="316" y="100" width="28" height="60" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2" />
+                  <text x="330" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--data-4)">Rsh</text>
+                  <text x="330" y="204" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">1500 Ω</text>
+                </g>
+
+                <!-- Rs 1 Ohm -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Rs 1 ohm" onclick="selectLtPart('rs')" onkeydown="if(event.key==='Enter'||event.key===' ')selectLtPart('rs')">
+                  <rect x="392" y="61" width="66" height="28" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2" />
+                  <text x="425" y="79" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">Rs = 1 Ω</text>
+                </g>
+
+                <!-- Output -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Sortie MPP LTspice" onclick="selectLtPart('out')" onkeydown="if(event.key==='Enter'||event.key===' ')selectLtPart('out')">
+                  <line x1="500" y1="75" x2="500" y2="100" stroke="var(--on-surface)" stroke-width="2" />
+                  <line x1="500" y1="160" x2="500" y2="185" stroke="var(--on-surface)" stroke-width="2" />
+                  <rect x="480" y="100" width="40" height="60" fill="var(--positive-tint)" stroke="var(--positive)" stroke-width="2" />
+                  <text x="500" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--positive)">Rload</text>
+                  <text id="lt-out-label" x="500" y="204" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--positive)">19,1 mW</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="live-metrics">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Configuration</div>
+                <div class="mini-stat-val" id="lt-cfg-val">1 cellule</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">$V_{\text{MPP}}$</div>
+                <div class="mini-stat-val" id="lt-vmpp-val">≈ 0,60 V</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">$I_{\text{MPP}}$</div>
+                <div class="mini-stat-val" id="lt-impp-val">≈ 31,8 mA</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">$P_{\text{MPP}}$</div>
+                <div class="mini-stat-val" id="lt-pmpp-val">≈ 19,1 mW</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector-panel" aria-live="polite">
+            <div class="inspector-kicker" id="lt-insp-kicker">Résultat simulation LTspice</div>
+            <h4 class="inspector-title" id="lt-insp-title">1 cellule vs 4 cellules en parallèle</h4>
+            <div id="lt-insp-body">
+              <p><strong>1 cellule :</strong> avec $I_{ph} = 35\,\text{mA}$, $R_{sh} = 1500\,\Omega$, $R_s = 1\,\Omega$ et la diode <code>1N914</code>, le point de puissance maximale vaut $V_{\text{MPP}} \approx 0{,}60\,\text{V}$, $I_{\text{MPP}} \approx 31{,}8\,\text{mA}$, soit $P_{\text{MPP}} \approx 19{,}1\,\text{mW}$.</p>
+              <p><strong>4 cellules en parallèle :</strong> la tension reste inchangée ($V_{\text{MPP}} \approx 0{,}60\,\text{V}$), tandis que le courant et la puissance sont multipliés par $4$ : $I_{\text{MPP}} = 127{,}2\,\text{mA}$ et $P_{\text{MPP}} \approx 76{,}3\,\text{mW}$.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title"><i data-lucide="alert-triangle" aria-hidden="true"></i> Piège d'examen — $R_s$ vs $R_{sh}$</div>
+          Pour une cellule performante, on souhaite une <strong>résistance série $R_s$ la plus faible possible</strong> (ici $1\,\Omega$, sinon elle crée une chute de tension $R_s \cdot I$) et une <strong>résistance shunt $R_{sh}$ la plus grande possible</strong> (ici $1500\,\Omega$, sinon elle dérive du courant de fuite).
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 : INFLUENCE TEMPÉRATURE & ÉCLAIREMENT
+    ========================================================= -->
+    <section id="sec-env" class="theme-section" data-theme="temp-irradiance">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill">Température &amp; Éclairement</span>
+          <span class="dossier-meta">Dérive thermique $\gamma_P$ · Balayage LTspice $V_{oc}$ · Proportionnalité $I_{ph}(G)$</span>
+        </div>
+        <button type="button" class="mastery-toggle" data-mastery="temp-irradiance" onclick="toggleMastery('temp-irradiance')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Marquer comme maîtrisé</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Influence de la température et de l'éclairement</h2>
+      <p class="section-deck">
+        En conditions réelles, deux grandeurs gouvernent le comportement du panneau : la température de cellule $T_{\text{cellule}}$ qui abaisse la tension et la puissance maximale, et l'éclairement $G$ qui pilote proportionnellement le photocourant $I_{ph}$.
+      </p>
+
+      <div class="two-col">
+        <!-- 3.1 Température -->
+        <article class="viz-shell">
+          <div class="viz-header">
+            <div>
+              <h3 class="card-title" style="margin-bottom: var(--space-xs);">Effet de la température ($10\,^\circ\text{C}$ à $70\,^\circ\text{C}$)</h3>
+              <div class="dossier-meta">Sunmodule Plus SW 255 mono &amp; Simulation LTspice</div>
+            </div>
+            <div class="tab-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setTempPreset(25)">$25\,^\circ\text{C}$ STC</button>
+              <button type="button" class="btn btn-amber btn-sm" onclick="setTempPreset(45)">$45\,^\circ\text{C}$ Cours</button>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">Loi d'effet thermique</div>
+            $$P_{\max}(T_{\text{cellule}}) = P_{\max,\text{STC}}\left[1 + \gamma_P\left(T_{\text{cellule}} - T_{\text{cellule},\text{STC}}\right)\right]$$
+            $$\gamma_P = -0{,}0045/^\circ\text{C} \quad (-0{,}45\,\%/^\circ\text{C})$$
+          </div>
+
+          <div class="control-row">
+            <div>
+              <label class="control-label" for="slider-temp">Température cellule $T_{\text{cellule}}$ ($10\,^\circ\text{C}$ à $70\,^\circ\text{C}$)</label>
+              <input type="range" id="slider-temp" min="10" max="70" step="1" value="45" oninput="updateTempSim(this.value)">
+            </div>
+            <div class="readout-pill" id="readout-temp">45 °C</div>
+          </div>
+
+          <div class="svg-stage" style="min-height: 230px;">
+            <svg id="temp-svg" viewBox="0 0 520 220" role="img" aria-label="Courbe I-V selon la température">
+              <line x1="50" y1="30" x2="50" y2="185" stroke="var(--on-surface)" stroke-width="1.5" />
+              <line x1="50" y1="185" x2="490" y2="185" stroke="var(--on-surface)" stroke-width="1.5" />
+              <line x1="50" y1="60" x2="490" y2="60" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+              <line x1="50" y1="120" x2="490" y2="120" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+
+              <!-- Reference 25 °C -->
+              <path id="temp-ref-path" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" />
+              <!-- Active temp curve -->
+              <path id="temp-active-path" fill="none" stroke="var(--data-4)" stroke-width="3" />
+
+              <text x="56" y="24" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">I (A)</text>
+              <text x="485" y="205" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Tension U (V) — Voc baisse quand T augmente</text>
+              <text x="360" y="42" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Pointillés : 25 °C (STC)</text>
+              <text id="temp-svg-legend" x="360" y="57" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--data-4)">Actuel : 45 °C</text>
+            </svg>
+          </div>
+
+          <div class="live-metrics">
+            <div class="mini-stat">
+              <div class="mini-stat-label">$\Delta T = T_c - 25$</div>
+              <div class="mini-stat-val" id="temp-dt-val">+20 °C</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Variation</div>
+              <div class="mini-stat-val" id="temp-pct-val">-9,00 %</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">$P_{\max}(T_c)$</div>
+              <div class="mini-stat-val" id="temp-pmax-val">232,1 W</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Rendement $\eta$</div>
+              <div class="mini-stat-val" id="temp-eta-val">13,84 %</div>
+            </div>
+          </div>
+
+          <div class="callout callout-keep" style="margin-top: var(--space-md);">
+            <div class="callout-title"><i data-lucide="activity" aria-hidden="true"></i> Balayage LTspice ($25\,^\circ\text{C} \to 100\,^\circ\text{C}$)</div>
+            Dans la simulation LTspice du cours, lorsque la température passe de $25\,^\circ\text{C}$ à $100\,^\circ\text{C}$, la tension en circuit ouvert chute de <strong>$V_{oc} \approx 3{,}07\,\text{V}$</strong> à <strong>$V_{oc} \approx 2{,}62\,\text{V}$</strong>, tandis que le courant de court-circuit reste quasiment stable à <strong>$I_{sc} \approx 34{,}85 \pm 0{,}01\,\text{mA}$</strong>.
+          </div>
+        </article>
+
+        <!-- 3.2 Éclairement -->
+        <article class="viz-shell">
+          <div class="viz-header">
+            <div>
+              <h3 class="card-title" style="margin-bottom: var(--space-xs);">Effet de l'éclairement ($200$ à $1000\,\text{W/m}^2$)</h3>
+              <div class="dossier-meta">Proportionnalité directe du photocourant $I_{ph}$</div>
+            </div>
+            <div class="tab-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setIrrPreset(200)">$200\,\text{W/m}^2$</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="setIrrPreset(1000)">$1000\,\text{W/m}^2$</button>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">Loi d'éclairement</div>
+            $$I_{ph}(G) = I_{ph,\text{ref}}\left(\frac{G}{G_{\text{ref}}}\right)$$
+            $$\text{Ex. cours : } 1000\,\text{W/m}^2 \to 35\,\text{mA}, \quad 200\,\text{W/m}^2 \to 7\,\text{mA}$$
+          </div>
+
+          <div class="control-row">
+            <div>
+              <label class="control-label" for="slider-irr">Éclairement $G$ ($200$ à $1000\,\text{W/m}^2$)</label>
+              <input type="range" id="slider-irr" min="200" max="1000" step="50" value="1000" oninput="updateIrrSim(this.value)">
+            </div>
+            <div class="readout-pill" id="readout-irr">1000 W/m²</div>
+          </div>
+
+          <div class="svg-stage" style="min-height: 230px;">
+            <svg id="irr-svg" viewBox="0 0 520 220" role="img" aria-label="Courbe I-V selon l'éclairement G">
+              <line x1="50" y1="30" x2="50" y2="185" stroke="var(--on-surface)" stroke-width="1.5" />
+              <line x1="50" y1="185" x2="490" y2="185" stroke="var(--on-surface)" stroke-width="1.5" />
+              <line x1="50" y1="50" x2="490" y2="50" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+              <line x1="50" y1="118" x2="490" y2="118" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+
+              <!-- Context curves for 200 and 1000 -->
+              <path id="irr-ref-1000" fill="none" stroke="var(--data-context)" stroke-width="1.6" stroke-dasharray="4 4" />
+              <path id="irr-ref-200" fill="none" stroke="var(--data-context)" stroke-width="1.6" stroke-dasharray="4 4" />
+              <!-- Active curve -->
+              <path id="irr-active-path" fill="none" stroke="var(--data-1)" stroke-width="3" />
+
+              <text x="56" y="24" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">Iph (mA)</text>
+              <text x="485" y="205" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Tension U (V)</text>
+              <text x="58" y="45" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">35 mA (1000 W/m²)</text>
+              <text x="58" y="152" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">7 mA (200 W/m²)</text>
+            </svg>
+          </div>
+
+          <div class="live-metrics">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Éclairement $G$</div>
+              <div class="mini-stat-val" id="irr-g-val">1000 W/m²</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Ratio $G / G_{\text{ref}}$</div>
+              <div class="mini-stat-val" id="irr-ratio-val">1,00</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Courant $I_{ph}(G)$</div>
+              <div class="mini-stat-val" id="irr-iph-val">35,0 mA</div>
+            </div>
+          </div>
+
+          <div class="callout callout-trap" style="margin-top: var(--space-md);">
+            <div class="callout-title"><i data-lucide="alert-triangle" aria-hidden="true"></i> Piège d'examen</div>
+            Une baisse d'éclairement (ex. passage de $1000$ à $200\,\text{W/m}^2$) divise le courant $I_{ph}$ par $5$ ($35\,\text{mA} \to 7\,\text{mA}$), mais la tension en circuit ouvert $V_{oc}$ diminue très peu. À l'inverse, une hausse de température réduit surtout $V_{oc}$ et laisse $I_{sc}$ presque constant.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 : ASSOCIATIONS, INSTALLATION & CHRONOLOGIE SLIDES 55-83
+    ========================================================= -->
+    <section id="sec-assoc" class="theme-section" data-theme="assoc-install">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill">Associations &amp; Installation</span>
+          <span class="dossier-meta">Série · Parallèle · Mixte · Fixe &amp; Suiveurs · Ordre des slides 55–83</span>
+        </div>
+        <button type="button" class="mastery-toggle" data-mastery="assoc-install" onclick="toggleMastery('assoc-install')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Marquer comme maîtrisé</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Associations de cellules et modes d'installation</h2>
+      <p class="section-deck">
+        Comment passer d'une cellule élémentaire à un module de puissance : lois d'addition des tensions et courants, comparaison visuelle $1$ cellule vs $n$ cellules, et suivi solaire.
+      </p>
+
+      <!-- 4.1 Associations Série, Parallèle, Mixte -->
+      <div class="viz-shell" style="margin-bottom: var(--space-lg);">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">Associations série, parallèle et mixte</h3>
+            <div class="dossier-meta">Comparez la courbe d'1 cellule (trait gris) à l'association de $n$ cellules</div>
+          </div>
+          <div class="tab-row">
+            <button type="button" class="tab-btn is-active" id="assoc-tab-series" onclick="setAssocMode('series')">Série</button>
+            <button type="button" class="tab-btn" id="assoc-tab-parallel" onclick="setAssocMode('parallel')">Parallèle</button>
+            <button type="button" class="tab-btn" id="assoc-tab-mixed" onclick="setAssocMode('mixed')">Mixte ($N_s \times N_p$)</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="svg-stage" style="min-height: 290px;">
+              <svg id="assoc-svg" viewBox="0 0 600 280" role="img" aria-label="Comparaison courbe I-V d'une cellule versus association de cellules">
+                <!-- Left half: schematic diagram -->
+                <rect x="14" y="16" width="230" height="248" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+                <text x="129" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)" id="assoc-sch-title">SCHÉMA SÉRIE</text>
+                <g id="assoc-schematic-layer"></g>
+
+                <!-- Right half: I-V comparison -->
+                <line x1="285" y1="35" x2="285" y2="235" stroke="var(--on-surface)" stroke-width="1.5" />
+                <line x1="285" y1="235" x2="575" y2="235" stroke="var(--on-surface)" stroke-width="1.5" />
+                <path id="assoc-cell1-path" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3" />
+                <path id="assoc-group-path" fill="none" stroke="var(--data-1)" stroke-width="3" />
+                <text x="292" y="28" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">I total</text>
+                <text x="572" y="254" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">V total</text>
+                <text x="395" y="45" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Pointillés : 1 cellule</text>
+                <text id="assoc-curve-label" x="395" y="60" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">Trait plein : n cellules</text>
+              </svg>
+            </div>
+
+            <div class="control-row">
+              <div>
+                <label class="control-label" for="slider-ncells" id="label-ncells">Nombre de cellules $n$ (1 à 4)</label>
+                <input type="range" id="slider-ncells" min="2" max="4" step="1" value="3" oninput="updateAssocN(this.value)">
+              </div>
+              <div class="readout-pill" id="readout-ncells">n = 3</div>
+            </div>
+          </div>
+
+          <aside class="inspector-panel">
+            <div class="inspector-kicker">Lois d'association du cours</div>
+            <h4 class="inspector-title" id="assoc-insp-title">Association en série</h4>
+            <div class="formula-box" id="assoc-formula-box" style="margin-top: var(--space-sm);">
+              $$V_{\text{total}} = \sum V_i \qquad I_{\text{total}} = I_1 = \dots = I_n$$
+            </div>
+            <div id="assoc-insp-body">
+              <p><strong>Principe :</strong> Les cellules sont reliées pôle $+$ au pôle $-$ les unes à la suite des autres. Les tensions s'additionnent ($n \times V_{\text{cellule}}$) tandis que le courant reste égal à celui d'une cellule.</p>
+              <p><strong>Rôle :</strong> Élever la tension de sortie d'un panneau (une seule cellule silicium ne délivrant qu'environ $0{,}6\,\text{V}$).</p>
+            </div>
+            <div class="formula-box" style="margin-bottom: 0;">
+              <div class="formula-label">Rappel des trois lois</div>
+              <p style="margin: 0 0 var(--space-xs);"><strong>Parallèle :</strong> $V_{\text{total}} = V_1 = \dots = V_n$ et $I_{\text{total}} = \sum I_i$</p>
+              <p style="margin: 0 0 var(--space-xs);"><strong>Série :</strong> $V_{\text{total}} = \sum V_i$ et $I_{\text{total}} = I_1 = \dots = I_n$</p>
+              <p style="margin: 0;"><strong>Mixte :</strong> Combine $N_s$ cellules en série et $N_p$ branches en parallèle.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 4.2 Modes d'installation -->
+      <div class="viz-shell" style="margin-bottom: var(--space-lg);">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">Modes d'installation : Fixe, Suiveur mono-axial, Suiveur bi-axial</h3>
+            <div class="dossier-meta">Cliquez sur un mode ou déplacez la course du soleil pour comparer l'orientation</div>
+          </div>
+          <div class="tab-row">
+            <button type="button" class="tab-btn is-active" id="inst-tab-fixe" onclick="setInstallMode('fixe')">Installation fixe</button>
+            <button type="button" class="tab-btn" id="inst-tab-mono" onclick="setInstallMode('mono')">Suiveur mono-axial</button>
+            <button type="button" class="tab-btn" id="inst-tab-bi" onclick="setInstallMode('bi')">Suiveur bi-axial</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="svg-stage" style="min-height: 240px;">
+              <svg id="install-svg" viewBox="0 0 560 230" role="img" aria-label="Comparaison des modes d'installation photovoltaïque">
+                <!-- Sky arc -->
+                <path d="M 60 175 Q 280 20 500 175" fill="none" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1.5" />
+                <!-- Ground -->
+                <line x1="30" y1="190" x2="530" y2="190" stroke="var(--on-surface)" stroke-width="2" />
+
+                <!-- Sun position -->
+                <g id="inst-sun-group">
+                  <circle id="inst-sun-circle" cx="280" cy="65" r="16" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2" />
+                  <line id="inst-sun-ray" x1="280" y1="81" x2="280" y2="145" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 3" />
+                </g>
+
+                <!-- Mast & Panel -->
+                <line x1="280" y1="190" x2="280" y2="152" stroke="var(--on-surface)" stroke-width="4" />
+                <g id="inst-panel-group" transform="translate(280,152) rotate(0)">
+                  <rect x="-55" y="-8" width="110" height="12" rx="2" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5" />
+                  <line x1="-25" y1="-8" x2="-25" y2="4" stroke="var(--surface-container-low)" stroke-width="1" />
+                  <line x1="0" y1="-8" x2="0" y2="4" stroke="var(--surface-container-low)" stroke-width="1" />
+                  <line x1="25" y1="-8" x2="25" y2="4" stroke="var(--surface-container-low)" stroke-width="1" />
+                </g>
+
+                <!-- Axis badge -->
+                <text id="inst-svg-note" x="280" y="216" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Mode fixe : inclinaison et orientation constantes</text>
+              </svg>
+            </div>
+            <div class="control-row">
+              <div>
+                <label class="control-label" for="slider-sun">Position du soleil (Matin → Midi → Soir)</label>
+                <input type="range" id="slider-sun" min="-55" max="55" step="1" value="0" oninput="updateSunAngle(this.value)">
+              </div>
+              <div class="readout-pill" id="readout-sun">Midi (0°)</div>
+            </div>
+          </div>
+
+          <aside class="inspector-panel" aria-live="polite">
+            <div class="inspector-kicker" id="inst-insp-kicker">Mode d'installation sélectionné</div>
+            <h4 class="inspector-title" id="inst-insp-title">Installation fixe</h4>
+            <div id="inst-insp-body">
+              <p><strong>Définition :</strong> Les panneaux sont posés avec une inclinaison et une orientation fixes (sur toiture ou châssis au sol).</p>
+              <p><strong>Rôle &amp; comportement :</strong> Aucune pièce mobile ni consommation de motorisation, grande fiabilité mécanique, mais l'angle d'incidence varie au cours de la journée et des saisons.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 4.3 Ordre chronologique des slides 55 à 83 & Tableau récapitulatif -->
+      <div class="figure-card">
+        <div class="viz-header" style="margin-bottom: var(--space-sm);">
+          <div>
+            <h3 class="card-title" style="margin: 0;">Ordre chronologique et synthèse du Chapitre VI (Slides 55 à 83)</h3>
+            <div class="dossier-meta">Progression structurée du cours EEIA S5</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleReveal('rev-chrono-table', this)">
+            Masquer / Afficher la synthèse chronologique
+          </button>
+        </div>
+
+        <div id="rev-chrono-table" class="reveal-panel" style="background: var(--surface-container-low); padding: 0; border: none;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Séquence (Slides 55–83)</th>
+                  <th>Notion clé du cours</th>
+                  <th>Formules &amp; Valeurs exactes à retenir</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Technologies &amp; Modèles industriels</strong></td>
+                  <td>Monocristallin vs Polycristallin</td>
+                  <td>BenQ Solar ($320\text{--}333\,\text{W}$, $\eta\,19{,}6\text{--}20{,}4\,\%$, $V_{mp}=54{,}7\,\text{V}$, $1559\times1046\times46\,\text{mm}$, plage $12\text{--}22\,\%$) · Trina Solar TSM-PC/PA14 ($285\text{--}305\,\text{W}_p$, $\eta\,14{,}7\text{--}15{,}7\,\%$, $1956\times972\times40\,\text{mm}$, plage $11\text{--}15\,\%$)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Conditions STC &amp; Rendement</strong></td>
+                  <td>Standard Test Conditions &amp; Sunmodule Plus SW 255 mono</td>
+                  <td>$G=1000\,\text{W/m}^2$, $T_{\text{cellule}}=25\,^\circ\text{C}$, $\text{AM }1{,}5$ · Plage $-40\,^\circ\text{C}\le T \le +85\,^\circ\text{C}$ · $P_{\max}=V_{mp}\times I_{mp}=255\,\text{W}_p$ · $S=1{,}6767\,\text{m}^2$, $P_{\text{incidente}}=1676{,}7\,\text{W}$, $\eta=15{,}21\,\%$</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Courbes $I\text{-}V$, $P\text{-}V$ &amp; Schémas équivalents</strong></td>
+                  <td>Points caractéristiques &amp; modèles sans lumière / éclairage / pertes</td>
+                  <td>$I_{cc}$, $\text{MPP}(U_{pm},I_{pm})$, $U_v$ · Diode seule $\to$ $I_{ph}//\text{Diode}$ $\to$ $I_{ph}//\text{Diode}//R_{sh}+R_s$</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Simulations LTspice &amp; Effets $T$ / $G$</strong></td>
+                  <td>Modèle 1N914, dérive thermique et éclairement</td>
+                  <td>$I_{ph}=35\,\text{mA}$, $R_{sh}=1500\,\Omega$, $R_s=1\,\Omega$ ($V_{\text{MPP}}\approx 0{,}60\,\text{V}$, $I_{\text{MPP}}\approx 31{,}8\,\text{mA}$, $P_{\text{MPP}}\approx 19{,}1\,\text{mW}$ ; $4$ en // : $127{,}2\,\text{mA}$, $76{,}3\,\text{mW}$) · $\gamma_P = -0{,}45\,\%/^\circ\text{C}$ ($\approx 232{,}1\,\text{W}$, $\eta\approx 13{,}84\,\%$ à $45\,^\circ\text{C}$) · LTspice $V_{oc}$ : $3{,}07\,\text{V}\,(25\,^\circ\text{C}) \to 2{,}62\,\text{V}\,(100\,^\circ\text{C})$, $I_{sc}\approx 34{,}85\pm 0{,}01\,\text{mA}$ · $I_{ph}(G)=I_{ph,\text{ref}}(G/G_{\text{ref}})$ ($1000\to 35\,\text{mA}$, $200\to 7\,\text{mA}$)</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Associations &amp; Modes d'installation</strong></td>
+                  <td>Série, Parallèle, Mixte &amp; Suiveurs</td>
+                  <td>Série ($V_{\text{total}}=\sum V_i$, $I_{\text{total}}=I_i$) · Parallèle ($V_{\text{total}}=V_i$, $I_{\text{total}}=\sum I_i$) · Mixte · Pose fixe, suiveur mono-axial, suiveur bi-axial</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05 : QCM INTERACTIF (CORRECTION IMMÉDIATE)
+    ========================================================= -->
+    <section id="sec-qcm" class="theme-section" data-theme="all-eval">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill">QCM d'entraînement</span>
+          <span class="dossier-meta">Correction immédiate · Score en direct · Pièges d'examen</span>
+        </div>
+        <button type="button" class="mastery-toggle" data-mastery="qcm-practice" onclick="toggleMastery('qcm-practice')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Marquer comme maîtrisé</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">QCM de révision à correction immédiate</h2>
+      <p class="section-deck">
+        Testez chaque notion des slides 55 à 83. Dès que vous sélectionnez une réponse, l'explication s'affiche et le score est mis à jour en direct.
+      </p>
+
+      <div class="quiz-header-bar">
+        <div>
+          <span class="dossier-meta">Score en direct</span>
+          <div class="kpi-value" id="qcm-live-score" style="color: var(--secondary);">0 / 10 bonnes réponses</div>
+        </div>
+        <div class="filter-group">
+          <span class="dossier-meta" id="qcm-answered-count">0 / 10 répondues</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-qcm" onclick="resetQcm(this)">Réinitialiser le QCM</button>
+        </div>
+      </div>
+
+      <div id="qcm-container"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 06 : DEUX EXAMENS BLANCS (CORRECTION STRICTEMENT MASQUÉE)
+    ========================================================= -->
+    <section id="sec-exam" class="theme-section" data-theme="all-eval">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">06</span>
+          <span class="dossier-pill">Examens blancs</span>
+          <span class="dossier-meta">1. Progressif · 2. Avancé · Correction strictement masquée avant soumission</span>
+        </div>
+        <button type="button" class="mastery-toggle" data-mastery="mock-exams" onclick="toggleMastery('mock-exams')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Marquer comme maîtrisé</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Examens blancs — Correction masquée jusqu'à soumission</h2>
+      <p class="section-deck">
+        Composez sans aucun indice préalable. Les corrigés détaillés, verdicts et notes finales restent strictement masqués jusqu'au clic sur « Soumettre et corriger ».
+      </p>
+
+      <!-- EXAMEN BLANC 1 : PROGRESSIF -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl); border-top: 3px solid var(--secondary);">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">Examen Blanc 1 · Progressif</span>
+            <span class="dossier-meta">QCM · Vrai/Faux · Associations · Calculs guidés</span>
+          </div>
+          <span class="dossier-meta" id="exam1-status">Non soumis — correction masquée</span>
+        </div>
+
+        <div id="exam1-summary" hidden></div>
+        <div id="exam1-container"></div>
+
+        <div class="filter-group" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-primary" onclick="submitExam(1)">Soumettre et corriger l'Examen 1</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExam(1, this)">Effacer et recommencer l'Examen 1</button>
+        </div>
+      </div>
+
+      <!-- EXAMEN BLANC 2 : AVANCÉ -->
+      <div class="figure-card" style="border-top: 3px solid var(--warning);">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">Examen Blanc 2 · Avancé</span>
+            <span class="dossier-meta">Synthèse · LTspice · Calculs thermiques &amp; éclairement · Pièges d'examen</span>
+          </div>
+          <span class="dossier-meta" id="exam2-status">Non soumis — correction masquée</span>
+        </div>
+
+        <div id="exam2-summary" hidden></div>
+        <div id="exam2-container"></div>
+
+        <div class="filter-group" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-primary" onclick="submitExam(2)">Soumettre et corriger l'Examen 2</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExam(2, this)">Effacer et recommencer l'Examen 2</button>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-family: var(--font-label); font-size: var(--label-size);">
+      Source unique : Cours Énergies Renouvelables (EEIA S5) — Chapitre VI « Panneau solaire photovoltaïque », slides 55 à 83.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (STRICTLY FROM SLIDES 55-83)
+    ============================================================ */
+    const CURVE_POINTS = {
+      icc: {
+        kicker: `Point caractéristique · Court-circuit`,
+        title: `Courant de court-circuit $I_{cc}$ ($U = 0\\,\\text{V}$)`,
+        body: `<p><strong>Définition :</strong> Courant maximal débité par le panneau lorsque ses bornes sont court-circuitées ($U = 0$).</p>
+               <p><strong>Sens physique :</strong> Toute la charge générée par le photocourant $I_{ph}$ circule dans le circuit extérieur. Il est quasiment proportionnel à l'éclairement $G$.</p>
+               <p><strong>Rôle :</strong> Fixe la limite supérieure du courant (sur la courbe LTspice à $1000\\,\\text{W/m}^2$ : $I_{sc} \\approx 34{,}85 \\pm 0{,}01\\,\\text{mA}$ ; sur le SW 255 mono, $I_{cc}$ est légèrement supérieur à $I_{mpp}=8{,}15\\,\\text{A}$).</p>`
+      },
+      mpp: {
+        kicker: `Point caractéristique · Maximum Power Point`,
+        title: `Point $\\text{MPP}(U_{pm}, I_{pm})$`,
+        body: `<p><strong>Définition :</strong> Point unique de la courbe où la puissance délivrée $P_{\\max} = V_{mp} \\times I_{mp}$ est maximale.</p>
+               <p><strong>Sens physique :</strong> Correspond au coude de la caractéristique $I\\text{-}V$ et au sommet de la courbe $P\\text{-}V$.</p>
+               <p><strong>Exemple Sunmodule Plus SW 255 mono :</strong> $V_{mpp} = 31{,}4\\,\\text{V}$, $I_{mpp} = 8{,}15\\,\\text{A}$, $P_{\\max} = 255\\,\\text{W}_p$, rendement $\\eta = 15{,}21\\,\\%$.</p>`
+      },
+      uv: {
+        kicker: `Point caractéristique · Circuit ouvert`,
+        title: `Tension en circuit ouvert $U_v$ ($I = 0\\,\\text{A}$)`,
+        body: `<p><strong>Définition :</strong> Tension maximale mesurée aux bornes du module lorsqu'aucun courant ne circule ($I = 0$).</p>
+               <p><strong>Sens physique :</strong> À courant nul, la puissance fournie est nulle ($P = U_v \\times 0 = 0$). La tension $U_v$ (ou $V_{oc}$) chute nettement lorsque la température augmente.</p>
+               <p><strong>Repère LTspice :</strong> $V_{oc}$ passe de $\\approx 3{,}07\\,\\text{V}$ à $25\\,^\\circ\\text{C}$ à $\\approx 2{,}62\\,\\text{V}$ à $100\\,^\\circ\\text{C}$.</p>`
+      }
+    };
+
+    const EQUIV_PARTS = {
+      iph: {
+        kicker: `Dipôle · Source de courant`,
+        title: `Source de photocourant $I_{ph}$`,
+        body: `<p><strong>Définition :</strong> Générateur de courant idéal représentant les porteurs de charge libérés par les photons.</p>
+               <p><strong>Sens physique :</strong> $I_{ph}$ est directement proportionnel à l'éclairement $G$ selon $I_{ph}(G) = I_{ph,\\text{ref}}(G/G_{\\text{ref}})$.</p>
+               <p><strong>Rôle :</strong> Absent sans lumière (modèle 1), il injecte $35\\,\\text{mA}$ à $1000\\,\\text{W/m}^2$ et $7\\,\\text{mA}$ à $200\\,\\text{W/m}^2$ dans le modèle LTspice.</p>`
+      },
+      diode: {
+        kicker: `Dipôle · Jonction PN`,
+        title: `Diode de jonction (modèle 1N914 sous LTspice)`,
+        body: `<p><strong>Définition :</strong> Représente la jonction semiconductrice PN de la cellule photovoltaïque.</p>
+               <p><strong>Sens physique :</strong> Sans lumière, la cellule se comporte comme une simple diode. Sous éclairage, elle dérive une partie du courant à mesure que la tension aux bornes augmente, expliquant le coude de la courbe $I\\text{-}V$.</p>`
+      },
+      rsh: {
+        kicker: `Pertes · Résistance parallèle`,
+        title: `Résistance shunt $R_{sh}$ ($1500\\,\\Omega$ sous LTspice)`,
+        body: `<p><strong>Définition :</strong> Résistance placée en parallèle avec la diode modélisant les courants de fuite internes (bords, défauts).</p>
+               <p><strong>Rôle :</strong> Une $R_{sh}$ élevée ($1500\\,\\Omega$) limite les fuites ; si $R_{sh}$ diminue trop, la pente près de $I_{cc}$ se dégrade et la tension s'effondre.</p>`
+      },
+      rs: {
+        kicker: `Pertes · Résistance série`,
+        title: `Résistance série $R_s$ ($1\\,\\Omega$ sous LTspice)`,
+        body: `<p><strong>Définition :</strong> Résistance modélisant les pertes résistives du semi-conducteur, des grilles métalliques et des contacts.</p>
+               <p><strong>Rôle :</strong> Elle provoque une chute de tension $R_s \\cdot I$ en charge et dégrade la pente près de $U_v$ ainsi que la puissance au MPP. Elle doit être la plus faible possible.</p>`
+      },
+      load: {
+        kicker: `Sortie · Récepteur`,
+        title: `Charge extérieure ($R_{\\text{load}}$)`,
+        body: `<p><strong>Rôle :</strong> Impose le point de fonctionnement $(U, I)$ sur la caractéristique $I\\text{-}V$ du module. Un convertisseur MPPT adapte la charge vue par le panneau pour rester au point $\\text{MPP}$.</p>`
+      }
+    };
+
+    const LT_PARTS = {
+      iph: {
+        kicker: `LTspice · Source`,
+        title: `Photocourant $I_{ph} = 35\\,\\text{mA}$`,
+        body: `<p>Représente l'éclairement de référence $G_{\\text{ref}} = 1000\\,\\text{W/m}^2$ pour une cellule élémentaire. Avec $4$ cellules en parallèle, le courant disponible est multiplié par $4$.</p>`
+      },
+      diode: {
+        kicker: `LTspice · Composant`,
+        title: `Diode 1N914`,
+        body: `<p>Modèle de diode utilisé dans le schéma LTspice du cours pour simuler le comportement exponentiel de la jonction PN (courbe $I\\text{-}V$ et dérive de $V_{oc}$ avec la température).</p>`
+      },
+      rsh: {
+        kicker: `LTspice · Paramètre`,
+        title: `Résistance parallèle $R_{sh} = 1500\\,\\Omega$`,
+        body: `<p>Modélise les pertes par courant de fuite en parallèle de la jonction.</p>`
+      },
+      rs: {
+        kicker: `LTspice · Paramètre`,
+        title: `Résistance série $R_s = 1\\,\\Omega$`,
+        body: `<p>Modélise la résistance interne série des contacts et du matériau.</p>`
+      },
+      out: {
+        kicker: `LTspice · Bilan MPP`,
+        title: `Point de puissance maximale simulé`,
+        body: `<p><strong>1 cellule :</strong> $V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} \\approx 31{,}8\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 19{,}1\\,\\text{mW}$.</p>
+               <p><strong>4 cellules en parallèle :</strong> $V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} = 127{,}2\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 76{,}3\\,\\text{mW}$.</p>`
+      }
+    };
+
+    const INSTALL_MODES = {
+      fixe: {
+        title: `Installation fixe`,
+        note: `Mode fixe : inclinaison et orientation constantes`,
+        body: `<p><strong>Définition :</strong> Les modules sont montés sur un support fixe avec un angle d'inclinaison et une orientation invariables.</p>
+               <p><strong>Sens physique :</strong> L'angle d'incidence des rayons solaires varie tout au long de la journée et de l'année.</p>
+               <p><strong>Rôle :</strong> Solution simple, robuste et sans mécanisme mobile ni consommation auxiliaire.</p>`
+      },
+      mono: {
+        title: `Suiveur mono-axial`,
+        note: `Suiveur mono-axial : rotation autour d'un seul axe`,
+        body: `<p><strong>Définition :</strong> Structure motorisée qui oriente les panneaux en pivotant autour d'un seul axe pour suivre la course du soleil.</p>
+               <p><strong>Sens physique :</strong> Réduit l'écart d'incidence au cours de la journée par rapport à une pose fixe.</p>
+               <p><strong>Rôle :</strong> Augmente le captage d'énergie solaire avec une mécanique plus simple qu'un suiveur à deux axes.</p>`
+      },
+      bi: {
+        title: `Suiveur bi-axial`,
+        note: `Suiveur bi-axial : suivi sur deux axes (perpendiculaire au soleil)`,
+        body: `<p><strong>Définition :</strong> Dispositif orientant le panneau selon deux axes de rotation (suivi journalier et suivi en élévation/saisonnier).</p>
+               <p><strong>Sens physique :</strong> Maintient les rayons solaires perpendiculaires à la surface des modules à chaque instant de la journée.</p>
+               <p><strong>Rôle :</strong> Maximise l'éclairement reçu $G$ sur le plan des panneaux.</p>`
+      }
+    };
+
+    const QCM_DATA = [
+      {
+        id: `q1`,
+        theme: `Conditions STC`,
+        question: `Quelles sont les trois valeurs exactes définissant les conditions STC (Standard Test Conditions) ?`,
+        options: [
+          `$G = 1000\\,\\text{W/m}^2$, $T_{\\text{cellule}} = 25\\,^\\circ\\text{C}$, $\\text{AM } 1{,}5$`,
+          `$G = 800\\,\\text{W/m}^2$, $T_{\\text{ambiante}} = 25\\,^\\circ\\text{C}$, $\\text{AM } 1{,}0$`,
+          `$G = 1000\\,\\text{W/m}^2$, $T_{\\text{ambiante}} = 20\\,^\\circ\\text{C}$, $\\text{AM } 1{,}5$`,
+          `$G = 1200\\,\\text{W/m}^2$, $T_{\\text{cellule}} = 45\\,^\\circ\\text{C}$, $\\text{AM } 1{,}5$`
+        ],
+        answer: 0,
+        explanation: `Les conditions STC sont exactement $G = 1000\\,\\text{W/m}^2$, $T_{\\text{cellule}} = 25\\,^\\circ\\text{C}$ et $\\text{AM } 1{,}5$. Attention au piège : $25\\,^\\circ\\text{C}$ est la température de la cellule, pas de l'air ambiant.`
+      },
+      {
+        id: `q2`,
+        theme: `Technologies`,
+        question: `Quelle est la plage de rendement typique et le rendement du module BenQ Solar monocristallin donnés dans le cours ?`,
+        options: [
+          `Plage $11\\text{--}15\\,\\%$ et module BenQ Solar $14{,}7\\text{--}15{,}7\\,\\%$`,
+          `Plage $12\\text{--}22\\,\\%$ et module BenQ Solar $19{,}6\\text{--}20{,}4\\,\\%$`,
+          `Plage $15\\text{--}25\\,\\%$ et module BenQ Solar $15{,}21\\,\\%$`,
+          `Plage $8\\text{--}12\\,\\%$ et module BenQ Solar $19{,}6\\text{--}20{,}4\\,\\%$`
+        ],
+        answer: 1,
+        explanation: `Dans le cours : le monocristallin a une plage typique de $12\\text{--}22\\,\\%$ et le module BenQ Solar atteint $\\eta = 19{,}6\\text{--}20{,}4\\,\\%$ ($320\\text{--}333\\,\\text{W}$, $V_{mp}=54{,}7\\,\\text{V}$). La plage $11\\text{--}15\\,\\%$ correspond au polycristallin.`
+      },
+      {
+        id: `q3`,
+        theme: `Rendement`,
+        question: `Pour le Sunmodule Plus SW 255 mono ($255\\,\\text{W}_p$, $L=1{,}675\\,\\text{m}$, $l=1{,}001\\,\\text{m}$) sous $G = 1000\\,\\text{W/m}^2$, que valent $P_{\\text{incidente}}$ et le rendement $\\eta$ ?`,
+        options: [
+          `$P_{\\text{incidente}} = 1676{,}7\\,\\text{W}$ et $\\eta = 15{,}21\\,\\%$`,
+          `$P_{\\text{incidente}} = 1521\\,\\text{W}$ et $\\eta = 16{,}77\\,\\%$`,
+          `$P_{\\text{incidente}} = 1000\\,\\text{W}$ et $\\eta = 25{,}50\\,\\%$`,
+          `$P_{\\text{incidente}} = 1676{,}7\\,\\text{W}$ et $\\eta = 13{,}84\\,\\%$`
+        ],
+        answer: 0,
+        explanation: `$S = 1{,}675 \\times 1{,}001 = 1{,}6767\\,\\text{m}^2$, donc $P_{\\text{incidente}} = G \\times S = 1676{,}7\\,\\text{W}$ et $\\eta = \\frac{255}{1676{,}7} \\times 100 = 15{,}21\\,\\%$. ($13{,}84\\,\\%$ est le rendement à $45\\,^\\circ\\text{C}$.)`
+      },
+      {
+        id: `q4`,
+        theme: `Courbe I-V`,
+        question: `Sur la courbe caractéristique $I\\text{-}V$, que valent le courant en circuit ouvert ($U_v$) et la tension en court-circuit ($I_{cc}$) ?`,
+        options: [
+          `À $U_v$ le courant est maximal ; à $I_{cc}$ la tension est maximale`,
+          `À $U_v$ la puissance est maximale ; à $I_{cc}$ la puissance est maximale`,
+          `À $U_v$ le courant est nul ($I=0$) ; à $I_{cc}$ la tension est nulle ($U=0$)`,
+          `À $U_v$ et $I_{cc}$ la puissance vaut $P_{\\max}$`
+        ],
+        answer: 2,
+        explanation: `En circuit ouvert ($U_v$), $I = 0$ donc $P = 0$. En court-circuit ($I_{cc}$), $U = 0$ donc $P = 0$. La puissance maximale $P_{\\max}$ est atteinte uniquement au point MPP$(U_{pm}, I_{pm})$.`
+      },
+      {
+        id: `q5`,
+        theme: `Schéma équivalent`,
+        question: `Dans le modèle réel d'une cellule PV avec pertes, comment sont branchées $R_{sh}$ et $R_s$ ?`,
+        options: [
+          `$R_{sh}$ en série et $R_s$ en parallèle avec la diode`,
+          `$R_{sh}$ en parallèle avec $I_{ph}$ et la diode, et $R_s$ en série vers la sortie`,
+          `Toutes les deux en série avec $I_{ph}$`,
+          `Sans lumière, la source $I_{ph}$ reste active en parallèle avec $R_s$`
+        ],
+        answer: 1,
+        explanation: `Sous éclairage avec pertes, la source $I_{ph}$, la diode et la résistance parallèle (shunt) $R_{sh}$ sont en parallèle, puis la résistance série $R_s$ est placée en série avant la borne de sortie.`
+      },
+      {
+        id: `q6`,
+        theme: `Effet thermique`,
+        question: `Avec $\\gamma_P = -0{,}0045/^\\circ\\text{C}$ ($-0{,}45\\,\\%/^\\circ\\text{C}$), quelle est la puissance $P_{\\max}$ du Sunmodule Plus SW 255 mono à $T_{\\text{cellule}} = 45\\,^\\circ\\text{C}$ ?`,
+        options: [
+          `$255\\,\\text{W}$ (inchangée)`,
+          `$278{,}0\\,\\text{W}$ ($+9\\,\\%$)`,
+          `$232{,}1\\,\\text{W}$ ($-9\\,\\%$, $\\eta \\approx 13{,}84\\,\\%$)`,
+          `$209{,}1\\,\\text{W}$ ($-18\\,\\%$)`
+        ],
+        answer: 2,
+        explanation: `$\\Delta T = 45 - 25 = 20\\,^\\circ\\text{C}$, soit une variation de $-0{,}45\\,\\% \\times 20 = -9\\,\\%$. Donc $P_{\\max} = 255 \\times (1 - 0{,}09) \\approx 232{,}1\\,\\text{W}$ et $\\eta \\approx 13{,}84\\,\\%$.`
+      },
+      {
+        id: `q7`,
+        theme: `Éclairement`,
+        question: `Selon $I_{ph}(G) = I_{ph,\\text{ref}}(G/G_{\\text{ref}})$, si $I_{ph} = 35\\,\\text{mA}$ à $1000\\,\\text{W/m}^2$, que vaut $I_{ph}$ à $200\\,\\text{W/m}^2$ ?`,
+        options: [
+          `$35\\,\\text{mA}$`,
+          `$17{,}5\\,\\text{mA}$`,
+          `$7\\,\\text{mA}$`,
+          `$1{,}75\\,\\text{mA}$`
+        ],
+        answer: 2,
+        explanation: `$I_{ph}(200) = 35 \\times \\frac{200}{1000} = 35 \\times 0{,}2 = 7\\,\\text{mA}$.`
+      },
+      {
+        id: `q8`,
+        theme: `LTspice`,
+        question: `Dans le modèle LTspice du cours ($1$ cellule : $V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} \\approx 31{,}8\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 19{,}1\\,\\text{mW}$), que devient le MPP avec $4$ cellules en parallèle ?`,
+        options: [
+          `$V_{\\text{MPP}} \\approx 2{,}40\\,\\text{V}$, $I_{\\text{MPP}} \\approx 31{,}8\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 76{,}3\\,\\text{mW}$`,
+          `$V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} = 127{,}2\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 76{,}3\\,\\text{mW}$`,
+          `$V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} \\approx 31{,}8\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 19{,}1\\,\\text{mW}$`,
+          `$V_{\\text{MPP}} \\approx 1{,}20\\,\\text{V}$, $I_{\\text{MPP}} = 63{,}6\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 76{,}3\\,\\text{mW}$`
+        ],
+        answer: 1,
+        explanation: `En parallèle, la tension est identique ($V_{\\text{total}} = V_1 = \\dots = V_n \\approx 0{,}60\\,\\text{V}$) et les courants s'additionnent : $I_{\\text{MPP}} = 4 \\times 31{,}8 = 127{,}2\\,\\text{mA}$, d'où $P_{\\text{MPP}} \\approx 76{,}3\\,\\text{mW}$.`
+      },
+      {
+        id: `q9`,
+        theme: `LTspice Température`,
+        question: `Lors du balayage thermique LTspice de $25\\,^\\circ\\text{C}$ à $100\\,^\\circ\\text{C}$, comment évoluent $V_{oc}$ et $I_{sc}$ ?`,
+        options: [
+          `$V_{oc}$ baisse de $\\approx 3{,}07\\,\\text{V}$ vers $\\approx 2{,}62\\,\\text{V}$ et $I_{sc}$ reste vers $34{,}85 \\pm 0{,}01\\,\\text{mA}$`,
+          `$V_{oc}$ augmente de $2{,}62\\,\\text{V}$ vers $3{,}07\\,\\text{V}$ et $I_{sc}$ chute de moitié`,
+          `$V_{oc}$ reste fixe à $3{,}07\\,\\text{V}$ et $I_{sc}$ passe de $35\\,\\text{mA}$ à $7\\,\\text{mA}$`,
+          `$V_{oc}$ et $I_{sc}$ restent strictement constants`
+        ],
+        answer: 0,
+        explanation: `Résultat exact du cours : sous LTspice entre $25\\,^\\circ\\text{C}$ et $100\\,^\\circ\\text{C}$, $V_{oc}$ décroît de $\\approx 3{,}07\\,\\text{V}$ à $\\approx 2{,}62\\,\\text{V}$ tandis que $I_{sc} \\approx 34{,}85 \\pm 0{,}01\\,\\text{mA}$ reste quasi constant.`
+      },
+      {
+        id: `q10`,
+        theme: `Associations & Pose`,
+        question: `Quelle affirmation distingue correctement l'association série et l'association parallèle ?`,
+        options: [
+          `Série : $V_{\\text{total}} = V_1 = \\dots = V_n$ et $I_{\\text{total}} = \\sum I_i$`,
+          `Parallèle : $V_{\\text{total}} = \\sum V_i$ et $I_{\\text{total}} = I_1 = \\dots = I_n$`,
+          `Série : $V_{\\text{total}} = \\sum V_i$ et $I_{\\text{total}} = I_1 = \\dots = I_n$ ; Parallèle : $V_{\\text{total}} = V_1 = \\dots = V_n$ et $I_{\\text{total}} = \\sum I_i$`,
+          `L'association mixte n'utilise que des cellules en série`
+        ],
+        answer: 2,
+        explanation: `En série, les tensions s'additionnent ($V_{\\text{total}} = \\sum V_i$) et le courant est commun. En parallèle, la tension est commune et les courants s'additionnent ($I_{\\text{total}} = \\sum I_i$).`
+      }
+    ];
+
+    const EXAM_1_DATA = [
+      {
+        id: `e1_q1`,
+        type: `mcq`,
+        points: 2,
+        prompt: `À quoi correspond l'acronyme MPP sur les courbes $I\\text{-}V$ et $P\\text{-}V$ ?`,
+        options: [
+          `Au point de court-circuit où $U = 0$`,
+          `Au point de puissance maximale $(U_{pm}, I_{pm})$ où $P_{\\max} = V_{mp} \\times I_{mp}$`,
+          `Au point de circuit ouvert où $I = 0$`,
+          `Au courant de fuite dans $R_{sh}$`
+        ],
+        answer: 1,
+        explanation: `Le MPP (Maximum Power Point) correspond au couple $(U_{pm}, I_{pm})$ où la puissance délivrée $P_{\\max} = V_{mp} \\times I_{mp}$ est maximale.`
+      },
+      {
+        id: `e1_q2`,
+        type: `tf`,
+        points: 2,
+        prompt: `Vrai ou Faux : Le module polycristallin Trina Solar TSM-PC/PA14 du cours a un rendement de module ($14{,}7\\text{--}15{,}7\\,\\%$) supérieur à celui du BenQ Solar monocristallin ($19{,}6\\text{--}20{,}4\\,\\%$).`,
+        answer: false,
+        explanation: `Faux. Le BenQ Solar monocristallin affiche $19{,}6\\text{--}20{,}4\\,\\%$ (plage $12\\text{--}22\\,\\%$), tandis que le Trina Solar TSM-PC/PA14 polycristallin affiche $14{,}7\\text{--}15{,}7\\,\\%$ (plage $11\\text{--}15\\,\\%$).`
+      },
+      {
+        id: `e1_q3`,
+        type: `tf`,
+        points: 2,
+        prompt: `Vrai ou Faux : La plage de température admissible d'utilisation indiquée dans le cours est $-40\\,^\\circ\\text{C} \\le T \\le +85\\,^\\circ\\text{C}$.`,
+        answer: true,
+        explanation: `Vrai. La plage admissible est bien $-40\\,^\\circ\\text{C} \\le T \\le +85\\,^\\circ\\text{C}$.`
+      },
+      {
+        id: `e1_q4`,
+        type: `match`,
+        points: 4,
+        prompt: `Associez chaque modèle ou mode d'installation à sa caractéristique exacte :`,
+        pairs: [
+          { left: `Cellule sans lumière`, rightOptions: [`Modélisée par une diode seule`, `Source Iph en parallèle avec la diode`, `Rotation sur 2 axes`, `Inclinaison constante`], answer: `Modélisée par une diode seule` },
+          { left: `Cellule idéale sous éclairage`, rightOptions: [`Modélisée par une diode seule`, `Source Iph en parallèle avec la diode`, `Rotation sur 2 axes`, `Inclinaison constante`], answer: `Source Iph en parallèle avec la diode` },
+          { left: `Installation fixe`, rightOptions: [`Modélisée par une diode seule`, `Source Iph en parallèle avec la diode`, `Rotation sur 2 axes`, `Inclinaison constante`], answer: `Inclinaison constante` },
+          { left: `Suiveur bi-axial`, rightOptions: [`Modélisée par une diode seule`, `Source Iph en parallèle avec la diode`, `Rotation sur 2 axes`, `Inclinaison constante`], answer: `Rotation sur 2 axes` }
+        ],
+        explanation: `Sans lumière : diode seule ; sous éclairage idéal : $I_{ph}$ en parallèle avec la diode ; fixe : inclinaison constante ; suiveur bi-axial : rotation sur deux axes.`
+      },
+      {
+        id: `e1_q5`,
+        type: `numeric`,
+        points: 5,
+        prompt: `Calcul guidé : Un panneau reçoit $G = 1000\\,\\text{W/m}^2$ sur une surface $S = 1{,}6767\\,\\text{m}^2$ et délivre $P_{\\max} = 255\\,\\text{W}_p$. Calculez son rendement $\\eta$ en $\\%$ (à $0{,}1\\,\\%$ près).`,
+        unit: `%`,
+        expected: 15.21,
+        tolerance: 0.15,
+        explanation: `$P_{\\text{incidente}} = G \\times S = 1000 \\times 1{,}6767 = 1676{,}7\\,\\text{W}$, donc $\\eta = \\frac{255}{1676{,}7} \\times 100 = 15{,}21\\,\\%$.`
+      },
+      {
+        id: `e1_q6`,
+        type: `numeric`,
+        points: 5,
+        prompt: `Calcul guidé : Avec $I_{ph,\\text{ref}} = 35\\,\\text{mA}$ à $G_{\\text{ref}} = 1000\\,\\text{W/m}^2$, calculez $I_{ph}$ en $\\text{mA}$ pour un éclairement $G = 200\\,\\text{W/m}^2$.`,
+        unit: `mA`,
+        expected: 7,
+        tolerance: 0.2,
+        explanation: `$I_{ph}(200) = 35 \\times \\left(\\frac{200}{1000}\\right) = 7\\,\\text{mA}$.`
+      }
+    ];
+
+    const EXAM_2_DATA = [
+      {
+        id: `e2_q1`,
+        type: `mcq`,
+        points: 3,
+        prompt: `Dans le modèle LTspice du cours ($I_{ph}=35\\,\\text{mA}$, $R_{sh}=1500\\,\\Omega$, $R_s=1\\,\\Omega$, diode 1N914), quelles valeurs obtient-on pour 1 cellule au MPP ?`,
+        options: [
+          `$V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} \\approx 31{,}8\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 19{,}1\\,\\text{mW}$`,
+          `$V_{\\text{MPP}} \\approx 3{,}07\\,\\text{V}$, $I_{\\text{MPP}} \\approx 34{,}85\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 107\\,\\text{mW}$`,
+          `$V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} = 127{,}2\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 76{,}3\\,\\text{mW}$`,
+          `$V_{\\text{MPP}} \\approx 2{,}62\\,\\text{V}$, $I_{\\text{MPP}} \\approx 7\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 18{,}3\\,\\text{mW}$`
+        ],
+        answer: 0,
+        explanation: `Pour 1 cellule sous LTspice : $V_{\\text{MPP}} \\approx 0{,}60\\,\\text{V}$, $I_{\\text{MPP}} \\approx 31{,}8\\,\\text{mA}$, $P_{\\text{MPP}} \\approx 19{,}1\\,\\text{mW}$. Les valeurs $127{,}2\\,\\text{mA}$ et $76{,}3\\,\\text{mW}$ correspondent à 4 cellules en parallèle.`
+      },
+      {
+        id: `e2_q2`,
+        type: `tf`,
+        points: 2,
+        prompt: `Vrai ou Faux (Piège d'examen) : Sous LTspice, lorsqu'on chauffe de $25\\,^\\circ\\text{C}$ à $100\\,^\\circ\\text{C}$, le courant de court-circuit $I_{sc}$ chute fortement tandis que $V_{oc}$ reste constant à $3{,}07\\,\\text{V}$.`,
+        answer: false,
+        explanation: `Faux ! C'est exactement l'inverse : $V_{oc}$ chute de $\\approx 3{,}07\\,\\text{V}$ ($25\\,^\\circ\\text{C}$) à $\\approx 2{,}62\\,\\text{V}$ ($100\\,^\\circ\\text{C}$), alors que $I_{sc}$ reste quasi stable à $34{,}85 \\pm 0{,}01\\,\\text{mA}$.`
+      },
+      {
+        id: `e2_q3`,
+        type: `match`,
+        points: 4,
+        prompt: `Associez chaque grandeur ou module du cours à sa valeur exacte :`,
+        pairs: [
+          { left: `BenQ Solar (monocristallin)`, rightOptions: [`Vmp = 54,7 V ; 320-333 W`, `285-305 Wp ; 1956x972x40 mm`, `-0,0045 /°C (-0,45 %/°C)`, `127,2 mA ; 76,3 mW`], answer: `Vmp = 54,7 V ; 320-333 W` },
+          { left: `Trina Solar TSM-PC/PA14`, rightOptions: [`Vmp = 54,7 V ; 320-333 W`, `285-305 Wp ; 1956x972x40 mm`, `-0,0045 /°C (-0,45 %/°C)`, `127,2 mA ; 76,3 mW`], answer: `285-305 Wp ; 1956x972x40 mm` },
+          { left: `Coefficient thermique γP`, rightOptions: [`Vmp = 54,7 V ; 320-333 W`, `285-305 Wp ; 1956x972x40 mm`, `-0,0045 /°C (-0,45 %/°C)`, `127,2 mA ; 76,3 mW`], answer: `-0,0045 /°C (-0,45 %/°C)` },
+          { left: `4 cellules en parallèle (LTspice)`, rightOptions: [`Vmp = 54,7 V ; 320-333 W`, `285-305 Wp ; 1956x972x40 mm`, `-0,0045 /°C (-0,45 %/°C)`, `127,2 mA ; 76,3 mW`], answer: `127,2 mA ; 76,3 mW` }
+        ],
+        explanation: `BenQ Solar : $320\\text{--}333\\,\\text{W}$, $V_{mp}=54{,}7\\,\\text{V}$ ; Trina Solar TSM-PC/PA14 : $285\\text{--}305\\,\\text{W}_p$, $1956\\times972\\times40\\,\\text{mm}$ ; $\\gamma_P = -0{,}0045/^\\circ\\text{C}$ ; 4 cellules en parallèle : $I_{\\text{MPP}}=127{,}2\\,\\text{mA}$, $P_{\\text{MPP}}\\approx 76{,}3\\,\\text{mW}$.`
+      },
+      {
+        id: `e2_q4`,
+        type: `numeric`,
+        points: 5,
+        prompt: `Calcul avancé 1 : Le module Sunmodule Plus SW 255 mono ($P_{\\max,\\text{STC}} = 255\\,\\text{W}_p$, $\\gamma_P = -0{,}0045/^\\circ\\text{C}$) fonctionne à $T_{\\text{cellule}} = 45\\,^\\circ\\text{C}$ sous $G = 1000\\,\\text{W/m}^2$. Calculez $P_{\\max}(45\\,^\\circ\\text{C})$ en $\\text{W}$ (à $0{,}2\\,\\text{W}$ près).`,
+        unit: `W`,
+        expected: 232.1,
+        tolerance: 0.3,
+        explanation: `$\\Delta T = 45 - 25 = 20\\,^\\circ\\text{C}$, soit $-0{,}45\\,\\% \\times 20 = -9\\,\\%$. Ainsi $P_{\\max}(45\\,^\\circ\\text{C}) = 255 \\times (1 - 0{,}0045 \\times 20) = 232{,}05 \\approx 232{,}1\\,\\text{W}$.`
+      },
+      {
+        id: `e2_q5`,
+        type: `numeric`,
+        points: 6,
+        prompt: `Calcul avancé 2 : En reprenant la surface du Sunmodule Plus SW 255 mono ($S = 1{,}6767\\,\\text{m}^2$, $G = 1000\\,\\text{W/m}^2$) et la puissance obtenue à $T_{\\text{cellule}} = 45\\,^\\circ\\text{C}$ ($P_{\\max} \\approx 232{,}1\\,\\text{W}$), calculez le nouveau rendement $\\eta$ en $\\%$ (à $0{,}1\\,\\%$ près).`,
+        unit: `%`,
+        expected: 13.84,
+        tolerance: 0.15,
+        explanation: `$\\eta(45\\,^\\circ\\text{C}) = \\frac{P_{\\max}(45\\,^\\circ\\text{C})}{G \\times S} \\times 100 = \\frac{232{,}05}{1676{,}7} \\times 100 \\approx 13{,}84\\,\\%$.`
+      }
+    ];
+
+    /* ============================================================
+       APP STATE (PERSISTED VIA notebookAppApi)
+    ============================================================ */
+    let appState = {
+      filter: `all`,
+      mastered: [],
+      qcmAnswers: {},
+      exam1: { submitted: false, answers: {} },
+      exam2: { submitted: false, answers: {} }
+    };
+
+    /* ============================================================
+       HELPER: KaTeX + SVG + PERSISTENCE
+    ============================================================ */
+    function renderKaTeX(rootEl) {
+      const target = rootEl || document.body;
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore storage error gracefully */
+      }
+      updateGlobalProgress();
+    }
+
+    function updateGlobalProgress() {
+      const totalMastery = 6;
+      const doneMastery = Array.isArray(appState.mastered) ? appState.mastered.length : 0;
+      const qcmCorrect = QCM_DATA.reduce((acc, q) => acc + (appState.qcmAnswers[q.id] === q.answer ? 1 : 0), 0);
+
+      const mEl = document.getElementById('nav-mastery-count');
+      if (mEl) mEl.textContent = `${doneMastery}/${totalMastery} fiches`;
+
+      const qEl = document.getElementById('nav-qcm-score');
+      if (qEl) qEl.textContent = `QCM ${qcmCorrect}/${QCM_DATA.length}`;
+
+      const pct = Math.round(((doneMastery / totalMastery) * 50) + ((qcmCorrect / QCM_DATA.length) * 50));
+      const fill = document.getElementById('global-progress-fill');
+      const bar = document.getElementById('global-progressbar');
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    }
+
+    /* ============================================================
+       THEME FILTERING & REVEALS & MASTERY
+    ============================================================ */
+    function setThemeFilter(theme) {
+      appState.filter = theme;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.filter === theme);
+      });
+      document.querySelectorAll('.theme-section').forEach(sec => {
+        const sTheme = sec.dataset.theme;
+        if (theme === 'all' || sTheme === 'all-eval' || sTheme === theme) {
+          sec.hidden = false;
+        } else {
+          sec.hidden = true;
+        }
+      });
+      const lbl = document.getElementById('filter-status-label');
+      const labels = {
+        all: `Affichage : chapitre complet (slides 55–83)`,
+        'tech-stc': `Filtre actif : Technologies & STC`,
+        'curves-models': `Filtre actif : Courbes, MPP & LTspice`,
+        'temp-irradiance': `Filtre actif : Température & Éclairement`,
+        'assoc-install': `Filtre actif : Associations & Installation`
+      };
+      if (lbl) lbl.textContent = labels[theme] || labels.all;
+      saveState();
+    }
+
+    function toggleReveal(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      if (btn) {
+        if (panelId === 'rev-chrono-table') {
+          btn.textContent = isHidden ? `Masquer la synthèse chronologique` : `Afficher la synthèse chronologique`;
+        } else {
+          btn.textContent = isHidden ? `Masquer le détail` : `Afficher le détail du calcul`;
+        }
+      }
+      if (isHidden) renderKaTeX(panel);
+    }
+
+    function toggleMastery(key) {
+      const idx = appState.mastered.indexOf(key);
+      if (idx === -1) {
+        appState.mastered.push(key);
+      } else {
+        appState.mastered.splice(idx, 1);
+      }
+      syncMasteryButtons();
+      saveState();
+    }
+
+    function syncMasteryButtons() {
+      document.querySelectorAll('.mastery-toggle').forEach(btn => {
+        const key = btn.dataset.mastery;
+        const done = appState.mastered.includes(key);
+        btn.classList.toggle('is-done', done);
+        const span = btn.querySelector('span');
+        if (span) span.textContent = done ? `Maîtrisé` : `Marquer comme maîtrisé`;
+      });
+    }
+
+    /* ============================================================
+       INTERACTIVE I-V & P-V CURVES (SUNMODULE PLUS SW 255 MONO)
+    ============================================================ */
+    function sw255Current(u) {
+      // Phenomenological smooth I-V curve matching SW 255: Icc ~ 8.7 A, Vmp=31.4 V, Imp=8.15 A, Voc=38.0 V
+      if (u <= 0) return 8.7;
+      if (u >= 38) return 0;
+      const i = 8.7 - 0.55 * Math.pow(u / 31.4, 3.2) - 8.15 * Math.pow(Math.max(0, (u - 31.4) / 6.6), 2.1);
+      return Math.max(0, Math.min(8.7, i));
+    }
+
+    function initIvPvCurves() {
+      const ivPts = [];
+      const pvPts = [];
+      for (let u = 0; u <= 38; u += 0.5) {
+        const i = sw255Current(u);
+        const p = u * i;
+        const x = 65 + (u / 38) * 490;
+        const yI = 280 - (i / 10) * 240;
+        const yP = 280 - (p / 280) * 240;
+        ivPts.push(`${u === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yI.toFixed(1)}`);
+        pvPts.push(`${u === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yP.toFixed(1)}`);
+      }
+      const ivPath = document.getElementById('iv-curve-path');
+      const pvPath = document.getElementById('pv-curve-path');
+      if (ivPath) ivPath.setAttribute('d', ivPts.join(' '));
+      if (pvPath) pvPath.setAttribute('d', pvPts.join(' '));
+
+      // Align MPP hotspot cleanly to 31.4 V
+      const mppX = 65 + (31.4 / 38) * 490;
+      const mppYP = 280 - ((31.4 * 8.15) / 280) * 240;
+      const hPv = document.getElementById('hotspot-mpp-pv');
+      const hDot = document.getElementById('hotspot-mpp-dot');
+      if (hPv) { hPv.setAttribute('cx', mppX.toFixed(1)); hPv.setAttribute('cy', mppYP.toFixed(1)); }
+      if (hDot) { hDot.setAttribute('cx', mppX.toFixed(1)); hDot.setAttribute('cy', mppYP.toFixed(1)); }
+
+      updateOperatingPoint(31.4);
+    }
+
+    function updateOperatingPoint(uVal) {
+      const u = parseFloat(uVal);
+      const i = sw255Current(u);
+      const p = u * i;
+
+      const x = 65 + (u / 38) * 490;
+      const yI = 280 - (i / 10) * 240;
+      const yP = 280 - (p / 280) * 240;
+
+      const ivDot = document.getElementById('iv-op-dot');
+      const pvDot = document.getElementById('pv-op-dot');
+      const rect = document.getElementById('iv-op-rect');
+      const vGuide = document.getElementById('mpp-v-guide');
+      const iGuide = document.getElementById('mpp-i-guide');
+
+      if (ivDot) { ivDot.setAttribute('cx', x.toFixed(1)); ivDot.setAttribute('cy', yI.toFixed(1)); }
+      if (pvDot) { pvDot.setAttribute('cx', x.toFixed(1)); pvDot.setAttribute('cy', yP.toFixed(1)); }
+      if (rect) {
+        rect.setAttribute('x', '65');
+        rect.setAttribute('y', yI.toFixed(1));
+        rect.setAttribute('width', Math.max(0, x - 65).toFixed(1));
+        rect.setAttribute('height', Math.max(0, 280 - yI).toFixed(1));
+      }
+      if (vGuide) {
+        vGuide.setAttribute('x1', x.toFixed(1));
+        vGuide.setAttribute('x2', x.toFixed(1));
+        vGuide.setAttribute('y1', Math.min(yI, yP).toFixed(1));
+      }
+      if (iGuide) {
+        iGuide.setAttribute('y1', yI.toFixed(1));
+        iGuide.setAttribute('y2', yI.toFixed(1));
+        iGuide.setAttribute('x2', x.toFixed(1));
+      }
+
+      const rU = document.getElementById('readout-voltage');
+      const opU = document.getElementById('op-u-val');
+      const opI = document.getElementById('op-i-val');
+      const opP = document.getElementById('op-p-val');
+      const opR = document.getElementById('op-regime-val');
+
+      if (rU) rU.textContent = `${u.toFixed(1)} V`;
+      if (opU) opU.textContent = `${u.toFixed(1)} V`;
+      if (opI) opI.textContent = `${i.toFixed(2)} A`;
+      if (opP) opP.textContent = `${p.toFixed(1)} W`;
+      if (opR) {
+        if (u === 0) opR.textContent = `Court-circuit (Icc)`;
+        else if (u >= 37.8) opR.textContent = `Circuit ouvert (Uv)`;
+        else if (Math.abs(u - 31.4) <= 0.6) opR.textContent = `Point MPP`;
+        else if (u < 31.4) opR.textContent = `Zone source de courant`;
+        else opR.textContent = `Zone source de tension`;
+      }
+    }
+
+    function jumpToMpp() {
+      const slider = document.getElementById('slider-voltage');
+      if (slider) slider.value = '31.4';
+      updateOperatingPoint(31.4);
+      selectCurvePoint('mpp');
+    }
+
+    function selectCurvePoint(key) {
+      const data = CURVE_POINTS[key];
+      if (!data) return;
+      const kicker = document.getElementById('curve-insp-kicker');
+      const title = document.getElementById('curve-insp-title');
+      const body = document.getElementById('curve-insp-body');
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.innerHTML = data.title;
+      if (body) body.innerHTML = data.body;
+      if (key === 'icc') {
+        const s = document.getElementById('slider-voltage');
+        if (s) s.value = '0';
+        updateOperatingPoint(0);
+      } else if (key === 'uv') {
+        const s = document.getElementById('slider-voltage');
+        if (s) s.value = '38';
+        updateOperatingPoint(38);
+      } else if (key === 'mpp') {
+        const s = document.getElementById('slider-voltage');
+        if (s) s.value = '31.4';
+        updateOperatingPoint(31.4);
+      }
+      renderKaTeX(document.getElementById('sec-curves'));
+    }
+
+    /* ============================================================
+       EQUIVALENT SCHEMATIC & LTSPICE INTERACTIONS
+    ============================================================ */
+    function setEquivMode(mode) {
+      ['dark', 'ideal', 'real'].forEach(m => {
+        const t = document.getElementById(`eq-tab-${m}`);
+        if (t) t.classList.toggle('is-active', m === mode);
+      });
+      const iph = document.getElementById('eq-comp-iph');
+      const rsh = document.getElementById('eq-comp-rsh');
+      const rs = document.getElementById('eq-comp-rs');
+      const cap = document.getElementById('eq-svg-caption');
+      const title = document.getElementById('eq-insp-title');
+      const body = document.getElementById('eq-insp-body');
+
+      if (mode === 'dark') {
+        if (iph) iph.style.display = 'none';
+        if (rsh) rsh.style.display = 'none';
+        if (rs) rs.style.display = 'none';
+        if (cap) cap.textContent = `Sans lumière : la cellule PV se comporte comme une simple diode`;
+        if (title) title.innerHTML = `Modèle sans lumière (obscurité)`;
+        if (body) body.innerHTML = `<p><strong>Définition :</strong> En l'absence de photons, $I_{ph} = 0$.</p><p><strong>Sens physique :</strong> La cellule est équivalente à une diode de jonction PN passive.</p>`;
+      } else if (mode === 'ideal') {
+        if (iph) iph.style.display = '';
+        if (rsh) rsh.style.display = 'none';
+        if (rs) rs.style.display = 'none';
+        if (cap) cap.textContent = `Sous éclairage (idéal) : source de courant Iph en parallèle avec la diode`;
+        if (title) title.innerHTML = `Modèle sous éclairage (idéal)`;
+        if (body) body.innerHTML = `<p><strong>Définition :</strong> Une source de courant $I_{ph}$ en parallèle avec la diode.</p><p><strong>Sens physique :</strong> Sans pertes internes ($R_s = 0$, $R_{sh} \\to \\infty$), tout le photocourant est disponible en courant de court-circuit.</p>`;
+      } else {
+        if (iph) iph.style.display = '';
+        if (rsh) rsh.style.display = '';
+        if (rs) rs.style.display = '';
+        if (cap) cap.textContent = `Modèle complet avec pertes : Iph // Diode // Rsh et Rs en série`;
+        if (title) title.innerHTML = `Modèle complet avec pertes ($R_s$ et $R_{sh}$)`;
+        if (body) body.innerHTML = `<p><strong>Définition :</strong> Associe $I_{ph}$, diode, résistance parallèle $R_{sh}$ et résistance série $R_s$.</p><p><strong>Rôle :</strong> Traduit les pertes ohmiques ($R_s$) et les courants de fuite ($R_{sh}$).</p>`;
+      }
+      renderKaTeX(document.getElementById('sec-curves'));
+    }
+
+    function selectEquivPart(part) {
+      const d = EQUIV_PARTS[part];
+      if (!d) return;
+      const k = document.getElementById('eq-insp-kicker');
+      const t = document.getElementById('eq-insp-title');
+      const b = document.getElementById('eq-insp-body');
+      if (k) k.textContent = d.kicker;
+      if (t) t.innerHTML = d.title;
+      if (b) b.innerHTML = d.body;
+      renderKaTeX(document.getElementById('sec-curves'));
+    }
+
+    function setLtspiceMode(count) {
+      const t1 = document.getElementById('lt-tab-1');
+      const t4 = document.getElementById('lt-tab-4');
+      if (t1) t1.classList.toggle('is-active', count === 1);
+      if (t4) t4.classList.toggle('is-active', count === 4);
+
+      const cfg = document.getElementById('lt-cfg-val');
+      const vmpp = document.getElementById('lt-vmpp-val');
+      const impp = document.getElementById('lt-impp-val');
+      const pmpp = document.getElementById('lt-pmpp-val');
+      const iphLbl = document.getElementById('lt-iph-label');
+      const outLbl = document.getElementById('lt-out-label');
+
+      if (count === 1) {
+        if (cfg) cfg.textContent = `1 cellule`;
+        if (vmpp) vmpp.textContent = `≈ 0,60 V`;
+        if (impp) impp.textContent = `≈ 31,8 mA`;
+        if (pmpp) pmpp.textContent = `≈ 19,1 mW`;
+        if (iphLbl) iphLbl.textContent = `Iph = 35 mA`;
+        if (outLbl) outLbl.textContent = `19,1 mW`;
+      } else {
+        if (cfg) cfg.textContent = `4 en parallèle`;
+        if (vmpp) vmpp.textContent = `≈ 0,60 V`;
+        if (impp) impp.textContent = `127,2 mA`;
+        if (pmpp) pmpp.textContent = `≈ 76,3 mW`;
+        if (iphLbl) iphLbl.textContent = `4 × 35 mA`;
+        if (outLbl) outLbl.textContent = `76,3 mW`;
+      }
+    }
+
+    function selectLtPart(part) {
+      const d = LT_PARTS[part];
+      if (!d) return;
+      const k = document.getElementById('lt-insp-kicker');
+      const t = document.getElementById('lt-insp-title');
+      const b = document.getElementById('lt-insp-body');
+      if (k) k.textContent = d.kicker;
+      if (t) t.innerHTML = d.title;
+      if (b) b.innerHTML = d.body;
+      renderKaTeX(document.getElementById('sec-curves'));
+    }
+
+    /* ============================================================
+       TEMPERATURE & IRRADIANCE SIMULATORS
+    ============================================================ */
+    function buildTempCurvePath(tempC) {
+      // Reference at 25°C: Voc = 38V, Isc = 8.7A; Voc shifts approx -0.14 V/°C
+      const voc = 38 - 0.14 * (tempC - 25);
+      const isc = 8.7 + 0.002 * (tempC - 25);
+      const pts = [];
+      for (let u = 0; u <= voc; u += 0.5) {
+        const ratio = u / voc;
+        const i = isc * (1 - Math.pow(ratio, 6.2));
+        const x = 50 + (u / 42) * 420;
+        const y = 185 - (Math.max(0, i) / 10) * 140;
+        pts.push(`${u === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      const xEnd = 50 + (voc / 42) * 420;
+      pts.push(`L ${xEnd.toFixed(1)} 185`);
+      return pts.join(' ');
+    }
+
+    function updateTempSim(val) {
+      const t = parseFloat(val);
+      const dt = t - 25;
+      const pct = -0.45 * dt;
+      const pmax = 255 * (1 - 0.0045 * dt);
+      const eta = (pmax / 1676.7) * 100;
+
+      const rT = document.getElementById('readout-temp');
+      const dT = document.getElementById('temp-dt-val');
+      const vPct = document.getElementById('temp-pct-val');
+      const vP = document.getElementById('temp-pmax-val');
+      const vE = document.getElementById('temp-eta-val');
+      const leg = document.getElementById('temp-svg-legend');
+
+      if (rT) rT.textContent = `${t} °C`;
+      if (dT) dT.textContent = `${dt >= 0 ? '+' : ''}${dt} °C`;
+      if (vPct) vPct.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2).replace('.', ',')} %`;
+      if (vP) vP.textContent = `${pmax.toFixed(1).replace('.', ',')} W`;
+      if (vE) vE.textContent = `${eta.toFixed(2).replace('.', ',')} %`;
+      if (leg) leg.textContent = `Actuel : ${t} °C`;
+
+      const refP = document.getElementById('temp-ref-path');
+      const actP = document.getElementById('temp-active-path');
+      if (refP && !refP.getAttribute('d')) refP.setAttribute('d', buildTempCurvePath(25));
+      if (actP) actP.setAttribute('d', buildTempCurvePath(t));
+    }
+
+    function setTempPreset(t) {
+      const s = document.getElementById('slider-temp');
+      if (s) s.value = String(t);
+      updateTempSim(t);
+    }
+
+    function buildIrrCurvePath(g) {
+      const iph = 35 * (g / 1000);
+      const voc = 0.68 + 0.025 * Math.log(g / 1000);
+      const pts = [];
+      for (let u = 0; u <= voc; u += 0.02) {
+        const ratio = u / voc;
+        const i = iph * (1 - Math.pow(ratio, 7));
+        const x = 50 + (u / 0.78) * 410;
+        const y = 185 - (Math.max(0, i) / 40) * 140;
+        pts.push(`${u === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      const xEnd = 50 + (voc / 0.78) * 410;
+      pts.push(`L ${xEnd.toFixed(1)} 185`);
+      return pts.join(' ');
+    }
+
+    function updateIrrSim(val) {
+      const g = parseFloat(val);
+      const ratio = g / 1000;
+      const iph = 35 * ratio;
+
+      const rI = document.getElementById('readout-irr');
+      const vG = document.getElementById('irr-g-val');
+      const vR = document.getElementById('irr-ratio-val');
+      const vP = document.getElementById('irr-iph-val');
+
+      if (rI) rI.textContent = `${g} W/m²`;
+      if (vG) vG.textContent = `${g} W/m²`;
+      if (vR) vR.textContent = `${ratio.toFixed(2).replace('.', ',')}`;
+      if (vP) vP.textContent = `${iph.toFixed(1).replace('.', ',')} mA`;
+
+      const p1000 = document.getElementById('irr-ref-1000');
+      const p200 = document.getElementById('irr-ref-200');
+      const pAct = document.getElementById('irr-active-path');
+      if (p1000 && !p1000.getAttribute('d')) p1000.setAttribute('d', buildIrrCurvePath(1000));
+      if (p200 && !p200.getAttribute('d')) p200.setAttribute('d', buildIrrCurvePath(200));
+      if (pAct) pAct.setAttribute('d', buildIrrCurvePath(g));
+    }
+
+    function setIrrPreset(g) {
+      const s = document.getElementById('slider-irr');
+      if (s) s.value = String(g);
+      updateIrrSim(g);
+    }
+
+    /* ============================================================
+       ASSOCIATIONS (SERIES / PARALLEL / MIXED) & INSTALLATION
+    ============================================================ */
+    let currentAssocMode = 'series';
+    let currentAssocN = 3;
+
+    function buildAssocCurve(vScale, iScale) {
+      const pts = [];
+      const vocMax = 4.2;
+      const iMax = 4.2;
+      const voc = vScale;
+      const isc = iScale;
+      for (let step = 0; step <= 40; step++) {
+        const ratio = step / 40;
+        const v = voc * ratio;
+        const i = isc * (1 - Math.pow(ratio, 6.5));
+        const x = 285 + (v / vocMax) * 265;
+        const y = 235 - (Math.max(0, i) / iMax) * 185;
+        pts.push(`${step === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      return pts.join(' ');
+    }
+
+    function renderAssocView() {
+      const c1 = document.getElementById('assoc-cell1-path');
+      const cg = document.getElementById('assoc-group-path');
+      const layer = document.getElementById('assoc-schematic-layer');
+      const schTitle = document.getElementById('assoc-sch-title');
+      const cLbl = document.getElementById('assoc-curve-label');
+
+      if (c1) c1.setAttribute('d', buildAssocCurve(1, 1));
+
+      let vScale = 1, iScale = 1;
+      let schHtml = ``;
+      if (currentAssocMode === 'series') {
+        vScale = currentAssocN;
+        iScale = 1;
+        if (schTitle) schTitle.textContent = `SCHÉMA SÉRIE (${currentAssocN} CELLULES)`;
+        if (cLbl) cLbl.textContent = `Série : V × ${currentAssocN}, I constant`;
+        schHtml += `<line x1="129" y1="54" x2="129" y2="236" stroke="var(--on-surface)" stroke-width="2" />`;
+        for (let k = 0; k < currentAssocN; k++) {
+          const y = 70 + k * 42;
+          schHtml += `<rect x="94" y="${y}" width="70" height="28" rx="3" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2" />`;
+          schHtml += `<text x="129" y="${y + 18}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">Cell ${k + 1}</text>`;
+        }
+      } else if (currentAssocMode === 'parallel') {
+        vScale = 1;
+        iScale = currentAssocN;
+        if (schTitle) schTitle.textContent = `SCHÉMA PARALLÈLE (${currentAssocN} CELLULES)`;
+        if (cLbl) cLbl.textContent = `Parallèle : V constant, I × ${currentAssocN}`;
+        schHtml += `<line x1="35" y1="70" x2="220" y2="70" stroke="var(--on-surface)" stroke-width="2" />`;
+        schHtml += `<line x1="35" y1="220" x2="220" y2="220" stroke="var(--on-surface)" stroke-width="2" />`;
+        const spacing = 170 / (currentAssocN + 1);
+        for (let k = 0; k < currentAssocN; k++) {
+          const x = 44 + (k + 1) * spacing;
+          schHtml += `<line x1="${x.toFixed(1)}" y1="70" x2="${x.toFixed(1)}" y2="220" stroke="var(--on-surface)" stroke-width="2" />`;
+          schHtml += `<rect x="${(x - 16).toFixed(1)}" y="110" width="32" height="70" rx="3" fill="var(--amber-tint)" stroke="var(--tertiary)" stroke-width="2" />`;
+          schHtml += `<text x="${x.toFixed(1)}" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--tertiary)">C${k + 1}</text>`;
+        }
+      } else {
+        vScale = 2;
+        iScale = 2;
+        if (schTitle) schTitle.textContent = `SCHÉMA MIXTE (2 SÉRIE × 2 PARALLÈLE)`;
+        if (cLbl) cLbl.textContent = `Mixte (2×2) : V × 2, I × 2`;
+        schHtml += `<line x1="40" y1="62" x2="215" y2="62" stroke="var(--on-surface)" stroke-width="2" />`;
+        schHtml += `<line x1="40" y1="230" x2="215" y2="230" stroke="var(--on-surface)" stroke-width="2" />`;
+        [85, 173].forEach((x, bi) => {
+          schHtml += `<line x1="${x}" y1="62" x2="${x}" y2="230" stroke="var(--on-surface)" stroke-width="2" />`;
+          [85, 155].forEach((y, ci) => {
+            schHtml += `<rect x="${x - 26}" y="${y}" width="52" height="40" rx="3" fill="var(--positive-tint)" stroke="var(--positive)" stroke-width="2" />`;
+            schHtml += `<text x="${x}" y="${y + 24}" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--positive)">B${bi + 1}·C${ci + 1}</text>`;
+          });
+        });
+      }
+
+      if (cg) cg.setAttribute('d', buildAssocCurve(vScale, iScale));
+      if (layer) layer.innerHTML = schHtml;
+    }
+
+    function setAssocMode(mode) {
+      currentAssocMode = mode;
+      ['series', 'parallel', 'mixed'].forEach(m => {
+        const b = document.getElementById(`assoc-tab-${m}`);
+        if (b) b.classList.toggle('is-active', m === mode);
+      });
+      const slider = document.getElementById('slider-ncells');
+      const readout = document.getElementById('readout-ncells');
+      const inspTitle = document.getElementById('assoc-insp-title');
+      const formulaBox = document.getElementById('assoc-formula-box');
+      const inspBody = document.getElementById('assoc-insp-body');
+
+      if (mode === 'series') {
+        if (slider) slider.disabled = false;
+        if (readout) readout.textContent = `n = ${currentAssocN}`;
+        if (inspTitle) inspTitle.textContent = `Association en série`;
+        if (formulaBox) formulaBox.innerHTML = `$$V_{\\text{total}} = \\sum V_i \\qquad I_{\\text{total}} = I_1 = \\dots = I_n$$`;
+        if (inspBody) inspBody.innerHTML = `<p><strong>Principe :</strong> Les tensions s'additionnent ($n \\times V_{\\text{cellule}}$) et le courant est identique à celui d'une seule cellule.</p>`;
+      } else if (mode === 'parallel') {
+        if (slider) slider.disabled = false;
+        if (readout) readout.textContent = `n = ${currentAssocN}`;
+        if (inspTitle) inspTitle.textContent = `Association en parallèle`;
+        if (formulaBox) formulaBox.innerHTML = `$$V_{\\text{total}} = V_1 = \\dots = V_n \\qquad I_{\\text{total}} = \\sum I_i$$`;
+        if (inspBody) inspBody.innerHTML = `<p><strong>Principe :</strong> La tension reste identique à celle d'une cellule tandis que les courants s'additionnent ($n \\times I_{\\text{cellule}}$).</p>`;
+      } else {
+        if (slider) slider.disabled = true;
+        if (readout) readout.textContent = `2 × 2`;
+        if (inspTitle) inspTitle.textContent = `Association mixte (série-parallèle)`;
+        if (formulaBox) formulaBox.innerHTML = `$$V_{\\text{total}} = \\sum_{\\text{série}} V_i \\qquad I_{\\text{total}} = \\sum_{\\text{parallèle}} I_j$$`;
+        if (inspBody) inspBody.innerHTML = `<p><strong>Principe :</strong> Combine des chaînes série (pour atteindre la tension voulue) mises en parallèle (pour augmenter le courant et la puissance).</p>`;
+      }
+      renderAssocView();
+      renderKaTeX(document.getElementById('sec-assoc'));
+    }
+
+    function updateAssocN(val) {
+      currentAssocN = parseInt(val, 10);
+      const r = document.getElementById('readout-ncells');
+      if (r) r.textContent = `n = ${currentAssocN}`;
+      renderAssocView();
+    }
+
+    let currentInstallMode = 'fixe';
+    let currentSunDeg = 0;
+
+    function updateInstallSvg() {
+      const rad = (currentSunDeg * Math.PI) / 180;
+      const sx = 280 + 185 * Math.sin(rad);
+      const sy = 165 - 115 * Math.cos(rad);
+      const sunC = document.getElementById('inst-sun-circle');
+      const ray = document.getElementById('inst-sun-ray');
+      const panel = document.getElementById('inst-panel-group');
+      const note = document.getElementById('inst-svg-note');
+
+      if (sunC) { sunC.setAttribute('cx', sx.toFixed(1)); sunC.setAttribute('cy', sy.toFixed(1)); }
+      if (ray) { ray.setAttribute('x1', sx.toFixed(1)); ray.setAttribute('y1', sy.toFixed(1)); }
+
+      let panelAngle = 0;
+      if (currentInstallMode === 'fixe') {
+        panelAngle = -15;
+      } else if (currentInstallMode === 'mono') {
+        panelAngle = currentSunDeg * 0.65;
+      } else {
+        panelAngle = currentSunDeg;
+      }
+      if (panel) panel.setAttribute('transform', `translate(280,152) rotate(${panelAngle.toFixed(1)})`);
+      if (note && INSTALL_MODES[currentInstallMode]) {
+        note.textContent = INSTALL_MODES[currentInstallMode].note;
+      }
+    }
+
+    function setInstallMode(mode) {
+      currentInstallMode = mode;
+      ['fixe', 'mono', 'bi'].forEach(m => {
+        const b = document.getElementById(`inst-tab-${m}`);
+        if (b) b.classList.toggle('is-active', m === mode);
+      });
+      const data = INSTALL_MODES[mode];
+      const t = document.getElementById('inst-insp-title');
+      const b = document.getElementById('inst-insp-body');
+      if (data && t) t.textContent = data.title;
+      if (data && b) b.innerHTML = data.body;
+      updateInstallSvg();
+    }
+
+    function updateSunAngle(val) {
+      currentSunDeg = parseFloat(val);
+      const r = document.getElementById('readout-sun');
+      if (r) {
+        if (currentSunDeg < -15) r.textContent = `Matin (${currentSunDeg}°)`;
+        else if (currentSunDeg > 15) r.textContent = `Soir (+${currentSunDeg}°)`;
+        else r.textContent = `Midi (${currentSunDeg >= 0 ? '+' : ''}${currentSunDeg}°)`;
+      }
+      updateInstallSvg();
+    }
+
+    /* ============================================================
+       QCM INTERACTIF (CORRECTION IMMÉDIATE)
+    ============================================================ */
+    function renderQcm() {
+      const container = document.getElementById('qcm-container');
+      if (!container) return;
+
+      let html = ``;
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      QCM_DATA.forEach((q, idx) => {
+        const chosen = appState.qcmAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === q.answer) correctCount++;
+        }
+
+        html += `<div class="question-card">
+          <div class="question-meta">
+            <span class="index-num">Question ${idx + 1} / ${QCM_DATA.length}</span>
+            <span class="dossier-meta">${q.theme}</span>
+          </div>
+          <p style="margin: 0; font-weight: 600;">${q.question}</p>
+          <div class="option-list">`;
+
+        q.options.forEach((opt, oi) => {
+          let cls = `option-btn`;
+          if (isAnswered) {
+            if (oi === q.answer) cls += ` is-correct`;
+            else if (oi === chosen && chosen !== q.answer) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQcm('${q.id}', ${oi})">
+            <span class="mono-num">${String.fromCharCode(65 + oi)}.</span>
+            <span>${opt}</span>
+          </button>`;
+        });
+
+        html += `</div>`;
+        if (isAnswered) {
+          const isOk = chosen === q.answer;
+          html += `<div class="feedback-box ${isOk ? 'is-ok' : 'is-ko'}">
+            <strong>${isOk ? 'Exact !' : 'À revoir.'}</strong> ${q.explanation}
+          </div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+
+      const scoreEl = document.getElementById('qcm-live-score');
+      const ansEl = document.getElementById('qcm-answered-count');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QCM_DATA.length} bonnes réponses`;
+      if (ansEl) ansEl.textContent = `${answeredCount} / ${QCM_DATA.length} répondues`;
+
+      renderKaTeX(container);
+    }
+
+    function answerQcm(qId, optIdx) {
+      if (appState.qcmAnswers[qId] !== undefined) return;
+      appState.qcmAnswers[qId] = optIdx;
+      renderQcm();
+      saveState();
+    }
+
+    function resetQcm(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Réinitialiser le QCM`;
+      }
+      appState.qcmAnswers = {};
+      renderQcm();
+      saveState();
+    }
+
+    /* ============================================================
+       DEUX EXAMENS BLANCS (CORRECTION STRICTEMENT MASQUÉE)
+    ============================================================ */
+    function getExamConfig(num) {
+      return num === 1
+        ? { data: EXAM_1_DATA, stateKey: `exam1`, containerId: `exam1-container`, summaryId: `exam1-summary`, statusId: `exam1-status` }
+        : { data: EXAM_2_DATA, stateKey: `exam2`, containerId: `exam2-container`, summaryId: `exam2-summary`, statusId: `exam2-status` };
+    }
+
+    function renderExam(num) {
+      const cfg = getExamConfig(num);
+      const container = document.getElementById(cfg.containerId);
+      const summaryEl = document.getElementById(cfg.summaryId);
+      const statusEl = document.getElementById(cfg.statusId);
+      if (!container || !summaryEl) return;
+
+      const st = appState[cfg.stateKey];
+      const submitted = Boolean(st.submitted);
+
+      if (!submitted) {
+        summaryEl.hidden = true;
+        summaryEl.innerHTML = ``;
+        if (statusEl) statusEl.textContent = `Non soumis — correction masquée`;
+      } else {
+        if (statusEl) statusEl.textContent = `Corrigé révélé`;
+      }
+
+      let html = ``;
+      let earnedPoints = 0;
+      let totalPoints = 0;
+
+      cfg.data.forEach((q, idx) => {
+        totalPoints += q.points;
+        const userAns = st.answers[q.id];
+        let qEarned = 0;
+        let qStatusText = ``;
+
+        if (submitted) {
+          if (q.type === 'mcq' || q.type === 'tf') {
+            if (userAns === q.answer) qEarned = q.points;
+          } else if (q.type === 'match') {
+            let matchOk = 0;
+            q.pairs.forEach((p, pi) => {
+              if (userAns && userAns[pi] === p.answer) matchOk++;
+            });
+            qEarned = (matchOk / q.pairs.length) * q.points;
+          } else if (q.type === 'numeric') {
+            const numVal = parseFloat(String(userAns || '').replace(',', '.'));
+            if (!isNaN(numVal) && Math.abs(numVal - q.expected) <= q.tolerance) {
+              qEarned = q.points;
+            }
+          }
+          earnedPoints += qEarned;
+          qStatusText = qEarned === q.points ? `Correct (+${qEarned}/${q.points} pts)` : `Score : ${qEarned.toFixed(1).replace('.0', '')}/${q.points} pts`;
+        }
+
+        html += `<div class="question-card">
+          <div class="question-meta">
+            <span class="index-num">Exercice ${idx + 1} · ${q.points} pts</span>
+            ${submitted ? `<span class="dossier-meta">${qStatusText}</span>` : `<span class="dossier-meta">En attente de soumission</span>`}
+          </div>
+          <p style="margin: 0 0 var(--space-sm); font-weight: 600;">${q.prompt}</p>`;
+
+        if (q.type === 'mcq') {
+          html += `<div class="option-list">`;
+          q.options.forEach((opt, oi) => {
+            let cls = `option-btn`;
+            if (!submitted && userAns === oi) cls += ` is-selected`;
+            if (submitted) {
+              if (oi === q.answer) cls += ` is-correct`;
+              else if (userAns === oi) cls += ` is-wrong`;
+            }
+            html += `<button type="button" class="${cls}" ${submitted ? 'disabled' : ''} onclick="setExamAnswer(${num}, '${q.id}', ${oi})">
+              <span class="mono-num">${String.fromCharCode(65 + oi)}.</span>
+              <span>${opt}</span>
+            </button>`;
+          });
+          html += `</div>`;
+        } else if (q.type === 'tf') {
+          html += `<div class="option-list" style="grid-template-columns: 1fr 1fr;">`;
+          [true, false].forEach(val => {
+            let cls = `option-btn`;
+            if (!submitted && userAns === val) cls += ` is-selected`;
+            if (submitted) {
+              if (val === q.answer) cls += ` is-correct`;
+              else if (userAns === val) cls += ` is-wrong`;
+            }
+            html += `<button type="button" class="${cls}" ${submitted ? 'disabled' : ''} onclick="setExamAnswer(${num}, '${q.id}', ${val})">
+              ${val ? 'Vrai' : 'Faux'}
+            </button>`;
+          });
+          html += `</div>`;
+        } else if (q.type === 'match') {
+          q.pairs.forEach((p, pi) => {
+            const cur = (userAns && userAns[pi]) || ``;
+            html += `<div class="match-row">
+              <label for="${q.id}_${pi}" style="font-weight: 600;">${p.left}</label>
+              <select id="${q.id}_${pi}" class="exam-select" ${submitted ? 'disabled' : ''} onchange="setExamMatch(${num}, '${q.id}', ${pi}, this.value)">
+                <option value="">-- Choisir une correspondance --</option>
+                ${p.rightOptions.map(opt => `<option value="${opt}" ${cur === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>`;
+          });
+        } else if (q.type === 'numeric') {
+          const curVal = userAns !== undefined ? userAns : ``;
+          html += `<div style="max-width: 280px; margin-top: var(--space-sm);">
+            <label class="control-label" for="${q.id}_num">Votre réponse numérique (${q.unit})</label>
+            <input type="text" inputmode="decimal" id="${q.id}_num" class="exam-input" value="${curVal}" ${submitted ? 'disabled' : ''} oninput="setExamAnswer(${num}, '${q.id}', this.value)">
+          </div>`;
+        }
+
+        /* STRICT RULE: NEVER render any explanation/answer into DOM before submitted === true */
+        if (submitted) {
+          const ok = qEarned === q.points;
+          html += `<div class="feedback-box ${ok ? 'is-ok' : 'is-ko'}">
+            <strong>Corrigé :</strong> ${q.explanation}
+          </div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+
+      if (submitted) {
+        const score20 = (earnedPoints / totalPoints) * 20;
+        summaryEl.hidden = false;
+        summaryEl.className = `exam-summary-banner`;
+        summaryEl.innerHTML = `<div class="dossier-meta">Résultat de l'Examen Blanc ${num}</div>
+          <div class="kpi-value" style="color: var(--secondary); margin: var(--space-xs) 0;">${score20.toFixed(1).replace('.', ',')} / 20 (${earnedPoints.toFixed(1).replace('.0', '')} / ${totalPoints} points)</div>
+          <p style="margin: 0;">Les corrections détaillées sont désormais affichées sous chaque exercice.</p>`;
+      }
+
+      renderKaTeX(container);
+    }
+
+    function setExamAnswer(num, qId, val) {
+      const cfg = getExamConfig(num);
+      if (appState[cfg.stateKey].submitted) return;
+      appState[cfg.stateKey].answers[qId] = val;
+      if (typeof val !== 'string') {
+        renderExam(num);
+      }
+      saveState();
+    }
+
+    function setExamMatch(num, qId, pairIdx, val) {
+      const cfg = getExamConfig(num);
+      if (appState[cfg.stateKey].submitted) return;
+      if (!appState[cfg.stateKey].answers[qId]) appState[cfg.stateKey].answers[qId] = {};
+      appState[cfg.stateKey].answers[qId][pairIdx] = val;
+      saveState();
+    }
+
+    function submitExam(num) {
+      const cfg = getExamConfig(num);
+      appState[cfg.stateKey].submitted = true;
+      renderExam(num);
+      saveState();
+      const summary = document.getElementById(cfg.summaryId);
+      if (summary) summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetExam(num, btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Effacer et recommencer l'Examen ${num}`;
+      }
+      const cfg = getExamConfig(num);
+      appState[cfg.stateKey] = { submitted: false, answers: {} };
+      renderExam(num);
+      saveState();
+    }
+
+    /* ============================================================
+       INITIALIZATION
+    ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              filter: saved.filter || `all`,
+              mastered: Array.isArray(saved.mastered) ? saved.mastered : [],
+              qcmAnswers: saved.qcmAnswers && typeof saved.qcmAnswers === 'object' ? saved.qcmAnswers : {},
+              exam1: saved.exam1 && typeof saved.exam1 === 'object' ? saved.exam1 : { submitted: false, answers: {} },
+              exam2: saved.exam2 && typeof saved.exam2 === 'object' ? saved.exam2 : { submitted: false, answers: {} }
+            };
+          }
+        }
+      } catch (e) {
+        /* fallback to default state */
+      }
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      initIvPvCurves();
+      setEquivMode('real');
+      setLtspiceMode(1);
+      updateTempSim(45);
+      updateIrrSim(1000);
+      renderAssocView();
+      setInstallMode('fixe');
+      renderQcm();
+      renderExam(1);
+      renderExam(2);
+      setThemeFilter(appState.filter);
+      syncMasteryButtons();
+      updateGlobalProgress();
+      renderKaTeX(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

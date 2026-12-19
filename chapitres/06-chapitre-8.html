@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Chapitre VIII — Système Photovoltaïque Autonome (Off-Grid)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Off-Grid Autonomy Studio — Mode Jour */
+      --background: #F4F7F5;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #EAF0EC;
+      --surface-container-high: #DCE5DF;
+
+      --on-surface: #1E293B;
+      --on-surface-variant: #475569;
+
+      --outline: #64748B;
+      --outline-variant: #DCE5DF;
+
+      --primary: #15803D;
+      --on-primary: #FFFFFF;
+      --primary-container: #DCFCE7;
+      --on-primary-container: #14532D;
+
+      --secondary: #4F46E5;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #E0E7FF;
+      --on-secondary-container: #312E81;
+
+      --tertiary: #B45309;
+      --warning: #D97706;
+      --warning-container: #FEF3C7;
+      --on-warning-container: #78350F;
+
+      --positive: #15803D;
+      --error: #DC2626;
+      --on-error: #FFFFFF;
+      --error-container: #FEE2E2;
+      --on-error-container: #7F1D1D;
+      --focus: #15803D;
+
+      --data-1: #15803D;
+      --data-2: #4F46E5;
+      --data-3: #D97706;
+      --data-4: #1E293B;
+      --data-context: #94A3B8;
+
+      /* Typographie */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Espacement (base 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Rayons et effets */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --shadow-1: 0 2px 8px rgb(15 23 42 / 0.08);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0B1310;
+      --surface-container-low: #111C17;
+      --surface-container: #17251F;
+      --surface-container-high: #21342C;
+
+      --on-surface: #ECF3EF;
+      --on-surface-variant: #A7BAB0;
+
+      --outline: #5E766B;
+      --outline-variant: #253A31;
+
+      --primary: #22C55E;
+      --on-primary: #052E16;
+      --primary-container: #14532D;
+      --on-primary-container: #DCFCE7;
+
+      --secondary: #818CF8;
+      --on-secondary: #1E1B4B;
+      --secondary-container: #312E81;
+      --on-secondary-container: #E0E7FF;
+
+      --tertiary: #FBBF24;
+      --warning: #F59E0B;
+      --warning-container: #451A03;
+      --on-warning-container: #FDE68A;
+
+      --positive: #4ADE80;
+      --error: #F87171;
+      --on-error: #450A0A;
+      --error-container: #450A0A;
+      --on-error-container: #FECACA;
+      --focus: #22C55E;
+
+      --data-1: #22C55E;
+      --data-2: #818CF8;
+      --data-3: #F59E0B;
+      --data-4: #ECF3EF;
+      --data-context: #64748B;
+      --shadow-1: 0 4px 16px rgb(0 0 0 / 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navigation fixe + barre de progression */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface-container-low);
+      border-bottom: var(--rule);
+      box-shadow: var(--shadow-1);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover { color: var(--on-surface); }
+    .nav-link.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .diag-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+    }
+    .diag-badge.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--surface-container-high);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Layout principal */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: calc(4.75rem + var(--space-lg)) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--rule);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title strong { font-weight: 600; }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+      margin: 0;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .kpi-tile.is-primary { border-bottom-color: var(--primary); }
+    .kpi-tile.is-indigo { border-bottom-color: var(--secondary); }
+    .kpi-tile.is-amber { border-bottom-color: var(--warning); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-val {
+      font-family: var(--font-label);
+      font-size: 1.375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Sections */
+    .course-section {
+      background: var(--surface-container-low);
+      border: var(--rule);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: 5.5rem;
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .section-title strong { font-weight: 600; }
+    .slide-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--rule);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .prose {
+      max-width: 70ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Grilles interactives schéma + panneau explicatif */
+    .studio-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .svg-stage {
+      background: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 220px;
+      user-select: none;
+    }
+    .explain-panel {
+      background: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .explain-panel.is-indigo { border-left-color: var(--secondary); }
+    .explain-panel.is-amber { border-left-color: var(--warning); }
+    .explain-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Contrôles, Boutons, Sliders, Inputs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover, .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 15%);
+    }
+    .btn-indigo.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-amber.is-active {
+      background: var(--warning);
+      color: var(--on-primary);
+      border-color: var(--warning);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .field input[type="number"],
+    .field select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      height: 40px;
+      padding: 0 var(--space-md) 0 var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      width: 100%;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 28px;
+      cursor: pointer;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Formules & Accordéons dépliables */
+    .formula-box {
+      background: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .formula-math {
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    details.derivation {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+    details.derivation summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 32px;
+    }
+    details.derivation summary::-webkit-details-marker { display: none; }
+    details.derivation .derivation-body {
+      padding-top: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Statuts & métriques */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-box {
+      background: var(--surface-container-low);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-box .stat-k {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+    }
+    .stat-box .stat-v {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .status-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule);
+      font-size: 0.875rem;
+    }
+    .pill-ok, .pill-err, .pill-warn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--primary-container); color: var(--on-primary-container); }
+    .pill-err { background: var(--error-container); color: var(--on-error-container); }
+    .pill-warn { background: var(--warning-container); color: var(--on-warning-container); }
+
+    /* Table Taroudant */
+    .table-wrap { overflow-x: auto; border: var(--rule); }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.data-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      border-bottom: var(--rule);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr:nth-child(even) { background: var(--surface-container); }
+    table.data-table .num { font-family: var(--font-label); text-align: right; }
+    table.data-table input.tbl-input {
+      width: 76px;
+      height: 36px;
+      font-family: var(--font-label);
+      padding: 0 var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      text-align: right;
+    }
+    table.data-table input.tbl-name {
+      width: 160px;
+      height: 36px;
+      font-family: var(--font-body);
+      padding: 0 var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule);
+      border-radius: var(--rounded);
+    }
+
+    /* Taroudant 9 étapes résultats */
+    .steps-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-calc-card {
+      background: var(--surface-container);
+      border: var(--rule);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-calc-card.is-indigo { border-top-color: var(--secondary); }
+    .step-calc-card.is-amber { border-top-color: var(--warning); }
+    .step-calc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .step-calc-res {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .step-calc-sub {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz */
+    .quiz-list { display: grid; gap: var(--space-md); }
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opts {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      width: 100%;
+    }
+    .quiz-opt.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--rule);
+    }
+
+    /* Styles SVG interactifs et animations */
+    .svg-node { cursor: pointer; transition: opacity var(--dur-micro) var(--ease-out); }
+    .svg-node:hover rect, .svg-node:focus-visible rect { stroke-width: 2.5; }
+    .svg-node.is-selected rect { stroke: var(--warning); stroke-width: 2.5; }
+    .wire-dash {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.1s linear infinite;
+    }
+    .wire-dash-rev {
+      stroke-dasharray: 6 6;
+      animation: flowDashRev 1.1s linear infinite;
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowDashRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 24; }
+    }
+    .led-pulse {
+      animation: ledBlink 1.2s var(--ease-in-out) infinite;
+    }
+    @keyframes ledBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .loss-bar-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .loss-bar-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    footer.doc-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .studio-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: calc(5.8rem + var(--space-sm)) var(--space-sm) var(--space-xl); gap: var(--space-lg); }
+      .hero-header, .course-section { padding: var(--space-md); }
+      .nav-inner { padding: var(--space-xs) var(--space-sm); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav id="top-nav" class="top-nav" aria-label="Navigation du Chapitre VIII">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <i data-lucide="sun" width="16" height="16"></i>
+        <span>CH. VIII · PV AUTONOME (OFF-GRID)</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link is-active" href="#sec-arch">1. Architectures</a>
+        <a class="nav-link" href="#sec-steps">2. Méthode 9 étapes</a>
+        <a class="nav-link" href="#sec-pv">3. Config PV</a>
+        <a class="nav-link" href="#sec-batt">4. Parc Batteries</a>
+        <a class="nav-link" href="#sec-reg">5. Régul. &amp; Onduleur</a>
+        <a class="nav-link" href="#sec-cables">6. Câbles &amp; Protections</a>
+        <a class="nav-link" href="#sec-taroudant">7. Cas Taroudant</a>
+        <a class="nav-link" href="#sec-quiz">8. Quiz</a>
+      </div>
+      <div class="nav-actions">
+        <span id="svg-diag-badge" class="diag-badge" title="Diagnostic automatique des 7 schémas SVG">Vérif. SVG…</span>
+        <button type="button" id="theme-toggle" class="btn btn-sm" onclick="toggleTheme()" aria-label="Basculer entre Mode Jour et Mode Nuit">
+          <i data-lucide="moon" width="15" height="15"></i>
+          <span id="theme-label">Mode Nuit</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <!-- HERO -->
+    <header class="hero-header">
+      <span class="kicker">Énergies Renouvelables · EEIA S5 · Slides 121 à 142</span>
+      <h1 class="hero-title">Chapitre VIII : <strong>Système Photovoltaïque Autonome (Off-Grid)</strong></h1>
+      <p class="hero-lede">
+        Studio interactif de révision couvrant intégralement les architectures isolées (CC et CC + CA), la méthodologie rigoureuse de dimensionnement en 9 étapes, les critères de compatibilité des convertisseurs, les protections normatives DC/AC et l'étude de cas complète de Taroudant.
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi-tile is-primary">
+          <span class="kpi-label">Périmètre du cours</span>
+          <span class="kpi-val">Slides 121–142</span>
+        </div>
+        <div class="kpi-tile is-indigo">
+          <span class="kpi-label">Méthodologie</span>
+          <span class="kpi-val">9 étapes séquentielles</span>
+        </div>
+        <div class="kpi-tile is-primary">
+          <span class="kpi-label">Schémas interactifs</span>
+          <span class="kpi-val">7 SVG animés</span>
+        </div>
+        <div class="kpi-tile is-amber">
+          <span class="kpi-label">Étude de cas</span>
+          <span class="kpi-val">Taroudant · 5,53 kWh/m²/j</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 : ARCHITECTURE CC vs CC+CA (SVG 1) -->
+    <section id="sec-arch" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Schéma SVG 1 / 7 · Fondamentaux</span>
+          <h2 class="section-title">Architecture <strong>CC seule</strong> vs <strong>CC + CA</strong> (Jour / Nuit)</h2>
+        </div>
+        <span class="slide-tag">Slides 121–124</span>
+      </div>
+      <p class="prose">
+        Un système photovoltaïque autonome (site isolé du réseau électrique) assure l'alimentation continue des récepteurs grâce à un stockage électrochimique. Selon la nature des récepteurs, on distingue l'architecture <strong>CC seule</strong> (alimentation directe en courant continu $12/24/48\,\text{V}$) et l'architecture <strong>CC + CA</strong> (ajout d'un onduleur autonome pour alimenter des appareils $230\,\text{V}\,\text{AC}$).
+      </p>
+
+      <div class="toolbar">
+        <button type="button" id="btn-arch-cc" class="btn btn-sm" onclick="setArchMode('cc')">Architecture CC seule</button>
+        <button type="button" id="btn-arch-ccca" class="btn btn-sm is-active btn-indigo" onclick="setArchMode('ccca')">Architecture CC + CA</button>
+        <button type="button" id="btn-cycle-day" class="btn btn-sm is-active" onclick="setDayNight('day')">Cycle Jour (Production PV)</button>
+        <button type="button" id="btn-cycle-night" class="btn btn-sm btn-amber" onclick="setDayNight('night')">Cycle Nuit (Autonomie Batterie)</button>
+      </div>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-1" viewBox="0 0 760 320" role="img" aria-label="Schéma interactif d'architecture photovoltaïque autonome CC seule et CC plus CA">
+            <!-- Flux câbles -->
+            <path id="s1-wire-pv-reg" d="M 155 110 L 250 110" stroke="var(--primary)" stroke-width="3.5" fill="none" class="wire-dash" />
+            <path id="s1-wire-reg-dc" d="M 370 95 L 540 95" stroke="var(--primary)" stroke-width="3.5" fill="none" class="wire-dash" />
+            <path id="s1-wire-reg-bat" d="M 310 150 L 310 215" stroke="var(--primary)" stroke-width="3.5" fill="none" class="wire-dash" />
+            <path id="s1-wire-bat-inv" d="M 370 250 L 455 250" stroke="var(--secondary)" stroke-width="3.5" fill="none" class="wire-dash" />
+            <path id="s1-wire-inv-ac" d="M 575 250 L 620 250" stroke="var(--secondary)" stroke-width="3.5" fill="none" class="wire-dash" />
+
+            <!-- Particules animées par JS -->
+            <circle id="s1-p1" r="5" cx="180" cy="110" fill="var(--warning)" />
+            <circle id="s1-p2" r="5" cx="440" cy="95" fill="var(--primary)" />
+            <circle id="s1-p3" r="5" cx="310" cy="180" fill="var(--primary)" />
+            <circle id="s1-p4" r="5" cx="410" cy="250" fill="var(--secondary)" />
+            <circle id="s1-p5" r="5" cx="595" cy="250" fill="var(--secondary)" />
+
+            <!-- Indicateur Soleil / Lune -->
+            <g id="s1-sky-badge">
+              <rect x="20" y="18" width="135" height="28" rx="4" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="1.5" />
+              <text id="s1-sky-txt" x="87" y="36" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-warning-container)">SOLEIL ACTIF</text>
+            </g>
+
+            <!-- Blocs interactifs -->
+            <g class="svg-node is-selected" id="s1-node-pv" tabindex="0" role="button" onclick="selectArchNode('pv')">
+              <rect x="20" y="70" width="135" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="87" y="98" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">CHAMP PV</text>
+              <text x="87" y="118" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Générateur CC</text>
+              <text id="s1-pv-sub" x="87" y="136" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Production: 100%</text>
+            </g>
+
+            <g class="svg-node" id="s1-node-reg" tabindex="0" role="button" onclick="selectArchNode('reg')">
+              <rect x="250" y="70" width="120" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="310" y="98" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">RÉGULATEUR</text>
+              <text x="310" y="118" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">MPPT / PWM</text>
+              <text x="310" y="136" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Gestion charge</text>
+            </g>
+
+            <g class="svg-node" id="s1-node-dc" tabindex="0" role="button" onclick="selectArchNode('dc')">
+              <rect x="540" y="55" width="190" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="635" y="83" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">CHARGES CC</text>
+              <text x="635" y="103" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Éclairage LED, pompes</text>
+              <text x="635" y="121" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">12 / 24 / 48 Vdc</text>
+            </g>
+
+            <g class="svg-node" id="s1-node-bat" tabindex="0" role="button" onclick="selectArchNode('bat')">
+              <rect x="240" y="215" width="130" height="75" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="305" y="241" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">BATTERIES</text>
+              <text x="305" y="260" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">Stockage électro.</text>
+              <text id="s1-bat-sub" x="305" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">État: En charge</text>
+            </g>
+
+            <g class="svg-node" id="s1-node-inv" tabindex="0" role="button" onclick="selectArchNode('inv')">
+              <rect x="455" y="215" width="120" height="75" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="515" y="241" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-secondary-container)">ONDULEUR</text>
+              <text x="515" y="260" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-secondary-container)">DC → AC</text>
+              <text x="515" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-secondary-container)">230 V · 50 Hz</text>
+            </g>
+
+            <g class="svg-node" id="s1-node-ac" tabindex="0" role="button" onclick="selectArchNode('ac')">
+              <rect x="620" y="215" width="115" height="75" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="677" y="241" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">CHARGES CA</text>
+              <text x="677" y="260" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Frigo, TV, PC</text>
+              <text x="677" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">230 Vac</text>
+            </g>
+          </svg>
+          <div class="stat-row">
+            <div class="stat-box">
+              <span class="stat-k">Architecture active</span>
+              <span id="s1-stat-arch" class="stat-v">Mixte CC + CA</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Mode énergétique</span>
+              <span id="s1-stat-cycle" class="stat-v">Jour · Surplus vers batterie</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="explain-panel" aria-live="polite">
+          <span class="kicker" id="s1-exp-tag">Composant sélectionné · Slide 123</span>
+          <h3 class="explain-title" id="s1-exp-title">Générateur Photovoltaïque (Champ PV)</h3>
+          <p class="prose" id="s1-exp-desc">
+            Convertit directement l'irradiance solaire en courant continu (CC). En site isolé, sa puissance crête doit couvrir la consommation journalière majorée des pertes du régulateur, du câblage, des batteries et de l'onduleur.
+          </p>
+          <div class="status-list">
+            <div class="status-item">
+              <span><strong>CC seule</strong> : pas d'onduleur, rendement maximal</span>
+              <span class="pill-ok">Slide 123</span>
+            </div>
+            <div class="status-item">
+              <span><strong>CC + CA</strong> : appareils standards 230 V, rendement η_ond ≈ 90 %</span>
+              <span class="pill-warn">Slide 124</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : ORGANIGRAMME 9 ÉTAPES + ÉTAPES 1 À 4 (SVG 2) -->
+    <section id="sec-steps" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Schéma SVG 2 / 7 · Méthodologie complète</span>
+          <h2 class="section-title">Organigramme des <strong>9 étapes</strong> du dimensionnement</h2>
+        </div>
+        <span class="slide-tag">Slides 125–134</span>
+      </div>
+      <p class="prose">
+        Le dimensionnement d'un système autonome suit un enchaînement strict de 9 étapes : chaque résultat alimente l'étape suivante. Cliquez sur n'importe quelle étape de l'organigramme pour consulter sa formule, ses entrées et ses sorties.
+      </p>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-2" viewBox="0 0 760 350" role="img" aria-label="Organigramme interactif des 9 étapes du dimensionnement photovoltaïque autonome">
+            <defs>
+              <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M 0 0 L 8 4 L 0 8 z" fill="var(--outline)" />
+              </marker>
+            </defs>
+
+            <!-- Connexions 1->2->3 -> 4->5->6 -> 7->8->9 -->
+            <path d="M 220 55 L 265 55" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr2)" class="wire-dash" />
+            <path d="M 485 55 L 530 55" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr2)" class="wire-dash" />
+            <path d="M 635 90 L 635 120 L 125 120 L 125 140" stroke="var(--outline)" stroke-width="2" fill="none" marker-end="url(#arr2)" />
+            <path d="M 220 175 L 265 175" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr2)" class="wire-dash" />
+            <path d="M 485 175 L 530 175" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr2)" class="wire-dash" />
+            <path d="M 635 210 L 635 240 L 125 240 L 125 260" stroke="var(--outline)" stroke-width="2" fill="none" marker-end="url(#arr2)" />
+            <path d="M 220 295 L 265 295" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arr2)" class="wire-dash" />
+            <path d="M 485 295 L 530 295" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr2)" class="wire-dash" />
+
+            <!-- Rangée 1 -->
+            <g class="svg-node is-selected" id="s2-step-1" tabindex="0" role="button" onclick="selectStep(1)">
+              <rect x="25" y="22" width="195" height="66" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="37" y="42" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">ÉTAPE 1 · SLIDE 126</text>
+              <text x="37" y="61" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Bilan énergétique (Ec)</text>
+              <text x="37" y="78" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Wh/j consommés</text>
+            </g>
+            <g class="svg-node" id="s2-step-2" tabindex="0" role="button" onclick="selectStep(2)">
+              <rect x="268" y="22" width="215" height="66" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="280" y="42" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">ÉTAPE 2 · SLIDES 127–129</text>
+              <text x="280" y="61" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Ressource solaire (H)</text>
+              <text x="280" y="78" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">kWh/m²/j · mois critique</text>
+            </g>
+            <g class="svg-node" id="s2-step-3" tabindex="0" role="button" onclick="selectStep(3)">
+              <rect x="532" y="22" width="205" height="66" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="544" y="42" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">ÉTAPE 3 · SLIDES 130–132</text>
+              <text x="544" y="61" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Puissance PV (P_PV)</text>
+              <text x="544" y="78" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Wc &amp; nb de modules</text>
+            </g>
+
+            <!-- Rangée 2 -->
+            <g class="svg-node" id="s2-step-4" tabindex="0" role="button" onclick="selectStep(4)">
+              <rect x="25" y="142" width="195" height="66" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="37" y="162" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">ÉTAPE 4 · SLIDES 133–134</text>
+              <text x="37" y="181" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Tension système (U)</text>
+              <text x="37" y="198" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">12 / 24 / 48 Vdc</text>
+            </g>
+            <g class="svg-node" id="s2-step-5" tabindex="0" role="button" onclick="selectStep(5)">
+              <rect x="268" y="142" width="215" height="66" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="280" y="162" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">ÉTAPE 5 · SLIDE 135</text>
+              <text x="280" y="181" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Configuration PV</text>
+              <text x="280" y="198" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Série Ns · Parallèle Np</text>
+            </g>
+            <g class="svg-node" id="s2-step-6" tabindex="0" role="button" onclick="selectStep(6)">
+              <rect x="532" y="142" width="205" height="66" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="544" y="162" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-primary-container)">ÉTAPE 6 · SLIDES 136–137</text>
+              <text x="544" y="181" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-primary-container)">Parc Batteries (C_ch)</text>
+              <text x="544" y="198" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">Autonomie N · DoD · Ns×Np</text>
+            </g>
+
+            <!-- Rangée 3 -->
+            <g class="svg-node" id="s2-step-7" tabindex="0" role="button" onclick="selectStep(7)">
+              <rect x="25" y="262" width="195" height="66" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="37" y="282" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">ÉTAPE 7 · SLIDE 138</text>
+              <text x="37" y="301" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Régulateur de charge</text>
+              <text x="37" y="318" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">V_in,max · I_in,max · P_rég</text>
+            </g>
+            <g class="svg-node" id="s2-step-8" tabindex="0" role="button" onclick="selectStep(8)">
+              <rect x="268" y="262" width="215" height="66" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="280" y="282" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-secondary-container)">ÉTAPE 8 · SLIDES 139–140</text>
+              <text x="280" y="301" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-secondary-container)">Onduleur autonome</text>
+              <text x="280" y="318" font-family="var(--font-label)" font-size="10" fill="var(--on-secondary-container)">P_ond ≥ 1,25 P_ch · I_DC</text>
+            </g>
+            <g class="svg-node" id="s2-step-9" tabindex="0" role="button" onclick="selectStep(9)">
+              <rect x="532" y="262" width="205" height="66" rx="4" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2" />
+              <text x="544" y="282" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-warning-container)">ÉTAPE 9 · SLIDES 141–142</text>
+              <text x="544" y="301" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-warning-container)">Câbles &amp; Protections</text>
+              <text x="544" y="318" font-family="var(--font-label)" font-size="10" fill="var(--on-warning-container)">Section S · ΔU · SPD · PE</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="explain-panel is-indigo" aria-live="polite">
+          <span class="kicker" id="s2-exp-slide">Étape 1 · Slide 126</span>
+          <h3 class="explain-title" id="s2-exp-title">1. Bilan énergétique journalier</h3>
+          <p class="prose" id="s2-exp-desc">
+            Recenser toutes les charges électriques (CC et CA), relever leur puissance nominale $P_i$ (W) et leur durée d'utilisation journalière $t_i$ (h/j), puis sommer les énergies journalières pour obtenir $E_c$.
+          </p>
+          <div class="stat-box">
+            <span class="stat-k">Formule clé</span>
+            <span class="stat-v" id="s2-exp-formula">Ec = Σ (Pi × ti) [Wh/j]</span>
+          </div>
+          <a id="s2-exp-link" href="#sec-taroudant" class="btn btn-sm btn-primary">Voir le calcul sur Taroudant</a>
+        </aside>
+      </div>
+
+      <!-- Formules Étapes 1 à 4 -->
+      <div class="card-grid-2">
+        <div class="formula-box">
+          <span class="kicker">Étape 1 · Slide 126 — Bilan énergétique</span>
+          <div class="formula-math">$$E_c = P \times t \qquad \Longrightarrow \qquad E_c = \sum_{i=1}^{n} P_i \times t_i \quad (\text{Wh/j})$$</div>
+          <details class="derivation">
+            <summary>Explication et calcul pas à pas</summary>
+            <div class="derivation-body">
+              <span>Chaque appareil consomme pendant $t_i$ heures par jour une énergie $E_i = P_i \times t_i$. Si plusieurs appareils identiques existent (ex. $k$ lampes), on multiplie par $k$.</span>
+              <span>Exemple : $5$ lampes de $10\,\text{W}$ pendant $8\,\text{h/j}$ donnent $5 \times 10 \times 8 = 400\,\text{Wh/j}$.</span>
+            </div>
+          </details>
+        </div>
+
+        <div class="formula-box">
+          <span class="kicker">Étapes 2–4 · Slides 127–134 — Puissance PV &amp; Tension</span>
+          <div class="formula-math">$$P_{PV} = \frac{E_c}{H \times \eta_{\text{sys}}} \quad (\text{Wc}), \qquad U_{\text{sys}} \in \{12\,\text{V},\,24\,\text{V},\,48\,\text{V}\}$$</div>
+          <details class="derivation">
+            <summary>Critère de choix de tension U_sys</summary>
+            <div class="derivation-body">
+              <span>• $12\,\text{V}$ : petits systèmes ($P_{PV} \lesssim 1\,\text{kWc}$).</span>
+              <span>• $24\,\text{V}$ : systèmes moyens ($1\text{–}2{,}5\,\text{kWc}$).</span>
+              <span>• $48\,\text{V}$ : systèmes $\ge 2\,\text{kWc}$ ou fortes charges CA pour diviser le courant $I = P/U$ par 2 ou 4 et réduire la section des câbles.</span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : ÉTAPE 5 CONFIGURATION PV SÉRIE / PARALLÈLE (SVG 3) -->
+    <section id="sec-pv" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Schéma SVG 3 / 7 · Étape 5</span>
+          <h2 class="section-title">Configuration du champ PV : <strong>Série ($N_s$) / Parallèle ($N_p$)</strong></h2>
+        </div>
+        <span class="slide-tag">Slide 135</span>
+      </div>
+
+      <div class="formula-box">
+        <span class="kicker">Équations de configuration du champ PV</span>
+        <div class="formula-math">$$N_s = \frac{U_{\text{système}}}{U_{\text{panneau}}}, \qquad N_p = \frac{N_{\text{totale}}}{N_s}, \qquad P_{\text{champ}} = N_s \times N_p \times P_{\text{panneau}}$$</div>
+        <details class="derivation">
+          <summary>Rôle du câblage Série vs Parallèle</summary>
+          <div class="derivation-body">
+            <span>• <strong>En série ($N_s$)</strong> : les tensions s'additionnent ($U_{\text{champ}} = N_s \cdot U_{\text{panneau}}$) à courant constant.</span>
+            <span>• <strong>En parallèle ($N_p$)</strong> : les courants s'additionnent ($I_{\text{champ}} = N_p \cdot I_{\text{panneau}}$) à tension constante.</span>
+            <span>Exemple du cours : pour $U_{\text{sys}} = 12\,\text{V}$ avec des panneaux $12\,\text{V} / 150\,\text{Wc}$ et $N_{\text{tot}} = 3$, on obtient $N_s = 1$, $N_p = 3 \Rightarrow 12\,\text{Vdc}, 450\,\text{Wc}$.</span>
+          </div>
+        </details>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-sm is-active" onclick="applyPvPreset('course')">Preset Cours (Ns=1, Np=3 → 12 Vdc, 450 Wc)</button>
+        <button type="button" class="btn btn-sm" onclick="applyPvPreset('taroudant')">Preset Taroudant (Ns=2, Np=3 → 1800 Wc)</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="pv-ns-num">Modules en série (Ns)</label>
+          <div class="slider-pair">
+            <input type="range" id="pv-ns-range" min="1" max="4" step="1" value="1" oninput="syncPvNsFromSlider(this.value)">
+            <input type="number" id="pv-ns-num" min="1" max="6" step="1" value="1" oninput="syncPvNsFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pv-np-num">Chaînes en parallèle (Np)</label>
+          <div class="slider-pair">
+            <input type="range" id="pv-np-range" min="1" max="6" step="1" value="3" oninput="syncPvNpFromSlider(this.value)">
+            <input type="number" id="pv-np-num" min="1" max="8" step="1" value="3" oninput="syncPvNpFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pv-u-mod">Tension panneau U_p (V)</label>
+          <input type="number" id="pv-u-mod" min="12" max="48" step="1" value="12" oninput="updatePvSvg()">
+        </div>
+        <div class="field">
+          <label for="pv-p-mod">Puissance unitaire P_p (Wc)</label>
+          <input type="number" id="pv-p-mod" min="50" max="600" step="10" value="150" oninput="updatePvSvg()">
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-3" viewBox="0 0 760 320" role="img" aria-label="Schéma dynamique du câblage série et parallèle des panneaux photovoltaïques">
+            <g id="svg3-array"></g>
+          </svg>
+        </div>
+        <aside class="explain-panel">
+          <span class="kicker">Bilan électrique du champ PV</span>
+          <h3 class="explain-title" id="pv-summary-title">1 × 3 = 3 panneaux · 12 Vdc · 450 Wc</h3>
+          <div class="stat-row">
+            <div class="stat-box">
+              <span class="stat-k">Nombre total</span>
+              <span class="stat-v" id="pv-out-ntot">3 modules</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Tension champ</span>
+              <span class="stat-v" id="pv-out-uchamp">12 V</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Puissance crête</span>
+              <span class="stat-v" id="pv-out-pchamp">450 Wc</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Courant approx.</span>
+              <span class="stat-v" id="pv-out-ichamp">37,5 A</span>
+            </div>
+          </div>
+          <p class="prose" id="pv-exp-note">
+            Chaque chaîne en parallèle délivre 12 V et 12,5 A. Les 3 chaînes raccordées au jeu de barres additionnent leurs courants pour atteindre 37,5 A sous 12 Vdc.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : ÉTAPE 6 BATTERIE & ASSEMBLAGE (SVG 4 + SVG 5) -->
+    <section id="sec-batt" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Schémas SVG 4 &amp; 5 / 7 · Étape 6</span>
+          <h2 class="section-title">Dimensionnement du <strong>stockage</strong> &amp; assemblage du <strong>parc batteries</strong></h2>
+        </div>
+        <span class="slide-tag">Slides 136–137</span>
+      </div>
+
+      <div class="formula-box">
+        <span class="kicker">Équations de capacité et d'assemblage</span>
+        <div class="formula-math">$$C_{ch} = \frac{E_c \times N}{\text{DoD} \times U} \quad (\text{Ah}), \qquad N_s = \frac{U_{\text{sys}}}{U_{\text{Batt}}}, \qquad N_p = \frac{C_{\text{sys}}}{C_{\text{Batt}}}, \qquad N_{\text{Batt}} = N_s \times N_p$$</div>
+        <details class="derivation">
+          <summary>Pourquoi diviser par la DoD (Depth of Discharge) ?</summary>
+          <div class="derivation-body">
+            <span>On ne doit jamais vider complètement une batterie sous peine de dégradation rapide : la profondeur de décharge maximale $\text{DoD}$ (ex. $0{,}5$ pour Plomb-Acide/Gel, $0{,}8$ pour LiFePO₄) limite la fraction utilisable.</span>
+            <span>Exemple du cours : $E_c = 1700\,\text{Wh/j}$, $N = 2\,\text{j}$, $\text{DoD} = 0{,}8$, $U = 12\,\text{V}$ $\Rightarrow C_{ch} = \frac{1700 \times 2}{0{,}8 \times 12} = 354{,}17 \approx 355\,\text{Ah}$.</span>
+            <span>Avec des modules LiFePO₄ VT LDP12-100 ($12\,\text{V}/100\,\text{Ah}$) : $N_s = 12/12 = 1$, $N_p = \lceil 355/100 \rceil = 4 \Rightarrow 12\,\text{V}, 400\,\text{Ah}$.</span>
+          </div>
+        </details>
+      </div>
+
+      <!-- SVG 4 : Jauge batterie & autonomie -->
+      <div class="toolbar">
+        <button type="button" class="btn btn-sm is-active" onclick="applyBattPreset('course')">Exemple Cours (1700 Wh/j, N=2j, DoD=0,8, 12V)</button>
+        <button type="button" class="btn btn-sm" onclick="applyBattPreset('taroudant')">Cas Taroudant (5500 Wh/j, N=4j, DoD=0,8, 48V)</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="bat-ec-num">Consommation Ec (Wh/j)</label>
+          <div class="slider-pair">
+            <input type="range" id="bat-ec-range" min="300" max="10000" step="100" value="1700" oninput="syncBatEcFromSlider(this.value)">
+            <input type="number" id="bat-ec-num" min="100" max="20000" step="50" value="1700" oninput="syncBatEcFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bat-n-num">Autonomie N (jours)</label>
+          <div class="slider-pair">
+            <input type="range" id="bat-n-range" min="1" max="7" step="1" value="2" oninput="syncBatNFromSlider(this.value)">
+            <input type="number" id="bat-n-num" min="1" max="10" step="1" value="2" oninput="syncBatNFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bat-dod-num">DoD maximale</label>
+          <div class="slider-pair">
+            <input type="range" id="bat-dod-range" min="0.3" max="0.9" step="0.05" value="0.8" oninput="syncBatDodFromSlider(this.value)">
+            <input type="number" id="bat-dod-num" min="0.2" max="0.95" step="0.05" value="0.8" oninput="syncBatDodFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bat-u-sys">Tension parc U (V)</label>
+          <select id="bat-u-sys" onchange="updateBattGauge()">
+            <option value="12" selected>12 V</option>
+            <option value="24">24 V</option>
+            <option value="48">48 V</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-4" viewBox="0 0 760 280" role="img" aria-label="Jauge interactive de dimensionnement batterie et courbe d'autonomie sur N jours">
+            <!-- Borne et corps de la jauge batterie -->
+            <rect x="85" y="22" width="70" height="14" rx="2" fill="var(--outline)" />
+            <rect x="45" y="36" width="150" height="214" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5" />
+            <!-- Réserve protégée (1 - DoD) -->
+            <rect id="s4-reserve-rect" x="49" y="206" width="142" height="40" rx="2" fill="var(--warning-container)" />
+            <!-- Capacité utile (DoD) -->
+            <rect id="s4-usable-rect" x="49" y="42" width="142" height="164" rx="2" fill="var(--primary)" opacity="0.88" />
+            <line id="s4-dod-line" x1="40" y1="206" x2="205" y2="206" stroke="var(--warning)" stroke-width="2" stroke-dasharray="4 3" />
+            <text id="s4-usable-txt" x="120" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--on-primary)">80 % UTILE</text>
+            <text id="s4-reserve-txt" x="120" y="230" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-warning-container)">20 % RÉSERVE</text>
+
+            <!-- Courbe d'autonomie sur N jours -->
+            <text x="245" y="38" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">PROFIL D'AUTONOMIE SANS SOLEIL (ÉVOLUTION SOC)</text>
+            <line x1="255" y1="55" x2="255" y2="230" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="255" y1="230" x2="725" y2="230" stroke="var(--outline)" stroke-width="1.5" />
+            <line id="s4-soc-limit-line" x1="255" y1="195" x2="725" y2="195" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text id="s4-soc-limit-txt" x="720" y="189" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">Seuil DoD max (SoC min = 20%)</text>
+            <g id="s4-days-group"></g>
+          </svg>
+        </div>
+
+        <aside class="explain-panel">
+          <span class="kicker">Résultat jauge batterie</span>
+          <h3 class="explain-title" id="bat-out-title">C_ch = 354,2 Ah → 355 Ah sous 12 V</h3>
+          <div class="stat-row">
+            <div class="stat-box">
+              <span class="stat-k">Capacité calculée</span>
+              <span class="stat-v" id="bat-out-cch">354,2 Ah</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Énergie stockée tot.</span>
+              <span class="stat-v" id="bat-out-kwh">4,25 kWh</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Énergie utile</span>
+              <span class="stat-v" id="bat-out-util">3,40 kWh</span>
+            </div>
+          </div>
+          <p class="prose" id="bat-out-note">
+            Pour tenir 2 jours sans soleil en consommant 1700 Wh/j sans descendre sous 20 % de charge, le parc doit stocker 4,25 kWh bruts (355 Ah à 12 V).
+          </p>
+        </aside>
+      </div>
+
+      <!-- SVG 5 : Assemblage physique du parc batteries -->
+      <div class="toolbar">
+        <button type="button" class="btn btn-sm is-active" onclick="applyPackPreset('course')">LiFePO₄ VT LDP12-100 (Ns=1, Np=4 → 12 V / 400 Ah)</button>
+        <button type="button" class="btn btn-sm" onclick="applyPackPreset('taroudant')">Volta Taroudant (Ns=4, Np=6 → 48 V / 600 Ah)</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="pack-ns">Batteries en série (Ns)</label>
+          <input type="number" id="pack-ns" min="1" max="4" step="1" value="1" oninput="updatePackSvg()">
+        </div>
+        <div class="field">
+          <label for="pack-np">Branches en parallèle (Np)</label>
+          <input type="number" id="pack-np" min="1" max="8" step="1" value="4" oninput="updatePackSvg()">
+        </div>
+        <div class="field">
+          <label for="pack-ub">U_Batt unitaire (V)</label>
+          <input type="number" id="pack-ub" min="2" max="48" step="2" value="12" oninput="updatePackSvg()">
+        </div>
+        <div class="field">
+          <label for="pack-cb">C_Batt unitaire (Ah)</label>
+          <input type="number" id="pack-cb" min="50" max="500" step="10" value="100" oninput="updatePackSvg()">
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-5" viewBox="0 0 760 320" role="img" aria-label="Schéma physique animé d'assemblage série et parallèle du parc batteries">
+            <g id="svg5-pack"></g>
+          </svg>
+        </div>
+        <aside class="explain-panel">
+          <span class="kicker">Assemblage physique du parc</span>
+          <h3 class="explain-title" id="pack-out-title">4 batteries · 12 V · 400 Ah</h3>
+          <div class="stat-row">
+            <div class="stat-box">
+              <span class="stat-k">Total batteries</span>
+              <span class="stat-v" id="pack-out-nb">4 unités</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Tension parc</span>
+              <span class="stat-v" id="pack-out-u">12 V</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Capacité parc</span>
+              <span class="stat-v" id="pack-out-c">400 Ah</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Énergie parc</span>
+              <span class="stat-v" id="pack-out-e">4,80 kWh</span>
+            </div>
+          </div>
+          <p class="prose" id="pack-out-note">
+            Câblage équilibré : les liaisons série (+) vers (−) fixent la tension à Ns × U_Batt ; les barres parallèles additionnent la capacité à Np × C_Batt.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : ÉTAPES 7 & 8 RÉGULATEUR & ONDULEUR (SVG 6) -->
+    <section id="sec-reg" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Schéma SVG 6 / 7 · Étapes 7 &amp; 8</span>
+          <h2 class="section-title">Contrôle de compatibilité <strong>Régulateur &amp; Onduleur</strong></h2>
+        </div>
+        <span class="slide-tag">Slides 138–140</span>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="formula-box">
+          <span class="kicker">Étape 7 · Slide 138 — Critères Régulateur</span>
+          <div class="formula-math">$$V_{\text{sortie}} \approx V_{\text{bat}}, \quad P_{PV} \le P_{\text{rég}}, \quad I_{cc,\text{champ}} < I_{\text{in,max}}, \quad V_{co,\text{champ}} < V_{\text{in,max}}$$</div>
+          <details class="derivation">
+            <summary>Vigilance sur V_co et I_cc du champ PV</summary>
+            <div class="derivation-body">
+              <span>$V_{co,\text{champ}} = N_s \times V_{oc}$ : la tension à vide ne doit JAMAIS dépasser $V_{\text{in,max}}$ du régulateur MPPT (sinon destruction de l'étage d'entrée, surtout par temps froid où $V_{oc}$ augmente).</span>
+              <span>$I_{cc,\text{champ}} = N_p \times I_{sc}$ doit rester inférieur à $I_{\text{in,max}}$.</span>
+            </div>
+          </details>
+        </div>
+        <div class="formula-box">
+          <span class="kicker">Étape 8 · Slides 139–140 — Critères Onduleur</span>
+          <div class="formula-math">$$P_{\text{ond}} \ge 1{,}25 \times P_{\text{charges}}, \qquad I_{DC} = \frac{P_{AC}}{U_{\text{bat}} \times \eta_{\text{ond}}}$$</div>
+          <details class="derivation">
+            <summary>Pourquoi une marge de 25 % et comment calculer I_DC ?</summary>
+            <div class="derivation-body">
+              <span>Le facteur $1{,}25$ couvre les pics de démarrage des moteurs (réfrigérateur, pompe) et évite le déclenchement en surcharge.</span>
+              <span>Le courant continu tiré sur la batterie $I_{DC}$ permet de dimensionner le fusible batterie et la section du câble DC entre batterie et onduleur.</span>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-sm is-active" onclick="applyCompatPreset('ok')">Scénario Nominal OK (Taroudant 48 V)</button>
+        <button type="button" class="btn btn-sm btn-amber" onclick="applyCompatPreset('voc')">Simuler Défaut Surtension Voc</button>
+        <button type="button" class="btn btn-sm btn-indigo" onclick="applyCompatPreset('inv')">Simuler Surcharge Onduleur</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="cmp-vbat">U_bat / Sortie rég. (V)</label>
+          <select id="cmp-vbat" onchange="updateCompat()">
+            <option value="12">12 V</option>
+            <option value="24">24 V</option>
+            <option value="48" selected>48 V</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cmp-ppv">P_PV champ (Wc)</label>
+          <input type="number" id="cmp-ppv" value="1800" step="100" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-preg">P_rég max (W)</label>
+          <input type="number" id="cmp-preg" value="2500" step="100" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-voc">V_co champ (V)</label>
+          <input type="number" id="cmp-voc" value="86" step="1" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-vinmax">V_in,max rég. (V)</label>
+          <input type="number" id="cmp-vinmax" value="150" step="5" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-icc">I_cc champ (A)</label>
+          <input type="number" id="cmp-icc" value="30" step="1" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-iinmax">I_in,max rég. (A)</label>
+          <input type="number" id="cmp-iinmax" value="50" step="5" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-pch">P_charges CA (W)</label>
+          <input type="number" id="cmp-pch" value="325" step="25" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-pond">P_ond nom. (W)</label>
+          <input type="number" id="cmp-pond" value="500" step="50" oninput="updateCompat()">
+        </div>
+        <div class="field">
+          <label for="cmp-eta">η_ond (%)</label>
+          <input type="number" id="cmp-eta" value="90" min="70" max="99" step="1" oninput="updateCompat()">
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-6" viewBox="0 0 760 310" role="img" aria-label="Schéma de contrôle de compatibilité en direct entre Champ PV, Régulateur, Batterie et Onduleur">
+            <!-- Liaisons -->
+            <line x1="125" y1="90" x2="185" y2="90" stroke="var(--primary)" stroke-width="3" class="wire-dash" />
+            <line x1="335" y1="90" x2="395" y2="90" stroke="var(--primary)" stroke-width="3" class="wire-dash" />
+            <line x1="485" y1="90" x2="545" y2="90" stroke="var(--secondary)" stroke-width="3" class="wire-dash" />
+            <line x1="655" y1="90" x2="700" y2="90" stroke="var(--secondary)" stroke-width="3" class="wire-dash" />
+
+            <!-- Blocs -->
+            <rect x="20" y="52" width="105" height="76" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+            <text x="72" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">CHAMP PV</text>
+            <text id="s6-txt-pv" x="72" y="100" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">1800 Wc</text>
+            <text id="s6-txt-voc" x="72" y="116" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Voc 86 V</text>
+
+            <rect x="185" y="42" width="150" height="96" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+            <text x="260" y="70" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">RÉGULATEUR</text>
+            <text id="s6-txt-reg" x="260" y="92" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">2500 W · 150 V</text>
+            <text id="s6-txt-regi" x="260" y="110" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Imax 50 A</text>
+
+            <rect x="395" y="52" width="90" height="76" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+            <text x="440" y="84" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">BATTERIE</text>
+            <text id="s6-txt-bat" x="440" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">48 V</text>
+
+            <rect x="545" y="42" width="110" height="96" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="600" y="70" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-secondary-container)">ONDULEUR</text>
+            <text id="s6-txt-ond" x="600" y="92" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-secondary-container)">500 W</text>
+            <text id="s6-txt-idc" x="600" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-secondary-container)">I_DC = 7,5 A</text>
+
+            <rect x="700" y="52" width="46" height="76" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="723" y="94" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">CA</text>
+
+            <!-- Voyants LED en direct (6 critères) -->
+            <text x="20" y="172" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">CONTRÔLE AUTOMATIQUE DES 6 CRITÈRES (VOYANTS EN DIRECT)</text>
+
+            <g id="led-g-1"><rect x="20" y="185" width="230" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" /><circle id="led-c-1" cx="40" cy="207" r="8" fill="var(--positive)" /><text x="58" y="204" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">1. V_sortie ≈ V_bat</text><text id="led-t-1" x="58" y="220" font-family="var(--font-label)" font-size="10" fill="var(--positive)">OK · 48 V</text></g>
+            <g id="led-g-2"><rect x="265" y="185" width="230" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" /><circle id="led-c-2" cx="285" cy="207" r="8" fill="var(--positive)" /><text x="303" y="204" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">2. P_PV ≤ P_rég</text><text id="led-t-2" x="303" y="220" font-family="var(--font-label)" font-size="10" fill="var(--positive)">OK · 1800 ≤ 2500 W</text></g>
+            <g id="led-g-3"><rect x="510" y="185" width="236" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" /><circle id="led-c-3" cx="530" cy="207" r="8" fill="var(--positive)" /><text x="548" y="204" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">3. I_cc &lt; I_in,max</text><text id="led-t-3" x="548" y="220" font-family="var(--font-label)" font-size="10" fill="var(--positive)">OK · 30 &lt; 50 A</text></g>
+
+            <g id="led-g-4"><rect x="20" y="242" width="230" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" /><circle id="led-c-4" cx="40" cy="264" r="8" fill="var(--positive)" /><text x="58" y="261" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">4. V_co &lt; V_in,max</text><text id="led-t-4" x="58" y="277" font-family="var(--font-label)" font-size="10" fill="var(--positive)">OK · 86 &lt; 150 V</text></g>
+            <g id="led-g-5"><rect x="265" y="242" width="230" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" /><circle id="led-c-5" cx="285" cy="264" r="8" fill="var(--positive)" /><text x="303" y="261" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">5. P_ond ≥ 1,25×P_ch</text><text id="led-t-5" x="303" y="277" font-family="var(--font-label)" font-size="10" fill="var(--positive)">OK · 500 ≥ 406 W</text></g>
+            <g id="led-g-6"><rect x="510" y="242" width="236" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" /><circle id="led-c-6" cx="530" cy="264" r="8" fill="var(--positive)" /><text x="548" y="261" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">6. Courant I_DC</text><text id="led-t-6" x="548" y="277" font-family="var(--font-label)" font-size="10" fill="var(--positive)">7,5 A (nominal)</text></g>
+          </svg>
+        </div>
+
+        <aside class="explain-panel is-indigo" aria-live="polite">
+          <span class="kicker">Diagnostic de compatibilité</span>
+          <h3 class="explain-title" id="cmp-diag-title">Tous les voyants sont au vert (6/6)</h3>
+          <div class="status-list" id="cmp-diag-list">
+            <div class="status-item"><span>Régulateur</span><span class="pill-ok">Conforme</span></div>
+            <div class="status-item"><span>Onduleur</span><span class="pill-ok">Marge ≥ 25 % OK</span></div>
+          </div>
+          <p class="prose" id="cmp-diag-msg">
+            La tension à vide du champ reste nettement inférieure à V_in,max (marge de sécurité de 64 V), et l'onduleur absorbe les appels de courant avec un courant batterie modéré de 7,5 A.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : ÉTAPE 9 CÂBLES, SECTION & PROTECTIONS (SVG 7) -->
+    <section id="sec-cables" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Schéma SVG 7 / 7 · Étape 9</span>
+          <h2 class="section-title">Câbles, section ($S$) &amp; <strong>protections DC / AC</strong></h2>
+        </div>
+        <span class="slide-tag">Slides 141–142</span>
+      </div>
+
+      <div class="formula-box">
+        <span class="kicker">Équation de section de câble et chute de tension</span>
+        <div class="formula-math">$$S = \frac{2 \cdot \rho_{\text{cu}} \cdot L \cdot I}{\Delta U} \qquad \left(\rho_{\text{cu}} \approx 0{,}017\,\Omega\cdot\text{mm}^2/\text{m},\quad \Delta U = \varepsilon \cdot U_{\text{nom}}\right)$$</div>
+        <details class="derivation">
+          <summary>Pourquoi le facteur 2 dans la formule ?</summary>
+          <div class="derivation-body">
+            <span>Le courant effectue un trajet aller ($+$) et un trajet retour ($-$) sur la distance $L$ entre deux équipements : la longueur totale de conducteur est donc $2 \cdot L$.</span>
+            <span>On choisit ensuite la section normalisée immédiatement supérieure ($1{,}5 ; 2{,}5 ; 4 ; 6 ; 10 ; 16 ; 25 ; 35 ; 50 ; 70\,\text{mm}^2$).</span>
+          </div>
+        </details>
+      </div>
+
+      <div class="studio-split">
+        <div class="svg-stage">
+          <svg id="svg-7" viewBox="0 0 760 320" role="img" aria-label="Schéma unifilaire interactif des câbles et protections DC et AC d'un système photovoltaïque autonome">
+            <!-- Ligne de puissance unifilaire -->
+            <line x1="85" y1="110" x2="680" y2="110" stroke="var(--primary)" stroke-width="3" class="wire-dash" />
+            <line x1="395" y1="110" x2="395" y2="215" stroke="var(--primary)" stroke-width="3" class="wire-dash" />
+            <line x1="485" y1="110" x2="700" y2="110" stroke="var(--secondary)" stroke-width="3" class="wire-dash" />
+            <!-- Ligne de terre PE -->
+            <line x1="50" y1="275" x2="700" y2="275" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="6 4" />
+            <line x1="50" y1="145" x2="50" y2="275" stroke="var(--warning)" stroke-width="2" />
+            <line x1="195" y1="145" x2="195" y2="275" stroke="var(--warning)" stroke-width="2" />
+            <line x1="525" y1="145" x2="525" y2="275" stroke="var(--warning)" stroke-width="2" />
+            <line x1="600" y1="145" x2="600" y2="275" stroke="var(--warning)" stroke-width="2" />
+
+            <!-- Blocs source/convertisseurs -->
+            <rect x="20" y="75" width="70" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+            <text x="55" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">PV</text>
+
+            <rect x="345" y="75" width="100" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+            <text x="395" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">RÉGULATEUR</text>
+
+            <rect x="345" y="215" width="100" height="50" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+            <text x="395" y="244" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">BATTERIE</text>
+
+            <rect x="485" y="75" width="80" height="70" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="525" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-secondary-container)">ONDULEUR</text>
+
+            <rect x="695" y="75" width="52" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="721" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">CA</text>
+
+            <!-- 6 Organes de protection cliquables -->
+            <g class="svg-node is-selected" id="s7-prot-1" tabindex="0" role="button" onclick="selectProt(1)">
+              <rect x="108" y="82" width="56" height="56" rx="4" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2" />
+              <text x="136" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-warning-container)">FUS. gPV</text>
+              <text x="136" y="122" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-warning-container)">P1 · DC</text>
+            </g>
+
+            <g class="svg-node" id="s7-prot-2" tabindex="0" role="button" onclick="selectProt(2)">
+              <rect x="172" y="82" width="56" height="56" rx="4" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2" />
+              <text x="200" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-warning-container)">SPD DC</text>
+              <text x="200" y="122" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-warning-container)">P2 · Paraf.</text>
+            </g>
+
+            <g class="svg-node" id="s7-prot-3" tabindex="0" role="button" onclick="selectProt(3)">
+              <rect x="242" y="82" width="76" height="56" rx="4" fill="var(--surface-container-low)" stroke="var(--warning)" stroke-width="2" />
+              <text x="280" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface)">SECT. DC</text>
+              <text x="280" y="122" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">P3 · Coupure</text>
+            </g>
+
+            <g class="svg-node" id="s7-prot-4" tabindex="0" role="button" onclick="selectProt(4)">
+              <rect x="355" y="156" width="80" height="44" rx="4" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2" />
+              <text x="395" y="175" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-warning-container)">FUS. BAT</text>
+              <text x="395" y="191" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-warning-container)">P4 · Fort I</text>
+            </g>
+
+            <g class="svg-node" id="s7-prot-5" tabindex="0" role="button" onclick="selectProt(5)">
+              <rect x="260" y="256" width="230" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--warning)" stroke-width="2" />
+              <text x="375" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--tertiary)">P5 · MISE À LA TERRE (PE / ÉQUIPOT.)</text>
+            </g>
+
+            <g class="svg-node" id="s7-prot-6" tabindex="0" role="button" onclick="selectProt(6)">
+              <rect x="582" y="82" width="96" height="56" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="630" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-secondary-container)">DDR 30mA</text>
+              <text x="630" y="122" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-secondary-container)">P6 · SPD + Disj</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="explain-panel is-amber" aria-live="polite">
+          <span class="kicker" id="s7-prot-tag">Protection P1 · Côté Champ PV</span>
+          <h3 class="explain-title" id="s7-prot-title">Fusibles gPV / Disjoncteur DC</h3>
+          <p class="prose" id="s7-prot-desc">
+            Protège les câbles des chaînes photovoltaïques contre les courants inverses en cas de défaut sur une branche parallèle (généralement obligatoire dès Np ≥ 3 chaînes en parallèle). Calibre typique : 1,5 à 2 × I_sc.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Calculateur section de câble -->
+      <div class="formula-box">
+        <span class="kicker">Calculateur interactif de section de câble &amp; pertes Joule</span>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="cab-troncon">Tronçon pré-rempli</label>
+            <select id="cab-troncon" onchange="applyCableTroncon()">
+              <option value="pv">Champ PV → Régulateur (L=15m, I=30A, 48V)</option>
+              <option value="bat">Batterie → Onduleur (L=2m, I=40A, 48V)</option>
+              <option value="custom">Personnalisé</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cab-u">Tension U_nom (V)</label>
+            <input type="number" id="cab-u" value="48" min="12" max="400" oninput="updateCableCalc()">
+          </div>
+          <div class="field">
+            <label for="cab-l">Longueur simple L (m)</label>
+            <input type="number" id="cab-l" value="15" min="0.5" max="150" step="0.5" oninput="updateCableCalc()">
+          </div>
+          <div class="field">
+            <label for="cab-i">Courant I (A)</label>
+            <input type="number" id="cab-i" value="30" min="1" max="300" step="1" oninput="updateCableCalc()">
+          </div>
+          <div class="field">
+            <label for="cab-eps">Chute max ΔU (%)</label>
+            <select id="cab-eps" onchange="updateCableCalc()">
+              <option value="1">1 % (recommandé Batterie)</option>
+              <option value="2" selected>2 % (recommandé PV DC)</option>
+              <option value="3">3 % (limite max DC)</option>
+              <option value="5">5 % (tolérance AC)</option>
+            </select>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-k">Section théorique S</span>
+            <span class="stat-v" id="cab-out-s">15,94 mm²</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">Section normalisée</span>
+            <span class="stat-v" id="cab-out-snorm">16 mm²</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">Chute réelle ΔU</span>
+            <span class="stat-v" id="cab-out-du">0,96 V (1,99 %)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">Pertes Joule (2×R·I²)</span>
+            <span class="stat-v" id="cab-out-loss">28,7 W</span>
+          </div>
+        </div>
+        <div>
+          <span class="kpi-label">Indicateur de pertes en ligne : <strong id="cab-loss-pct">1,99 %</strong></span>
+          <div class="loss-bar-track">
+            <div id="cab-loss-bar" class="loss-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : ÉTUDE DE CAS TAROUDANT (EEIA S5) -->
+    <section id="sec-taroudant" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Application intégrée · EEIA S5</span>
+          <h2 class="section-title">Étude de cas complète : <strong>Taroudant, Maroc</strong></h2>
+        </div>
+        <span class="slide-tag">Tableau interactif pas à pas</span>
+      </div>
+      <p class="prose">
+        Paramètres du site de Taroudant : $H = 5{,}53\,\text{kWh/m}^2/\text{j}$, rendement global $\eta_{\text{sys}} = 78\,\%$, autonomie $N = 4\,\text{j}$, $\text{DoD}_{\max} = 80\,\%$, panneau <strong>JinkoSolar</strong> ($300\,\text{Wc}$, $U_p = 27\,\text{V}$, $I_{sc} = 10\,\text{A}$, $V_{oc} = 43\,\text{V}$), batterie <strong>Volta</strong> ($12\,\text{V}$, $100\,\text{Ah}$), onduleur $\eta_{\text{ond}} = 90\,\%$. Modifiez les charges ou la tension système ci-dessous pour recalculer instantanément les 9 étapes.
+      </p>
+
+      <div class="toolbar">
+        <div class="field" style="min-width: 190px;">
+          <label for="tar-usys">Tension système choisie</label>
+          <select id="tar-usys" onchange="recalcTaroudant()">
+            <option value="48" selected>48 V (recommandé pour &gt;1 kWc)</option>
+            <option value="24">24 V</option>
+            <option value="12">12 V</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="addTaroudantRow()">+ Ajouter une charge</button>
+        <button type="button" class="btn btn-sm" onclick="resetTaroudant()">Réinitialiser Taroudant</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Appareil (Charge CA)</th>
+              <th class="num">Qté</th>
+              <th class="num">Puissance P_i (W)</th>
+              <th class="num">Durée t_i (h/j)</th>
+              <th class="num">Puissance tot. (W)</th>
+              <th class="num">Énergie E_i (Wh/j)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tar-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="4">TOTAL JOURNALIER DES CHARGES CA</th>
+              <th class="num" id="tar-tot-p">325 W</th>
+              <th class="num" id="tar-tot-e">5500 Wh/j</th>
+              <th></th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="steps-calc-grid">
+        <div class="step-calc-card">
+          <span class="step-calc-num">Étape 1 · Bilan énergétique</span>
+          <span class="step-calc-res" id="tar-s1-res">5 500 Wh/j</span>
+          <span class="step-calc-sub" id="tar-s1-sub">Ec = 400 + 4800 + 300</span>
+        </div>
+        <div class="step-calc-card">
+          <span class="step-calc-num">Étape 2 · Ressource solaire</span>
+          <span class="step-calc-res">5,53 kWh/m²/j</span>
+          <span class="step-calc-sub">H = 5,53 h pic/j (Taroudant)</span>
+        </div>
+        <div class="step-calc-card">
+          <span class="step-calc-num">Étape 3 · Puissance PV</span>
+          <span class="step-calc-res" id="tar-s3-res">1 275 Wc → 5 pan.</span>
+          <span class="step-calc-sub" id="tar-s3-sub">P_PV = 5500 / (5,53 × 0,78)</span>
+        </div>
+        <div class="step-calc-card">
+          <span class="step-calc-num">Étape 4 · Tension système</span>
+          <span class="step-calc-res" id="tar-s4-res">U_sys = 48 Vdc</span>
+          <span class="step-calc-sub">Limite les courants DC et sections</span>
+        </div>
+        <div class="step-calc-card">
+          <span class="step-calc-num">Étape 5 · Configuration PV (300 Wc)</span>
+          <span class="step-calc-res" id="tar-s5-res">Ns=2, Np=3 (6 pan.)</span>
+          <span class="step-calc-sub" id="tar-s5-sub">P_inst = 1800 Wc · V_oc = 86 V</span>
+        </div>
+        <div class="step-calc-card">
+          <span class="step-calc-num">Étape 6 · Parc Batteries (Volta 12V/100Ah)</span>
+          <span class="step-calc-res" id="tar-s6-res">573 Ah → 24 bat.</span>
+          <span class="step-calc-sub" id="tar-s6-sub">Ns=4 × Np=6 → 48 V / 600 Ah</span>
+        </div>
+        <div class="step-calc-card is-indigo">
+          <span class="step-calc-num">Étape 7 · Régulateur MPPT</span>
+          <span class="step-calc-res" id="tar-s7-res">V_in &gt; 86 V · I &gt; 30 A</span>
+          <span class="step-calc-sub" id="tar-s7-sub">P_rég ≥ 1800 W · V_sortie = 48 V</span>
+        </div>
+        <div class="step-calc-card is-indigo">
+          <span class="step-calc-num">Étape 8 · Onduleur (η=90%)</span>
+          <span class="step-calc-res" id="tar-s8-res">P_ond ≥ 406 W</span>
+          <span class="step-calc-sub" id="tar-s8-sub">I_DC = 325 / (48 × 0,9) = 7,5 A</span>
+        </div>
+        <div class="step-calc-card is-amber">
+          <span class="step-calc-num">Étape 9 · Câbles (L=10m, ΔU=2%)</span>
+          <span class="step-calc-res" id="tar-s9-res">S_PV ≥ 10 mm²</span>
+          <span class="step-calc-sub" id="tar-s9-sub">Fusibles gPV + SPD + DDR 30 mA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 : AUTO-ÉVALUATION (QUIZ DE RÉVISION) -->
+    <section id="sec-quiz" class="course-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Validation des acquis · Slides 121–142</span>
+          <h2 class="section-title">Auto-évaluation rapide <strong>(5 questions d'examen)</strong></h2>
+        </div>
+        <span class="slide-tag" id="quiz-score-badge">Score : 0 / 5</span>
+      </div>
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Sources : Support de cours Énergies Renouvelables — Chapitre VIII « Système Photovoltaïque Autonome (Off-grid) », slides 121 à 142, et étude de cas Taroudant (EEIA S5).</span>
+      <span>Off-Grid Autonomy Studio · Mode Jour / Nuit &amp; Sauvegarde locale active</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // État applicatif global
+    const appState = {
+      theme: 'light',
+      archMode: 'ccca',
+      dayNight: 'day',
+      selectedArchNode: 'pv',
+      selectedStep: 1,
+      selectedProt: 1,
+      taroudantUsys: 48,
+      taroudantLoads: [
+        { name: `Lampes LED`, qty: 5, power: 10, hours: 8 },
+        { name: `Réfrigérateur`, qty: 1, power: 200, hours: 24 },
+        { name: `Téléviseur (TV)`, qty: 1, power: 75, hours: 4 }
+      ],
+      quizAnswers: {}
+    };
+
+    const ARCH_NOTES = {
+      pv: {
+        tag: `Composant sélectionné · Slide 123`,
+        title: `Générateur Photovoltaïque (Champ PV)`,
+        desc: `Convertit le rayonnement solaire en courant continu. Sa puissance crête (Wc) est calculée à partir du bilan énergétique Ec, de la ressource solaire H et du rendement global du système.`
+      },
+      reg: {
+        tag: `Composant sélectionné · Slides 123 & 138`,
+        title: `Régulateur de charge (MPPT / PWM)`,
+        desc: `Adapte la tension du champ PV à celle de la batterie, optimise le point de puissance (MPPT) et protège les accumulateurs contre la surcharge et la décharge profonde.`
+      },
+      bat: {
+        tag: `Composant sélectionné · Slides 123 & 136`,
+        title: `Parc Batteries (Stockage électrochimique)`,
+        desc: `Stocke le surplus de production diurne pour restituer l'énergie la nuit et durant N jours d'autonomie sans soleil, tout en respectant la DoD maximale.`
+      },
+      dc: {
+        tag: `Composant sélectionné · Slide 123`,
+        title: `Charges en Courant Continu (CC)`,
+        desc: `Récepteurs alimentés directement sous 12, 24 ou 48 Vdc (éclairage LED DC, pompes solaires) sans pertes de conversion d'onduleur.`
+      },
+      inv: {
+        tag: `Composant sélectionné · Slides 124 & 139`,
+        title: `Onduleur autonome (DC → AC)`,
+        desc: `Convertit la tension continue du bus batterie en tension alternative sinusoïdale 230 V / 50 Hz. Dimensionné avec une marge de 25 % (P_ond ≥ 1,25 × P_charges).`
+      },
+      ac: {
+        tag: `Composant sélectionné · Slide 124`,
+        title: `Charges en Courant Alternatif (CA)`,
+        desc: `Appareils domestiques standards 230 Vac (réfrigérateur, téléviseur, informatique). En mode CC seule, cette branche n'existe pas.`
+      }
+    };
+
+    const STEP_NOTES = {
+      1: { slide: `Étape 1 · Slide 126`, title: `1. Bilan énergétique journalier`, desc: `Additionner les puissances multipliées par la durée d'utilisation quotidienne de chaque récepteur pour obtenir Ec en Wh/j.`, formula: `Ec = Σ (Pi × ti) [Wh/j]`, link: `#sec-taroudant` },
+      2: { slide: `Étape 2 · Slides 127–129`, title: `2. Ressource solaire du site (H)`, desc: `Identifier l'irradiation journalière globale sur plan incliné pour le mois le plus défavorable (ex. Taroudant : 5,53 kWh/m²/j).`, formula: `H [kWh/m²/j] = Heures Soleil Pic`, link: `#sec-taroudant` },
+      3: { slide: `Étape 3 · Slides 130–132`, title: `3. Puissance crête PV (P_PV)`, desc: `Diviser l'énergie consommée Ec par le produit de l'irradiation H et du rendement global η_sys (pertes câbles, batterie, onduleur, température).`, formula: `P_PV = Ec / (H × η_sys) [Wc]`, link: `#sec-taroudant` },
+      4: { slide: `Étape 4 · Slides 133–134`, title: `4. Tension nominale système (U_sys)`, desc: `Choisir 12 V, 24 V ou 48 V selon la puissance du champ PV et des charges afin de maintenir les courants DC dans des limites raisonnables.`, formula: `U_sys ∈ {12 V, 24 V, 48 V}`, link: `#sec-pv` },
+      5: { slide: `Étape 5 · Slide 135`, title: `5. Configuration Série / Parallèle PV`, desc: `Déterminer le nombre de panneaux en série Ns = U_sys / U_panneau et le nombre de chaînes en parallèle Np = N_tot / Ns.`, formula: `Ns = U_sys/Up ; Np = N_tot/Ns`, link: `#sec-pv` },
+      6: { slide: `Étape 6 · Slides 136–137`, title: `6. Parc batteries & assemblage`, desc: `Calculer la capacité requise C_ch selon l'autonomie N et la DoD, puis assembler Ns × Np modules unitaires (ex. 12 V / 100 Ah).`, formula: `C_ch = (Ec × N) / (DoD × U)`, link: `#sec-batt` },
+      7: { slide: `Étape 7 · Slide 138`, title: `7. Choix du régulateur`, desc: `Vérifier la compatibilité en tension batterie, puissance PV, courant de court-circuit I_cc et tension à vide V_co < V_in,max.`, formula: `V_co < V_in,max ; I_cc < I_in,max`, link: `#sec-reg` },
+      8: { slide: `Étape 8 · Slides 139–140`, title: `8. Choix de l'onduleur autonome`, desc: `Garantir une puissance P_ond ≥ 1,25 × P_charges et calculer le courant côté batterie I_DC = P_AC / (U_bat × η_ond).`, formula: `P_ond ≥ 1,25 × P_charges`, link: `#sec-reg` },
+      9: { slide: `Étape 9 · Slides 141–142`, title: `9. Câbles & protections DC/AC`, desc: `Dimensionner les sections pour limiter la chute de tension ΔU et implanter fusibles gPV, parafoudres SPD, sectionneurs, DDR 30 mA et terre.`, formula: `S = (2 × ρ × L × I) / ΔU`, link: `#sec-cables` }
+    };
+
+    const PROT_NOTES = {
+      1: { tag: `Protection P1 · Côté Champ PV`, title: `Fusibles gPV / Disjoncteur DC`, desc: `Protège les câbles des chaînes PV contre les courants inverses en cas de défaut d'isolement ou d'ombrage sévère (requis dès Np ≥ 3 branches parallèles). Calibre typique : 1,5 à 2 × I_sc.` },
+      2: { tag: `Protection P2 · Surtensions PV`, title: `Parafoudre DC (SPD Type 2)`, desc: `Écoule vers la terre les surtensions atmosphériques induites par la foudre sur le champ photovoltaïque avant qu'elles n'atteignent le régulateur MPPT.` },
+      3: { tag: `Protection P3 · Sécurité maintenance`, title: `Interrupteur-sectionneur DC`, desc: `Assure une coupure en charge bipolaire (+ et −) côté DC pour isoler le champ PV du régulateur lors de toute intervention technique.` },
+      4: { tag: `Protection P4 · Courant fort batterie`, title: `Fusible / Disjoncteur Batterie`, desc: `Placé au plus près de la borne (+) du parc batteries pour protéger contre les courts-circuits à très forte énergie (calibré selon I_DC et la section du câble batterie-onduleur).` },
+      5: { tag: `Protection P5 · Sécurité des personnes`, title: `Mise à la terre (PE / Liaison équipotentielle)`, desc: `Relie les cadres métalliques des modules PV, les coffrets, les parafoudres et la carcasse de l'onduleur à la prise de terre pour éviter tout contact indirect.` },
+      6: { tag: `Protection P6 · Côté Utilisation CA`, title: `Parafoudre AC + DDR 30 mA + Disjoncteur`, desc: `L'interrupteur différentiel 30 mA protège les utilisateurs contre l'électrocution ; les disjoncteurs magnétothermiques protègent les circuits CA contre les surcharges et courts-circuits.` }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: `1. Dans une architecture PV autonome CC seule (slide 123), quel équipement est absent par rapport à une architecture CC + CA ?`,
+        opts: [`Le régulateur de charge`, `L'onduleur autonome`, `Le parc batteries`, `Le fusible batterie`],
+        ans: 1,
+        exp: `En architecture CC seule, les charges fonctionnent directement en courant continu (12/24/48 Vdc) : aucun onduleur DC/AC n'est nécessaire.`
+      },
+      {
+        q: `2. Pour Ec = 1700 Wh/j, N = 2 jours d'autonomie, DoD = 0,8 et U = 12 V (slide 136), quelle capacité de batterie C_ch faut-il ?`,
+        opts: [`177 Ah`, `283 Ah`, `355 Ah`, `425 Ah`],
+        ans: 2,
+        exp: `C_ch = (1700 × 2) / (0,8 × 12) = 3400 / 9,6 = 354,17 Ah ≈ 355 Ah.`
+      },
+      {
+        q: `3. Quel critère du régulateur (slide 138) protège physiquement son étage d'entrée contre la destruction par surtension, notamment par temps froid ?`,
+        opts: [`I_cc,champ < I_in,max`, `V_co,champ < V_in,max`, `P_ond ≥ 1,25 × P_charges`, `S = 2ρLI / ΔU`],
+        ans: 1,
+        exp: `La tension en circuit ouvert V_co,champ (= Ns × V_oc) augmente lorsque la température baisse et doit toujours rester strictement inférieure à V_in,max du régulateur.`
+      },
+      {
+        q: `4. Quelle est la puissance minimale recommandée pour l'onduleur (slide 139) alimentant 800 W de charges CA ?`,
+        opts: [`800 W`, `900 W`, `1000 W`, `1600 W`],
+        ans: 2,
+        exp: `On applique une marge de sécurité de 25 % : P_ond ≥ 1,25 × 800 = 1000 W.`
+      },
+      {
+        q: `5. Dans la formule S = (2 · ρ · L · I) / ΔU (slide 141), que représente le facteur 2 ?`,
+        opts: [`Un coefficient de sécurité de 200 %`, `La longueur aller-retour des deux conducteurs (+ et −)`, `Deux chaînes en parallèle`, `Le rendement de l'onduleur`],
+        ans: 1,
+        exp: `Le courant circule dans le câble aller (+) et revient par le câble retour (−) sur une distance simple L, soit une longueur totale 2L.`
+      }
+    ];
+
+    // Utilitaires de persistance
+    function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+      applyTheme(appState.theme);
+      saveAppState();
+    }
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      const lbl = document.getElementById('theme-label');
+      if (lbl) lbl.textContent = mode === 'dark' ? `Mode Jour` : `Mode Nuit`;
+    }
+
+    // SVG 1 : Architecture CC vs CC+CA et Jour/Nuit
+    function setArchMode(mode) {
+      appState.archMode = mode;
+      const bCc = document.getElementById('btn-arch-cc');
+      const bCcca = document.getElementById('btn-arch-ccca');
+      if (bCc) bCc.classList.toggle('is-active', mode === 'cc');
+      if (bCcca) bCcca.classList.toggle('is-active', mode === 'ccca');
+
+      const acEls = ['s1-wire-bat-inv', 's1-wire-inv-ac', 's1-node-inv', 's1-node-ac', 's1-p4', 's1-p5'];
+      acEls.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.opacity = mode === 'cc' ? '0.2' : '1';
+      });
+      const st = document.getElementById('s1-stat-arch');
+      if (st) st.textContent = mode === 'cc' ? `CC seule (sans onduleur)` : `Mixte CC + CA`;
+      saveAppState();
+    }
+
+    function setDayNight(cycle) {
+      appState.dayNight = cycle;
+      const bDay = document.getElementById('btn-cycle-day');
+      const bNight = document.getElementById('btn-cycle-night');
+      if (bDay) bDay.classList.toggle('is-active', cycle === 'day');
+      if (bNight) bNight.classList.toggle('is-active', cycle === 'night');
+
+      const skyTxt = document.getElementById('s1-sky-txt');
+      const pvSub = document.getElementById('s1-pv-sub');
+      const batSub = document.getElementById('s1-bat-sub');
+      const stCycle = document.getElementById('s1-stat-cycle');
+      const wPv = document.getElementById('s1-wire-pv-reg');
+      const wBat = document.getElementById('s1-wire-reg-bat');
+
+      if (cycle === 'day') {
+        if (skyTxt) skyTxt.textContent = `SOLEIL ACTIF`;
+        if (pvSub) pvSub.textContent = `Production: 100%`;
+        if (batSub) batSub.textContent = `État: En charge`;
+        if (stCycle) stCycle.textContent = `Jour · Surplus vers batterie`;
+        if (wPv) wPv.style.opacity = '1';
+        if (wBat) { wBat.classList.remove('wire-dash-rev'); wBat.classList.add('wire-dash'); }
+      } else {
+        if (skyTxt) skyTxt.textContent = `NUIT · 0 W/m²`;
+        if (pvSub) pvSub.textContent = `Production: 0%`;
+        if (batSub) batSub.textContent = `État: Décharge`;
+        if (stCycle) stCycle.textContent = `Nuit · Autonomie batterie`;
+        if (wPv) wPv.style.opacity = '0.2';
+        if (wBat) { wBat.classList.remove('wire-dash'); wBat.classList.add('wire-dash-rev'); }
+      }
+      saveAppState();
+    }
+
+    function selectArchNode(key) {
+      appState.selectedArchNode = key;
+      ['pv', 'reg', 'dc', 'bat', 'inv', 'ac'].forEach(function(k) {
+        const node = document.getElementById('s1-node-' + k);
+        if (node) node.classList.toggle('is-selected', k === key);
+      });
+      const info = ARCH_NOTES[key];
+      if (!info) return;
+      const t = document.getElementById('s1-exp-tag');
+      const h = document.getElementById('s1-exp-title');
+      const d = document.getElementById('s1-exp-desc');
+      if (t) t.textContent = info.tag;
+      if (h) h.textContent = info.title;
+      if (d) d.textContent = info.desc;
+    }
+
+    // SVG 2 : Organigramme 9 étapes
+    function selectStep(num) {
+      appState.selectedStep = num;
+      for (let i = 1; i <= 9; i++) {
+        const node = document.getElementById('s2-step-' + i);
+        if (node) node.classList.toggle('is-selected', i === num);
+      }
+      const info = STEP_NOTES[num];
+      if (!info) return;
+      const s = document.getElementById('s2-exp-slide');
+      const t = document.getElementById('s2-exp-title');
+      const d = document.getElementById('s2-exp-desc');
+      const f = document.getElementById('s2-exp-formula');
+      const l = document.getElementById('s2-exp-link');
+      if (s) s.textContent = info.slide;
+      if (t) t.textContent = info.title;
+      if (d) d.textContent = info.desc;
+      if (f) f.textContent = info.formula;
+      if (l) l.setAttribute('href', info.link);
+    }
+
+    // SVG 3 : Configuration PV Série / Parallèle
+    function syncPvNsFromSlider(val) {
+      const n = document.getElementById('pv-ns-num');
+      if (n) n.value = val;
+      updatePvSvg();
+    }
+    function syncPvNsFromNumber(val) {
+      const r = document.getElementById('pv-ns-range');
+      if (r) r.value = Math.min(4, Math.max(1, Number(val) || 1));
+      updatePvSvg();
+    }
+    function syncPvNpFromSlider(val) {
+      const n = document.getElementById('pv-np-num');
+      if (n) n.value = val;
+      updatePvSvg();
+    }
+    function syncPvNpFromNumber(val) {
+      const r = document.getElementById('pv-np-range');
+      if (r) r.value = Math.min(6, Math.max(1, Number(val) || 1));
+      updatePvSvg();
+    }
+    function applyPvPreset(name) {
+      const nsN = document.getElementById('pv-ns-num');
+      const nsR = document.getElementById('pv-ns-range');
+      const npN = document.getElementById('pv-np-num');
+      const npR = document.getElementById('pv-np-range');
+      const uM = document.getElementById('pv-u-mod');
+      const pM = document.getElementById('pv-p-mod');
+      if (name === 'course') {
+        if (nsN) nsN.value = 1; if (nsR) nsR.value = 1;
+        if (npN) npN.value = 3; if (npR) npR.value = 3;
+        if (uM) uM.value = 12; if (pM) pM.value = 150;
+      } else {
+        if (nsN) nsN.value = 2; if (nsR) nsR.value = 2;
+        if (npN) npN.value = 3; if (npR) npR.value = 3;
+        if (uM) uM.value = 27; if (pM) pM.value = 300;
+      }
+      updatePvSvg();
+    }
+    function updatePvSvg() {
+      const ns = Math.max(1, Math.min(6, Math.round(Number(document.getElementById('pv-ns-num').value) || 1)));
+      const np = Math.max(1, Math.min(8, Math.round(Number(document.getElementById('pv-np-num').value) || 1)));
+      const up = Math.max(1, Number(document.getElementById('pv-u-mod').value) || 12);
+      const pp = Math.max(10, Number(document.getElementById('pv-p-mod').value) || 150);
+
+      const ntot = ns * np;
+      const uchamp = ns * up;
+      const pchamp = ntot * pp;
+      const ichamp = pchamp / uchamp;
+
+      const g = document.getElementById('svg3-array');
+      if (g) {
+        const startX = 40;
+        const startY = 30;
+        const maxW = 540;
+        const maxH = 250;
+        const colW = Math.min(110, (maxW - (ns - 1) * 18) / ns);
+        const rowH = Math.min(44, (maxH - (np - 1) * 10) / np);
+        const busX = 635;
+        let out = ``;
+
+        // Busbars + et -
+        const firstMidY = startY + rowH / 2;
+        const lastMidY = startY + (np - 1) * (rowH + 10) + rowH / 2;
+        out += `<line x1="${busX}" y1="${firstMidY}" x2="${busX}" y2="${lastMidY}" stroke="var(--error)" stroke-width="4" />`;
+        out += `<line x1="${startX - 18}" y1="${firstMidY}" x2="${startX - 18}" y2="${lastMidY}" stroke="var(--on-surface)" stroke-width="4" />`;
+        out += `<line x1="${busX}" y1="${firstMidY}" x2="730" y2="${firstMidY}" stroke="var(--error)" stroke-width="3" class="wire-dash" />`;
+        out += `<line x1="${startX - 18}" y1="${lastMidY + 18}" x2="730" y2="${lastMidY + 18}" stroke="var(--on-surface)" stroke-width="3" />`;
+        out += `<line x1="${startX - 18}" y1="${lastMidY}" x2="${startX - 18}" y2="${lastMidY + 18}" stroke="var(--on-surface)" stroke-width="3" />`;
+        out += `<text x="655" y="${firstMidY - 8}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">+ ${uchamp} V</text>`;
+        out += `<text x="655" y="${lastMidY + 12}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">− 0 V (${ichamp.toFixed(1)} A)</text>`;
+
+        for (let r = 0; r < np; r++) {
+          const y = startY + r * (rowH + 10);
+          const midY = y + rowH / 2;
+          out += `<line x1="${startX - 18}" y1="${midY}" x2="${startX}" y2="${midY}" stroke="var(--on-surface)" stroke-width="2" />`;
+          for (let c = 0; c < ns; c++) {
+            const x = startX + c * (colW + 18);
+            out += `<rect x="${x}" y="${y}" width="${colW}" height="${rowH}" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8" />`;
+            out += `<text x="${x + colW / 2}" y="${midY + 4}" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-primary-container)">${pp}Wc·${up}V</text>`;
+            if (c < ns - 1) {
+              out += `<line x1="${x + colW}" y1="${midY}" x2="${x + colW + 18}" y2="${midY}" stroke="var(--primary)" stroke-width="2" class="wire-dash" />`;
+            }
+          }
+          const lastRight = startX + (ns - 1) * (colW + 18) + colW;
+          out += `<line x1="${lastRight}" y1="${midY}" x2="${busX}" y2="${midY}" stroke="var(--error)" stroke-width="2" class="wire-dash" />`;
+        }
+        g.innerHTML = out;
+      }
+
+      const setT = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('pv-summary-title', `${ns} × ${np} = ${ntot} panneaux · ${uchamp} Vdc · ${pchamp} Wc`);
+      setT('pv-out-ntot', `${ntot} module${ntot > 1 ? 's' : ''}`);
+      setT('pv-out-uchamp', `${uchamp} V`);
+      setT('pv-out-pchamp', `${pchamp} Wc`);
+      setT('pv-out-ichamp', `${ichamp.toFixed(1).replace('.', ',')} A`);
+      setT('pv-exp-note', `Chaque chaîne série (${ns} module${ns > 1 ? 's' : ''}) fournit ${uchamp} V et ${(pp / up).toFixed(1)} A. Les ${np} branches en parallèle additionnent les courants pour totaliser ${ichamp.toFixed(1)} A.`);
+    }
+
+    // SVG 4 : Jauge batterie & autonomie
+    function syncBatEcFromSlider(val) { const n = document.getElementById('bat-ec-num'); if (n) n.value = val; updateBattGauge(); }
+    function syncBatEcFromNumber(val) { const r = document.getElementById('bat-ec-range'); if (r) r.value = Math.min(10000, Math.max(300, Number(val) || 1700)); updateBattGauge(); }
+    function syncBatNFromSlider(val) { const n = document.getElementById('bat-n-num'); if (n) n.value = val; updateBattGauge(); }
+    function syncBatNFromNumber(val) { const r = document.getElementById('bat-n-range'); if (r) r.value = Math.min(7, Math.max(1, Number(val) || 2)); updateBattGauge(); }
+    function syncBatDodFromSlider(val) { const n = document.getElementById('bat-dod-num'); if (n) n.value = val; updateBattGauge(); }
+    function syncBatDodFromNumber(val) { const r = document.getElementById('bat-dod-range'); if (r) r.value = Math.min(0.9, Math.max(0.3, Number(val) || 0.8)); updateBattGauge(); }
+
+    function applyBattPreset(name) {
+      const ecN = document.getElementById('bat-ec-num'), ecR = document.getElementById('bat-ec-range');
+      const nN = document.getElementById('bat-n-num'), nR = document.getElementById('bat-n-range');
+      const dN = document.getElementById('bat-dod-num'), dR = document.getElementById('bat-dod-range');
+      const uS = document.getElementById('bat-u-sys');
+      if (name === 'course') {
+        ecN.value = 1700; ecR.value = 1700; nN.value = 2; nR.value = 2; dN.value = 0.8; dR.value = 0.8; uS.value = '12';
+      } else {
+        ecN.value = 5500; ecR.value = 5500; nN.value = 4; nR.value = 4; dN.value = 0.8; dR.value = 0.8; uS.value = '48';
+      }
+      updateBattGauge();
+    }
+
+    function updateBattGauge() {
+      const ec = Math.max(50, Number(document.getElementById('bat-ec-num').value) || 1700);
+      const n = Math.max(1, Math.min(10, Math.round(Number(document.getElementById('bat-n-num').value) || 2)));
+      const dod = Math.max(0.2, Math.min(0.95, Number(document.getElementById('bat-dod-num').value) || 0.8));
+      const u = Number(document.getElementById('bat-u-sys').value) || 12;
+
+      const cch = (ec * n) / (dod * u);
+      const kwhBrut = (cch * u) / 1000;
+      const kwhUtile = (ec * n) / 1000;
+
+      // Mise à jour hauteur jauge SVG (42 à 246 = 204 px)
+      const totalH = 204;
+      const usableH = Math.round(totalH * dod);
+      const reserveH = totalH - usableH;
+      const splitY = 42 + usableH;
+
+      const uRect = document.getElementById('s4-usable-rect');
+      const rRect = document.getElementById('s4-reserve-rect');
+      const dLine = document.getElementById('s4-dod-line');
+      const uTxt = document.getElementById('s4-usable-txt');
+      const rTxt = document.getElementById('s4-reserve-txt');
+
+      if (uRect) { uRect.setAttribute('y', 42); uRect.setAttribute('height', usableH); }
+      if (rRect) { rRect.setAttribute('y', splitY); rRect.setAttribute('height', reserveH); }
+      if (dLine) { dLine.setAttribute('y1', splitY); dLine.setAttribute('y2', splitY); }
+      if (uTxt) { uTxt.setAttribute('y', 42 + usableH / 2 + 4); uTxt.textContent = `${Math.round(dod * 100)} % UTILE`; }
+      if (rTxt) { rTxt.setAttribute('y', splitY + Math.max(14, reserveH / 2 + 4)); rTxt.textContent = `${Math.round((1 - dod) * 100)} % RÉSERVE`; }
+
+      // Profil d'autonomie N jours (y=55 = 100% SoC, y=230 = 0% SoC -> 175px)
+      const socMinY = 55 + Math.round(175 * dod);
+      const limLine = document.getElementById('s4-soc-limit-line');
+      const limTxt = document.getElementById('s4-soc-limit-txt');
+      if (limLine) { limLine.setAttribute('y1', socMinY); limLine.setAttribute('y2', socMinY); }
+      if (limTxt) { limTxt.setAttribute('y', socMinY - 6); limTxt.textContent = `Seuil DoD max (SoC min = ${Math.round((1 - dod) * 100)}%)`; }
+
+      const daysG = document.getElementById('s4-days-group');
+      if (daysG) {
+        const plotW = 440;
+        const stepX = plotW / n;
+        let pts = `255,55 `;
+        let svgStr = ``;
+        for (let d = 0; d <= n; d++) {
+          const x = Math.round(255 + d * stepX);
+          const y = Math.round(55 + (175 * dod * d) / n);
+          pts += `${x},${y} `;
+          const socPct = Math.round(100 - dod * 100 * (d / n));
+          svgStr += `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--primary)" />`;
+          svgStr += `<text x="${x}" y="248" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">J${d}</text>`;
+          svgStr += `<text x="${x}" y="${y - 9}" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="600" fill="var(--on-surface)">${socPct}%</text>`;
+        }
+        daysG.innerHTML = `<polyline points="${pts.trim()}" fill="none" stroke="var(--primary)" stroke-width="2.5" />` + svgStr;
+      }
+
+      const setT = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('bat-out-title', `C_ch = ${cch.toFixed(1).replace('.', ',')} Ah → ${Math.ceil(cch)} Ah sous ${u} V`);
+      setT('bat-out-cch', `${cch.toFixed(1).replace('.', ',')} Ah`);
+      setT('bat-out-kwh', `${kwhBrut.toFixed(2).replace('.', ',')} kWh`);
+      setT('bat-out-util', `${kwhUtile.toFixed(2).replace('.', ',')} kWh`);
+      setT('bat-out-note', `Pour tenir ${n} jour${n > 1 ? 's' : ''} sans soleil à ${ec} Wh/j sans descendre sous ${Math.round((1 - dod) * 100)} % de charge, le parc doit stocker ${kwhBrut.toFixed(2)} kWh bruts (${Math.ceil(cch)} Ah à ${u} V).`);
+    }
+
+    // SVG 5 : Assemblage physique parc batteries
+    function applyPackPreset(name) {
+      const ns = document.getElementById('pack-ns');
+      const np = document.getElementById('pack-np');
+      const ub = document.getElementById('pack-ub');
+      const cb = document.getElementById('pack-cb');
+      if (name === 'course') {
+        ns.value = 1; np.value = 4; ub.value = 12; cb.value = 100;
+      } else {
+        ns.value = 4; np.value = 6; ub.value = 12; cb.value = 100;
+      }
+      updatePackSvg();
+    }
+    function updatePackSvg() {
+      const ns = Math.max(1, Math.min(4, Math.round(Number(document.getElementById('pack-ns').value) || 1)));
+      const np = Math.max(1, Math.min(8, Math.round(Number(document.getElementById('pack-np').value) || 4)));
+      const ub = Math.max(2, Number(document.getElementById('pack-ub').value) || 12);
+      const cb = Math.max(10, Number(document.getElementById('pack-cb').value) || 100);
+
+      const uTot = ns * ub;
+      const cTot = np * cb;
+      const eTot = (uTot * cTot) / 1000;
+      const nb = ns * np;
+
+      const g = document.getElementById('svg5-pack');
+      if (g) {
+        const startX = 65;
+        const startY = 26;
+        const colW = Math.min(115, (530 - (ns - 1) * 20) / ns);
+        const rowH = Math.min(54, (255 - (np - 1) * 10) / np);
+        const busX = 635;
+        const firstY = startY + rowH / 2;
+        const lastY = startY + (np - 1) * (rowH + 10) + rowH / 2;
+        let out = ``;
+
+        out += `<line x1="${busX}" y1="${firstY}" x2="${busX}" y2="${lastY}" stroke="var(--error)" stroke-width="4" />`;
+        out += `<line x1="${startX - 24}" y1="${firstY}" x2="${startX - 24}" y2="${lastY}" stroke="var(--on-surface)" stroke-width="4" />`;
+        out += `<line x1="${busX}" y1="${firstY}" x2="735" y2="${firstY}" stroke="var(--error)" stroke-width="3" class="wire-dash" />`;
+        out += `<line x1="${startX - 24}" y1="${lastY + 18}" x2="735" y2="${lastY + 18}" stroke="var(--on-surface)" stroke-width="3" />`;
+        out += `<line x1="${startX - 24}" y1="${lastY}" x2="${startX - 24}" y2="${lastY + 18}" stroke="var(--on-surface)" stroke-width="3" />`;
+        out += `<text x="650" y="${firstY - 8}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">+ ${uTot} V</text>`;
+        out += `<text x="650" y="${lastY + 13}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">− ${cTot} Ah</text>`;
+
+        for (let r = 0; r < np; r++) {
+          const y = startY + r * (rowH + 10);
+          const midY = y + rowH / 2;
+          out += `<line x1="${startX - 24}" y1="${midY}" x2="${startX}" y2="${midY}" stroke="var(--on-surface)" stroke-width="2" />`;
+          for (let c = 0; c < ns; c++) {
+            const x = startX + c * (colW + 20);
+            out += `<rect x="${x}" y="${y}" width="${colW}" height="${rowH}" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />`;
+            out += `<text x="${x + colW / 2}" y="${midY - 2}" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">${ub}V / ${cb}Ah</text>`;
+            out += `<text x="${x + colW / 2}" y="${midY + 11}" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">−  [B${r + 1}.${c + 1}]  +</text>`;
+            if (c < ns - 1) {
+              out += `<line x1="${x + colW}" y1="${midY}" x2="${x + colW + 20}" y2="${midY}" stroke="var(--error)" stroke-width="2.5" class="wire-dash" />`;
+            }
+          }
+          const lastRight = startX + (ns - 1) * (colW + 20) + colW;
+          out += `<line x1="${lastRight}" y1="${midY}" x2="${busX}" y2="${midY}" stroke="var(--error)" stroke-width="2" class="wire-dash" />`;
+        }
+        g.innerHTML = out;
+      }
+
+      const setT = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('pack-out-title', `${nb} batterie${nb > 1 ? 's' : ''} · ${uTot} V · ${cTot} Ah`);
+      setT('pack-out-nb', `${nb} unité${nb > 1 ? 's' : ''}`);
+      setT('pack-out-u', `${uTot} V`);
+      setT('pack-out-c', `${cTot} Ah`);
+      setT('pack-out-e', `${eTot.toFixed(2).replace('.', ',')} kWh`);
+    }
+
+    // SVG 6 : Contrôle compatibilité Régulateur & Onduleur
+    function applyCompatPreset(mode) {
+      const setV = function(id, v) { const e = document.getElementById(id); if (e) e.value = v; };
+      setV('cmp-vbat', '48'); setV('cmp-ppv', 1800); setV('cmp-preg', 2500);
+      setV('cmp-vinmax', 150); setV('cmp-icc', 30); setV('cmp-iinmax', 50);
+      setV('cmp-pch', 325); setV('cmp-pond', 500); setV('cmp-eta', 90);
+      if (mode === 'voc') {
+        setV('cmp-voc', 172); // 4 panneaux en série * 43V > 150V
+      } else if (mode === 'inv') {
+        setV('cmp-voc', 86);
+        setV('cmp-pch', 1200);
+        setV('cmp-pond', 1000);
+      } else {
+        setV('cmp-voc', 86);
+      }
+      updateCompat();
+    }
+
+    function updateCompat() {
+      const vbat = Number(document.getElementById('cmp-vbat').value) || 48;
+      const ppv = Number(document.getElementById('cmp-ppv').value) || 0;
+      const preg = Number(document.getElementById('cmp-preg').value) || 0;
+      const voc = Number(document.getElementById('cmp-voc').value) || 0;
+      const vinmax = Number(document.getElementById('cmp-vinmax').value) || 0;
+      const icc = Number(document.getElementById('cmp-icc').value) || 0;
+      const iinmax = Number(document.getElementById('cmp-iinmax').value) || 0;
+      const pch = Number(document.getElementById('cmp-pch').value) || 0;
+      const pond = Number(document.getElementById('cmp-pond').value) || 0;
+      const eta = (Number(document.getElementById('cmp-eta').value) || 90) / 100;
+
+      const idc = pch / (vbat * eta);
+      const minPond = 1.25 * pch;
+
+      const c1 = vbat > 0;
+      const c2 = ppv <= preg;
+      const c3 = icc < iinmax;
+      const c4 = voc < vinmax;
+      const c5 = pond >= minPond;
+      const c6 = idc <= 200;
+
+      const setLed = function(idx, ok, msg) {
+        const c = document.getElementById('led-c-' + idx);
+        const t = document.getElementById('led-t-' + idx);
+        if (c) {
+          c.setAttribute('fill', ok ? 'var(--positive)' : 'var(--error)');
+          c.classList.toggle('led-pulse', !ok);
+        }
+        if (t) {
+          t.setAttribute('fill', ok ? 'var(--positive)' : 'var(--error)');
+          t.textContent = msg;
+        }
+      };
+
+      setLed(1, c1, `OK · ${vbat} V`);
+      setLed(2, c2, `${c2 ? 'OK' : 'DÉFAUT'} · ${ppv} ${c2 ? '≤' : '>'} ${preg} W`);
+      setLed(3, c3, `${c3 ? 'OK' : 'DÉFAUT'} · ${icc} ${c3 ? '<' : '≥'} ${iinmax} A`);
+      setLed(4, c4, `${c4 ? 'OK' : 'DÉFAUT'} · ${voc} ${c4 ? '<' : '≥'} ${vinmax} V`);
+      setLed(5, c5, `${c5 ? 'OK' : 'DÉFAUT'} · ${pond} ${c5 ? '≥' : '<'} ${Math.round(minPond)} W`);
+      setLed(6, c6, `${idc.toFixed(1)} A ${c6 ? '(nominal)' : '(courant élevé!)'}`);
+
+      const setT = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('s6-txt-pv', `${ppv} Wc`);
+      setT('s6-txt-voc', `Voc ${voc} V`);
+      setT('s6-txt-reg', `${preg} W · ${vinmax} V`);
+      setT('s6-txt-regi', `Imax ${iinmax} A`);
+      setT('s6-txt-bat', `${vbat} V`);
+      setT('s6-txt-ond', `${pond} W`);
+      setT('s6-txt-idc', `I_DC = ${idc.toFixed(1)} A`);
+
+      const fails = [];
+      if (!c2) fails.push(`Puissance PV (${ppv} W) > P_rég (${preg} W).`);
+      if (!c3) fails.push(`Courant I_cc (${icc} A) ≥ I_in,max (${iinmax} A).`);
+      if (!c4) fails.push(`Surtension V_co (${voc} V) ≥ V_in,max (${vinmax} V) : risque de destruction du régulateur !`);
+      if (!c5) fails.push(`Onduleur sous-dimensionné : ${pond} W < 1,25 × ${pch} = ${Math.round(minPond)} W.`);
+      if (!c6) fails.push(`Courant batterie I_DC très élevé (${idc.toFixed(1)} A) : passer à 48 V recommandé.`);
+
+      const okCount = [c1, c2, c3, c4, c5, c6].filter(Boolean).length;
+      setT('cmp-diag-title', fails.length === 0 ? `Tous les voyants sont au vert (6/6)` : `Alerte compatibilité (${okCount}/6 OK)`);
+      setT('cmp-diag-msg', fails.length === 0
+        ? `Tous les critères des slides 138–140 sont respectés. Le courant DC batterie est de ${idc.toFixed(1)} A.`
+        : fails.join(` `));
+      const dl = document.getElementById('cmp-diag-list');
+      if (dl) {
+        const regOk = c1 && c2 && c3 && c4;
+        dl.innerHTML = `
+          <div class="status-item"><span>Régulateur (4 critères)</span><span class="${regOk ? 'pill-ok' : 'pill-err'}">${regOk ? 'Conforme' : 'Défaut'}</span></div>
+          <div class="status-item"><span>Onduleur (P ≥ 1,25×P_ch)</span><span class="${c5 ? 'pill-ok' : 'pill-err'}">${c5 ? 'Conforme' : 'Surcharge'}</span></div>
+        `;
+      }
+    }
+
+    // SVG 7 : Protections & Calculateur câble
+    function selectProt(num) {
+      appState.selectedProt = num;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById('s7-prot-' + i);
+        if (el) el.classList.toggle('is-selected', i === num);
+      }
+      const info = PROT_NOTES[num];
+      if (!info) return;
+      const t = document.getElementById('s7-prot-tag');
+      const h = document.getElementById('s7-prot-title');
+      const d = document.getElementById('s7-prot-desc');
+      if (t) t.textContent = info.tag;
+      if (h) h.textContent = info.title;
+      if (d) d.textContent = info.desc;
+    }
+
+    function applyCableTroncon() {
+      const tr = document.getElementById('cab-troncon').value;
+      if (tr === 'pv') {
+        document.getElementById('cab-u').value = 48;
+        document.getElementById('cab-l').value = 15;
+        document.getElementById('cab-i').value = 30;
+        document.getElementById('cab-eps').value = '2';
+      } else if (tr === 'bat') {
+        document.getElementById('cab-u').value = 48;
+        document.getElementById('cab-l').value = 2;
+        document.getElementById('cab-i').value = 40;
+        document.getElementById('cab-eps').value = '1';
+      }
+      updateCableCalc();
+    }
+
+    function updateCableCalc() {
+      const rho = 0.017;
+      const u = Math.max(1, Number(document.getElementById('cab-u').value) || 48);
+      const l = Math.max(0.1, Number(document.getElementById('cab-l').value) || 10);
+      const i = Math.max(0.1, Number(document.getElementById('cab-i').value) || 20);
+      const eps = Math.max(0.5, Number(document.getElementById('cab-eps').value) || 2);
+
+      const duMax = (eps / 100) * u;
+      const sTheo = (2 * rho * l * i) / duMax;
+      const stdSections = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150];
+      let sNorm = stdSections.find(function(s) { return s >= sTheo; }) || 150;
+
+      const rReal = (2 * rho * l) / sNorm;
+      const duReal = rReal * i;
+      const duPct = (duReal / u) * 100;
+      const pLoss = rReal * i * i;
+
+      const setT = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('cab-out-s', `${sTheo.toFixed(2).replace('.', ',')} mm²`);
+      setT('cab-out-snorm', `${sNorm} mm²`);
+      setT('cab-out-du', `${duReal.toFixed(2).replace('.', ',')} V (${duPct.toFixed(2).replace('.', ',')} %)`);
+      setT('cab-out-loss', `${pLoss.toFixed(1).replace('.', ',')} W`);
+      setT('cab-loss-pct', `${duPct.toFixed(2).replace('.', ',')} %`);
+
+      const bar = document.getElementById('cab-loss-bar');
+      if (bar) {
+        bar.style.width = `${Math.min(100, (duPct / 5) * 100)}%`;
+        bar.style.backgroundColor = duPct <= 2 ? 'var(--primary)' : (duPct <= 3 ? 'var(--warning)' : 'var(--error)');
+      }
+    }
+
+    // Section 7 : Étude de cas Taroudant
+    function renderTaroudantTable() {
+      const tb = document.getElementById('tar-tbody');
+      if (!tb) return;
+      let html = ``;
+      appState.taroudantLoads.forEach(function(row, idx) {
+        const ptot = row.qty * row.power;
+        const etot = ptot * row.hours;
+        html += `<tr>
+          <td><input type="text" class="tbl-name" aria-label="Nom charge" value="${row.name.replace(/"/g, '&quot;')}" oninput="editTarRow(${idx}, 'name', this.value)"></td>
+          <td class="num"><input type="number" class="tbl-input" aria-label="Quantité" min="1" max="100" value="${row.qty}" oninput="editTarRow(${idx}, 'qty', this.value)"></td>
+          <td class="num"><input type="number" class="tbl-input" aria-label="Puissance W" min="1" max="10000" value="${row.power}" oninput="editTarRow(${idx}, 'power', this.value)"></td>
+          <td class="num"><input type="number" class="tbl-input" aria-label="Durée h/j" min="0" max="24" step="0.5" value="${row.hours}" oninput="editTarRow(${idx}, 'hours', this.value)"></td>
+          <td class="num">${ptot} W</td>
+          <td class="num">${etot} Wh/j</td>
+          <td><button type="button" class="btn btn-sm" onclick="removeTarRow(${idx})">Suppr.</button></td>
+        </tr>`;
+      });
+      tb.innerHTML = html;
+      recalcTaroudant();
+    }
+
+    function editTarRow(idx, field, val) {
+      const row = appState.taroudantLoads[idx];
+      if (!row) return;
+      if (field === 'name') {
+        row.name = val;
+      } else {
+        row[field] = Math.max(0, Number(val) || 0);
+      }
+      recalcTaroudant();
+      saveAppState();
+    }
+
+    function addTaroudantRow() {
+      appState.taroudantLoads.push({ name: `Nouvelle charge`, qty: 1, power: 50, hours: 3 });
+      renderTaroudantTable();
+      saveAppState();
+    }
+
+    function removeTarRow(idx) {
+      if (appState.taroudantLoads.length <= 1) return;
+      appState.taroudantLoads.splice(idx, 1);
+      renderTaroudantTable();
+      saveAppState();
+    }
+
+    function resetTaroudant() {
+      appState.taroudantUsys = 48;
+      appState.taroudantLoads = [
+        { name: `Lampes LED`, qty: 5, power: 10, hours: 8 },
+        { name: `Réfrigérateur`, qty: 1, power: 200, hours: 24 },
+        { name: `Téléviseur (TV)`, qty: 1, power: 75, hours: 4 }
+      ];
+      const sel = document.getElementById('tar-usys');
+      if (sel) sel.value = '48';
+      renderTaroudantTable();
+      saveAppState();
+    }
+
+    function recalcTaroudant() {
+      const usysSel = document.getElementById('tar-usys');
+      const usys = Number(usysSel ? usysSel.value : appState.taroudantUsys) || 48;
+      appState.taroudantUsys = usys;
+
+      let totP = 0;
+      let totE = 0;
+      const rows = document.querySelectorAll('#tar-tbody tr');
+      appState.taroudantLoads.forEach(function(r, idx) {
+        const p = r.qty * r.power;
+        const e = p * r.hours;
+        totP += p;
+        totE += e;
+        if (rows[idx]) {
+          const cells = rows[idx].querySelectorAll('td');
+          if (cells[4]) cells[4].textContent = `${p} W`;
+          if (cells[5]) cells[5].textContent = `${e} Wh/j`;
+        }
+      });
+
+      const H = 5.53;
+      const etaSys = 0.78;
+      const N = 4;
+      const dod = 0.80;
+      const etaOnd = 0.90;
+
+      // PV JinkoSolar : 300 Wc, 27 V, Isc = 10 A, Voc = 43 V
+      const pPvReq = totE / (H * etaSys);
+      const nMinPv = Math.ceil(pPvReq / 300);
+      const nsPv = usys === 48 ? 2 : 1;
+      const npPv = Math.ceil(nMinPv / nsPv);
+      const nTotPv = nsPv * npPv;
+      const pInstPv = nTotPv * 300;
+      const vocChamp = nsPv * 43;
+      const iccChamp = npPv * 10;
+
+      // Batterie Volta : 12 V, 100 Ah
+      const cch = (totE * N) / (dod * usys);
+      const nsBat = usys / 12;
+      const npBat = Math.ceil(cch / 100);
+      const nTotBat = nsBat * npBat;
+
+      // Onduleur
+      const pOndMin = 1.25 * totP;
+      const iDc = totP / (usys * etaOnd);
+
+      // Câble champ PV (L=10m, ΔU=2%)
+      const sPv = (2 * 0.017 * 10 * iccChamp) / (0.02 * usys);
+      const stdS = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120];
+      const sPvNorm = stdS.find(function(s) { return s >= sPv; }) || 120;
+
+      const setT = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('tar-tot-p', `${totP} W`);
+      setT('tar-tot-e', `${totE} Wh/j`);
+      setT('tar-s1-res', `${totE.toLocaleString('fr-FR')} Wh/j`);
+      setT('tar-s1-sub', `Puissance simultanée max = ${totP} W`);
+      setT('tar-s3-res', `${Math.round(pPvReq)} Wc → ${nMinPv} pan. min`);
+      setT('tar-s3-sub', `P_PV = ${totE} / (5,53 × 0,78)`);
+      setT('tar-s4-res', `U_sys = ${usys} Vdc`);
+      setT('tar-s5-res', `Ns=${nsPv}, Np=${npPv} (${nTotPv} pan.)`);
+      setT('tar-s5-sub', `P_inst = ${pInstPv} Wc · Voc = ${vocChamp} V · Icc = ${iccChamp} A`);
+      setT('tar-s6-res', `${Math.ceil(cch)} Ah → ${nTotBat} bat.`);
+      setT('tar-s6-sub', `Ns=${nsBat} × Np=${npBat} → ${usys} V / ${npBat * 100} Ah`);
+      setT('tar-s7-res', `V_in > ${vocChamp} V · I > ${iccChamp} A`);
+      setT('tar-s7-sub', `P_rég ≥ ${pInstPv} W · V_sortie = ${usys} V`);
+      setT('tar-s8-res', `P_ond ≥ ${Math.ceil(pOndMin)} W`);
+      setT('tar-s8-sub', `I_DC = ${totP} / (${usys} × 0,90) = ${iDc.toFixed(1)} A`);
+      setT('tar-s9-res', `S_PV ≥ ${sPvNorm} mm²`);
+      setT('tar-s9-sub', `Calculé ${sPv.toFixed(1)} mm² (L=10 m, ΔU=2 %)`);
+    }
+
+    // Section 8 : Quiz
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      if (!box) return;
+      let html = ``;
+      let score = 0;
+
+      QUIZ_DATA.forEach(function(item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const answered = typeof chosen === 'number';
+        if (answered && chosen === item.ans) score++;
+
+        html += `<div class="quiz-card">
+          <strong>${item.q}</strong>
+          <div class="quiz-opts">`;
+        item.opts.forEach(function(opt, oIdx) {
+          let cls = `btn quiz-opt`;
+          if (answered) {
+            if (oIdx === item.ans) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        });
+        html += `</div>`;
+        if (answered) {
+          html += `<div class="quiz-feedback"><strong>${chosen === item.ans ? 'Exact.' : 'À revoir.'}</strong> ${item.exp}</div>`;
+        }
+        html += `</div>`;
+      });
+
+      box.innerHTML = html;
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) badge.textContent = `Score : ${score} / ${QUIZ_DATA.length}`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    // Barre de progression et surbrillance navigation au scroll
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      const fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+
+      const sections = document.querySelectorAll('.course-section');
+      const links = document.querySelectorAll('.nav-link');
+      let currentId = 'sec-arch';
+      sections.forEach(function(sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 140) currentId = sec.id;
+      });
+      links.forEach(function(a) {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+
+    // Auto-diagnostic des 7 SVG et animations (zéro NaN)
+    function runSvgDiagnostics() {
+      let okCount = 0;
+      let hasNaN = false;
+      for (let i = 1; i <= 7; i++) {
+        const svg = document.getElementById('svg-' + i);
+        if (svg && svg.tagName.toLowerCase() === 'svg') {
+          const vb = svg.getAttribute('viewBox');
+          const html = svg.innerHTML;
+          if (html.indexOf('NaN') !== -1 || !vb) hasNaN = true;
+          else okCount++;
+        }
+      }
+      const badge = document.getElementById('svg-diag-badge');
+      if (badge) {
+        if (okCount === 7 && !hasNaN) {
+          badge.textContent = `7/7 SVG OK`;
+          badge.classList.remove('is-error');
+        } else {
+          badge.textContent = `${okCount}/7 SVG`;
+          badge.classList.add('is-error');
+        }
+      }
+    }
+
+    // Boucle d'animation particulaire légère pour SVG 1 (zéro NaN)
+    let animPhase = 0;
+    function tickParticles() {
+      animPhase = (animPhase + 0.015) % 1;
+      const isNight = appState.dayNight === 'night';
+      const isCa = appState.archMode === 'ccca';
+
+      const setP = function(id, x, y, show) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute('cx', Number.isFinite(x) ? x.toFixed(1) : '0');
+        el.setAttribute('cy', Number.isFinite(y) ? y.toFixed(1) : '0');
+        el.style.opacity = show ? '1' : '0';
+      };
+
+      setP('s1-p1', 155 + animPhase * 95, 110, !isNight);
+      setP('s1-p2', 370 + animPhase * 170, 95, true);
+      setP('s1-p3', 310, isNight ? 215 - animPhase * 65 : 150 + animPhase * 65, true);
+      setP('s1-p4', 370 + animPhase * 85, 250, isCa);
+      setP('s1-p5', 575 + animPhase * 45, 250, isCa);
+
+      requestAnimationFrame(tickParticles);
+    }
+
+    // Initialisation complète au chargement
+    window.addEventListener('DOMContentLoaded', async function() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.archMode) appState.archMode = saved.archMode;
+            if (saved.dayNight) appState.dayNight = saved.dayNight;
+            if (Array.isArray(saved.taroudantLoads) && saved.taroudantLoads.length > 0) {
+              appState.taroudantLoads = saved.taroudantLoads;
+            }
+            if (saved.taroudantUsys) appState.taroudantUsys = saved.taroudantUsys;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (e) {}
+      }
+
+      applyTheme(appState.theme);
+      setArchMode(appState.archMode);
+      setDayNight(appState.dayNight);
+      selectArchNode(appState.selectedArchNode);
+      selectStep(appState.selectedStep);
+      selectProt(appState.selectedProt);
+
+      const tarSel = document.getElementById('tar-usys');
+      if (tarSel) tarSel.value = String(appState.taroudantUsys);
+
+      updatePvSvg();
+      updateBattGauge();
+      updatePackSvg();
+      updateCompat();
+      updateCableCalc();
+      renderTaroudantTable();
+      renderQuiz();
+
+      // KaTeX auto-render
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+      runSvgDiagnostics();
+      requestAnimationFrame(tickParticles);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Chapitre VII : Installation photovoltaïque — EEIA S5 (Slides 101–121)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Modern Engineering Studio — Mode Jour */
+      --background: #F8FAFC;
+      --surface-card: #FFFFFF;
+      --surface-container: #F1F5F9;
+      --surface-container-high: #E2E8F0;
+
+      /* Encre & texte */
+      --on-surface: #0F172A;
+      --on-surface-body: #1E293B;
+      --on-surface-variant: #475569;
+
+      /* Bordures & règles */
+      --outline: #94A3B8;
+      --outline-variant: #E2E8F0;
+
+      /* Accents sémantiques : DC/MPPT (Émeraude), AC/Onduleur (Indigo), Alertes (Ambre) */
+      --dc: #10B981;
+      --dc-text: #047857;
+      --dc-soft: #ECFDF5;
+      --dc-border: #A7F3D0;
+
+      --ac: #6366F1;
+      --ac-text: #4338CA;
+      --ac-soft: #EEF2FF;
+      --ac-border: #C7D2FE;
+
+      --warn: #F59E0B;
+      --warn-text: #B45309;
+      --warn-soft: #FFFBEB;
+      --warn-border: #FDE68A;
+
+      --primary: #0F172A;
+      --on-primary: #FFFFFF;
+      --primary-container: #E0E7FF;
+      --on-primary-container: #1E1B4B;
+
+      --positive: #047857;
+      --positive-bg: #ECFDF5;
+      --warning: #B45309;
+      --error: #DC2626;
+      --error-bg: #FEF2F2;
+      --on-error: #FFFFFF;
+
+      --focus: #6366F1;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+
+      /* Typographie */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Espacement (échelle 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Rayons & effets */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --rule: 1px solid var(--outline-variant);
+      --shadow-1: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-nav: 0 2px 10px rgba(15, 23, 42, 0.06);
+
+      /* Transitions */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0B1120;
+      --surface-card: #111827;
+      --surface-container: #1E293B;
+      --surface-container-high: #334155;
+
+      --on-surface: #F8FAFC;
+      --on-surface-body: #E2E8F0;
+      --on-surface-variant: #94A3B8;
+
+      --outline: #64748B;
+      --outline-variant: #1E293B;
+
+      --dc: #10B981;
+      --dc-text: #34D399;
+      --dc-soft: #064E3B;
+      --dc-border: #065F46;
+
+      --ac: #818CF8;
+      --ac-text: #A5B4FC;
+      --ac-soft: #1E1B4B;
+      --ac-border: #3730A3;
+
+      --warn: #F59E0B;
+      --warn-text: #FBBF24;
+      --warn-soft: #451A03;
+      --warn-border: #92400E;
+
+      --primary: #F8FAFC;
+      --on-primary: #0B1120;
+      --primary-container: #312E81;
+      --on-primary-container: #E0E7FF;
+
+      --positive: #34D399;
+      --positive-bg: #064E3B;
+      --warning: #FBBF24;
+      --error: #F87171;
+      --error-bg: #450A0A;
+
+      --focus: #818CF8;
+      --nav-bg: rgba(11, 17, 32, 0.94);
+      --shadow-1: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --shadow-nav: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface-body);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navigation fixe + Barre de progression */
+    .studio-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      border-bottom: var(--rule);
+      box-shadow: var(--shadow-nav);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom-color: var(--ac);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .diag-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--dc-soft);
+      color: var(--dc-text);
+      border: 1px solid var(--dc-border);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .diag-badge.is-error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .theme-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover { background: var(--surface-container); }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--surface-container);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--dc), var(--ac));
+      transition: width 80ms linear;
+    }
+
+    /* Layout principal */
+    .studio-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: calc(4.75rem + var(--space-lg)) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .studio-main * { min-width: 0; }
+
+    /* Hero Masthead (statique) */
+    .hero-head {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-top: 4px solid var(--dc);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-1);
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dc-text);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .hero-title strong { font-weight: 700; }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-bottom: 2px solid var(--dc);
+    }
+    .kpi-tile.ac { border-bottom-color: var(--ac); }
+    .kpi-tile.warn { border-bottom-color: var(--warn); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-val {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Sections de cours */
+    .course-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: 5.5rem;
+    }
+    .section-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .section-slide-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .section-intro {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cartes & grilles asymétriques schéma + panneau explicatif */
+    .card {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-1);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-1);
+    }
+    .svg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.dc-active {
+      background: var(--dc-text);
+      color: var(--on-primary);
+      border-color: var(--dc-text);
+    }
+    .btn.ac-active {
+      background: var(--ac-text);
+      color: var(--on-primary);
+      border-color: var(--ac-text);
+    }
+    .btn.warn-active {
+      background: var(--warn-text);
+      color: var(--on-primary);
+      border-color: var(--warn-text);
+    }
+
+    input[type="range"] {
+      accent-color: var(--dc);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .mono-readout {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .svg-frame {
+      width: 100%;
+      min-height: 240px;
+      background: var(--background);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Panneau explicatif adjacent */
+    .explain-panel {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-left: 3px solid var(--dc);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-1);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .explain-panel.ac { border-left-color: var(--ac); }
+    .explain-panel.warn { border-left-color: var(--warn); }
+    .explain-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dc-text);
+      font-weight: 600;
+      margin: 0;
+    }
+    .explain-panel.ac .explain-kicker { color: var(--ac-text); }
+    .explain-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .explain-body { margin: 0; color: var(--on-surface-body); }
+    .explain-specs {
+      display: grid;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .explain-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+    .explain-spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Callouts & Démonstrations dépliables */
+    .callout {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule);
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      color: var(--on-surface);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warn-text);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+    .formula-card {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--dc);
+      overflow-x: auto;
+    }
+    .formula-box.ac { border-top-color: var(--ac); }
+    .formula-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    details.proof-box {
+      border: var(--rule);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.proof-box summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ac-text);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .proof-content {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Tableaux */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-card);
+    }
+    table.studio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.studio-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    table.studio-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    table.studio-table tbody tr:hover { background: var(--surface-container); }
+    table.studio-table tbody tr.is-row-active {
+      background: var(--dc-soft);
+      outline: 2px solid var(--dc);
+      outline-offset: -2px;
+    }
+    .po-row-btn { cursor: pointer; }
+
+    /* SVG interactive styles */
+    .svg-node { cursor: pointer; transition: opacity var(--dur-micro) var(--ease-out); }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-box {
+      fill: var(--surface-card);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .svg-box-dc {
+      fill: var(--dc-soft);
+      stroke: var(--dc);
+      stroke-width: 2;
+    }
+    .svg-box-ac {
+      fill: var(--ac-soft);
+      stroke: var(--ac);
+      stroke-width: 2;
+    }
+    .svg-box-warn {
+      fill: var(--warn-soft);
+      stroke: var(--warn);
+      stroke-width: 2;
+    }
+    .svg-node.is-selected .svg-box,
+    .svg-node.is-selected .svg-box-dc,
+    .svg-node.is-selected .svg-box-ac,
+    .svg-node.is-selected .svg-box-warn {
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 4px var(--focus));
+    }
+    .svg-title {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-sub {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-mono {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-mono-dc {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--dc-text);
+    }
+    .svg-mono-ac {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--ac-text);
+    }
+    .svg-mono-warn {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--warn-text);
+    }
+    .wire-base { stroke: var(--outline-variant); stroke-width: 3; fill: none; }
+    .wire-dc { stroke: var(--dc); stroke-width: 2.5; fill: none; }
+    .wire-ac { stroke: var(--ac); stroke-width: 2.5; fill: none; }
+    .wire-warn { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-dasharray: 5 4; }
+    .grid-line { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .axis-line { stroke: var(--on-surface-variant); stroke-width: 1.5; }
+
+    /* Quiz & Examens */
+    .eval-tabs {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .eval-panel { display: none; gap: var(--space-lg); }
+    .eval-panel.is-open { display: grid; }
+    .q-card {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .q-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .opt-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface-body);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover { background: var(--surface-container-high); }
+    .opt-btn.is-chosen {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--ac);
+      font-weight: 600;
+    }
+    .opt-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--dc-text);
+      border-color: var(--dc);
+      font-weight: 600;
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .calc-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      min-width: 180px;
+    }
+    .q-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .q-feedback.is-shown { display: block; }
+    .q-feedback.ok {
+      background: var(--positive-bg);
+      color: var(--dc-text);
+      border-left: 3px solid var(--dc);
+    }
+    .q-feedback.ko {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .score-banner {
+      background: var(--surface-card);
+      border: var(--rule);
+      border-left: 4px solid var(--ac);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    footer {
+      border-top: var(--rule);
+      padding: var(--space-lg);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 920px) {
+      .hero-head, .lab-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .studio-main { padding: calc(7.5rem + var(--space-md)) var(--space-md) var(--space-xl); }
+      .nav-links { display: none; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="studio-nav" aria-label="Navigation principale du cours">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <i data-lucide="cpu" aria-hidden="true"></i>
+        <span>EEIA S5 · Ch. VII · PV (101–121)</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#sec-chain">Chaîne PV</a>
+        <a class="nav-link" href="#sec-kit">Kit &amp; Régul</a>
+        <a class="nav-link" href="#sec-mppt">Courbes &amp; P&amp;O</a>
+        <a class="nav-link" href="#sec-boost">Boost DC/DC</a>
+        <a class="nav-link" href="#sec-battery">Batterie DoD</a>
+        <a class="nav-link" href="#sec-coupling">Couplages</a>
+        <a class="nav-link" href="#sec-inverter">Onduleur</a>
+        <a class="nav-link" href="#sec-tables">Comparatifs</a>
+        <a class="nav-link" href="#sec-eval">Évaluation</a>
+      </div>
+      <div class="nav-actions">
+        <span id="diag-badge" class="diag-badge" aria-live="polite">Vérif SVG…</span>
+        <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">
+          <i data-lucide="moon" aria-hidden="true"></i>
+          <span id="theme-label">Mode Nuit</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="scroll-progress" class="progress-fill"></div>
+    </div>
+  </nav>
+
+  <main class="studio-main">
+    <header class="hero-head">
+      <div>
+        <p class="kicker">Énergies Renouvelables · EEIA S5 · Slides 101 à 121</p>
+        <h1 class="hero-title"><strong>Chapitre VII :</strong> Installation photovoltaïque</h1>
+        <p class="hero-lede">
+          De la captation solaire au raccordement réseau : explorez la chaîne complète de conversion,
+          le suivi du point de puissance maximale (MPPT P&amp;O), le hacheur Boost, le stockage LiFePO₄ et
+          le dimensionnement de l’onduleur DC→AC à travers 7 schémas animés et des examens blancs.
+        </p>
+        <div class="nav-actions">
+          <span class="diag-badge"><i data-lucide="zap" aria-hidden="true"></i> Émeraude = Côté DC / MPPT</span>
+          <span class="diag-badge" style="background:var(--ac-soft);color:var(--ac-text);border-color:var(--ac-border);">
+            <i data-lucide="activity" aria-hidden="true"></i> Indigo = Côté AC / Onduleur
+          </span>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-label">MPPT P&amp;O</span>
+          <span class="kpi-val">$P = V \times I$</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Boost DC/DC</span>
+          <span class="kpi-val">$R_{\text{in}} = R(1-\alpha)^2$</span>
+        </div>
+        <div class="kpi-tile warn">
+          <span class="kpi-label">LiFePO₄ 51,2 V · 130 Ah</span>
+          <span class="kpi-val">$5{,}99\,\text{kWh utile}$</span>
+        </div>
+        <div class="kpi-tile ac">
+          <span class="kpi-label">Onduleur (marge 25 %)</span>
+          <span class="kpi-val">$P_{\text{ond}} = 1{,}25\,P_{\text{ch}}$</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 : Chaîne de conversion PV (Slides 101-104) -->
+    <section id="sec-chain" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">1. Chaîne de conversion photovoltaïque</h2>
+          <p class="section-intro">Architecture fonctionnelle d’une installation PV : de la captation du rayonnement solaire à l’utilisation ou l’injection sur le réseau.</p>
+        </div>
+        <span class="section-slide-tag">Slides 101–104</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <span class="control-label">Cliquez ou survolez un bloc de la chaîne pour inspecter son rôle :</span>
+            <button class="btn dc-active" type="button" id="chain-btn-captation" onclick="selectChainNode('captation')">Captation</button>
+            <button class="btn" type="button" id="chain-btn-conversion" onclick="selectChainNode('conversion')">Conversion</button>
+            <button class="btn" type="button" id="chain-btn-autoconso" onclick="selectChainNode('autoconso')">Autoconsommation</button>
+            <button class="btn" type="button" id="chain-btn-stockage" onclick="selectChainNode('stockage')">Stockage</button>
+            <button class="btn" type="button" id="chain-btn-reseau" onclick="selectChainNode('reseau')">Réseau</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-1-chain" viewBox="0 0 840 280" role="img" aria-label="Schéma animé de la chaîne de conversion photovoltaïque">
+              <defs>
+                <marker id="arr-dc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--dc);"/>
+                </marker>
+                <marker id="arr-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--ac);"/>
+                </marker>
+              </defs>
+
+              <!-- Liaisons -->
+              <path d="M 195 140 L 295 140" class="wire-dc" marker-end="url(#arr-dc)"/>
+              <path d="M 485 105 L 555 105 L 555 55 L 605 55" class="wire-ac" marker-end="url(#arr-ac)"/>
+              <path d="M 485 140 L 605 140" class="wire-dc" marker-end="url(#arr-dc)"/>
+              <path d="M 485 175 L 555 175 L 555 225 L 605 225" class="wire-ac" marker-end="url(#arr-ac)"/>
+
+              <!-- Particules animées -->
+              <g id="chain-particles"></g>
+
+              <!-- Bloc 1 : Captation -->
+              <g id="chain-node-captation" class="svg-node is-selected" tabindex="0" role="button" aria-label="Captation solaire"
+                 onclick="selectChainNode('captation')" onmouseenter="selectChainNode('captation')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChainNode('captation');}">
+                <rect x="25" y="85" width="170" height="110" rx="6" class="svg-box-dc"/>
+                <text x="110" y="116" text-anchor="middle" class="svg-title">1. Captation PV</text>
+                <text x="110" y="138" text-anchor="middle" class="svg-sub">Champ photovoltaïque</text>
+                <text x="110" y="158" text-anchor="middle" class="svg-mono-dc">G (W/m²) → DC (V, I)</text>
+                <text x="110" y="178" text-anchor="middle" class="svg-sub">Courant continu</text>
+              </g>
+
+              <!-- Bloc 2 : Conversion -->
+              <g id="chain-node-conversion" class="svg-node" tabindex="0" role="button" aria-label="Conversion électrique"
+                 onclick="selectChainNode('conversion')" onmouseenter="selectChainNode('conversion')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChainNode('conversion');}">
+                <rect x="295" y="75" width="190" height="130" rx="6" class="svg-box"/>
+                <rect x="295" y="75" width="95" height="6" rx="2" style="fill:var(--dc);"/>
+                <rect x="390" y="75" width="95" height="6" rx="2" style="fill:var(--ac);"/>
+                <text x="390" y="110" text-anchor="middle" class="svg-title">2. Conversion</text>
+                <text x="390" y="132" text-anchor="middle" class="svg-sub">Hacheur MPPT (DC/DC)</text>
+                <text x="390" y="152" text-anchor="middle" class="svg-sub">+ Onduleur (DC → AC)</text>
+                <text x="390" y="178" text-anchor="middle" class="svg-mono-ac">230 V / 50 Hz pur sinus</text>
+              </g>
+
+              <!-- Bloc 3a : Autoconsommation -->
+              <g id="chain-node-autoconso" class="svg-node" tabindex="0" role="button" aria-label="Autoconsommation"
+                 onclick="selectChainNode('autoconso')" onmouseenter="selectChainNode('autoconso')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChainNode('autoconso');}">
+                <rect x="605" y="20" width="210" height="70" rx="6" class="svg-box-ac"/>
+                <text x="710" y="48" text-anchor="middle" class="svg-title">3a. Autoconsommation</text>
+                <text x="710" y="68" text-anchor="middle" class="svg-mono-ac">Charges locales AC (direct)</text>
+              </g>
+
+              <!-- Bloc 3b : Stockage -->
+              <g id="chain-node-stockage" class="svg-node" tabindex="0" role="button" aria-label="Stockage batterie"
+                 onclick="selectChainNode('stockage')" onmouseenter="selectChainNode('stockage')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChainNode('stockage');}">
+                <rect x="605" y="105" width="210" height="70" rx="6" class="svg-box-dc"/>
+                <text x="710" y="133" text-anchor="middle" class="svg-title">3b. Stockage Batterie</text>
+                <text x="710" y="153" text-anchor="middle" class="svg-mono-dc">Réserve DC (LiFePO₄ / Pb)</text>
+              </g>
+
+              <!-- Bloc 3c : Réseau -->
+              <g id="chain-node-reseau" class="svg-node" tabindex="0" role="button" aria-label="Réseau public"
+                 onclick="selectChainNode('reseau')" onmouseenter="selectChainNode('reseau')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChainNode('reseau');}">
+                <rect x="605" y="190" width="210" height="70" rx="6" class="svg-box-ac"/>
+                <text x="710" y="218" text-anchor="middle" class="svg-title">3c. Réseau Public</text>
+                <text x="710" y="238" text-anchor="middle" class="svg-mono-ac">Injection surplus / Soutirage</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-1" class="explain-panel">
+          <p class="explain-kicker" id="exp1-kicker">Étape 1 · Slides 101–102</p>
+          <h3 class="explain-title" id="exp1-title">Captation photovoltaïque (Champ PV)</h3>
+          <p class="explain-body" id="exp1-body">
+            Les modules photovoltaïques convertissent directement l’éclairement solaire $G$ (en $\text{W/m}^2$) en courant continu (DC) par effet photovoltaïque. La puissance délivrée varie selon $G$ et la température cellule $T_c$.
+          </p>
+          <div class="explain-specs" id="exp1-specs">
+            <div class="explain-spec-row"><span>Grandeur d’entrée</span><span>Irradiance $G$ ($\text{W/m}^2$)</span></div>
+            <div class="explain-spec-row"><span>Grandeur de sortie</span><span>Tension &amp; Courant DC</span></div>
+            <div class="explain-spec-row"><span>Point clé</span><span>Puissance non linéaire $P(V)$</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : Les 4 éléments d'un kit solaire (Slides 105-108) -->
+    <section id="sec-kit" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">2. Les 4 éléments d’un kit solaire autonome</h2>
+          <p class="section-intro">Du panneau au récepteur AC, chaque organe assure une fonction précise ; le choix entre régulateur PWM et MPPT conditionne le rendement de captation.</p>
+        </div>
+        <span class="section-slide-tag">Slides 105–108</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <div class="control-group">
+              <span class="control-label">Technologie du régulateur</span>
+              <div style="display:flex;gap:var(--space-xs);">
+                <button id="kit-mode-mppt" class="btn dc-active" type="button" onclick="setKitRegMode('MPPT')">Régulateur MPPT</button>
+                <button id="kit-mode-pwm" class="btn" type="button" onclick="setKitRegMode('PWM')">Régulateur PWM</button>
+              </div>
+            </div>
+            <span class="mono-readout" id="kit-power-summary" style="margin-left:auto;">Panneau 36 V · 8,33 A → 300 W captés</span>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-2-kit" viewBox="0 0 840 260" role="img" aria-label="Les 4 éléments d'un kit solaire">
+              <defs>
+                <marker id="arr2-dc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--dc);"/>
+                </marker>
+                <marker id="arr2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--ac);"/>
+                </marker>
+              </defs>
+
+              <!-- Connexions -->
+              <line x1="185" y1="125" x2="235" y2="125" class="wire-dc" marker-end="url(#arr2-dc)"/>
+              <line x1="405" y1="125" x2="455" y2="125" class="wire-dc" marker-end="url(#arr2-dc)"/>
+              <line x1="615" y1="125" x2="665" y2="125" class="wire-ac" marker-end="url(#arr2-ac)"/>
+              <g id="kit-particles"></g>
+
+              <!-- 1. Panneau PV -->
+              <g id="kit-node-pv" class="svg-node is-selected" tabindex="0" role="button" aria-label="Panneau PV"
+                 onclick="selectKitNode('pv')" onmouseenter="selectKitNode('pv')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKitNode('pv');}">
+                <rect x="20" y="65" width="165" height="120" rx="6" class="svg-box-dc"/>
+                <text x="102" y="95" text-anchor="middle" class="svg-title">1. Panneau PV</text>
+                <text x="102" y="116" text-anchor="middle" class="svg-sub">Module 300 Wc</text>
+                <text id="kit-svg-vpv" x="102" y="142" text-anchor="middle" class="svg-mono-dc">Vpv = 36,0 V</text>
+                <text id="kit-svg-ppv" x="102" y="164" text-anchor="middle" class="svg-mono-dc">P = 300 W</text>
+              </g>
+
+              <!-- 2. Régulateur -->
+              <g id="kit-node-reg" class="svg-node" tabindex="0" role="button" aria-label="Régulateur de charge"
+                 onclick="selectKitNode('reg')" onmouseenter="selectKitNode('reg')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKitNode('reg');}">
+                <rect x="235" y="55" width="170" height="140" rx="6" class="svg-box-dc"/>
+                <text x="320" y="88" text-anchor="middle" class="svg-title">2. Régulateur</text>
+                <text id="kit-svg-regtype" x="320" y="110" text-anchor="middle" class="svg-mono-dc">MPPT (DC/DC)</text>
+                <text id="kit-svg-regdesc" x="320" y="135" text-anchor="middle" class="svg-sub">Découple Vpv et Ubat</text>
+                <text id="kit-svg-regeta" x="320" y="158" text-anchor="middle" class="svg-sub">Rendement ~98 %</text>
+                <text x="320" y="178" text-anchor="middle" class="svg-sub">Protège contre surcharge</text>
+              </g>
+
+              <!-- 3. Batterie -->
+              <g id="kit-node-bat" class="svg-node" tabindex="0" role="button" aria-label="Batterie solaire"
+                 onclick="selectKitNode('bat')" onmouseenter="selectKitNode('bat')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKitNode('bat');}">
+                <rect x="455" y="65" width="160" height="120" rx="6" class="svg-box-dc"/>
+                <text x="535" y="95" text-anchor="middle" class="svg-title">3. Batterie</text>
+                <text x="535" y="116" text-anchor="middle" class="svg-sub">Bus DC 12 V</text>
+                <text id="kit-svg-ibat" x="535" y="142" text-anchor="middle" class="svg-mono-dc">Icharge = 24,5 A</text>
+                <text x="535" y="164" text-anchor="middle" class="svg-sub">Stocke l’énergie</text>
+              </g>
+
+              <!-- 4. Onduleur -->
+              <g id="kit-node-inv" class="svg-node" tabindex="0" role="button" aria-label="Onduleur"
+                 onclick="selectKitNode('inv')" onmouseenter="selectKitNode('inv')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKitNode('inv');}">
+                <rect x="665" y="65" width="155" height="120" rx="6" class="svg-box-ac"/>
+                <text x="742" y="95" text-anchor="middle" class="svg-title">4. Onduleur</text>
+                <text x="742" y="116" text-anchor="middle" class="svg-sub">DC 12 V → AC</text>
+                <text x="742" y="142" text-anchor="middle" class="svg-mono-ac">230 V / 50 Hz</text>
+                <text x="742" y="164" text-anchor="middle" class="svg-sub">Alimente charges AC</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-2" class="explain-panel">
+          <p class="explain-kicker" id="exp2-kicker">Élément 1/4 · Slide 105</p>
+          <h3 class="explain-title" id="exp2-title">Le panneau photovoltaïque</h3>
+          <p class="explain-body" id="exp2-body">
+            Générateur de courant continu caractérisé par sa tension à vide $V_{oc}$, son courant de court-circuit $I_{sc}$ et son point maximal $(V_{mp}, I_{mp})$. Un module « 24 V » présente typiquement $V_{mp} \approx 36\,\text{V}$.
+          </p>
+          <div class="explain-specs" id="exp2-specs">
+            <div class="explain-spec-row"><span>Rôle principal</span><span>Produire l’énergie DC</span></div>
+            <div class="explain-spec-row"><span>Gain MPPT vs PWM</span><span>+15 % à +30 % l’hiver</span></div>
+            <div class="explain-spec-row"><span>Protection requise</span><span>Diodes bypass &amp; anti-retour</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : Courbes P-V & Algorithme P&O (Slides 109-113) -->
+    <section id="sec-mppt" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">3. Courbes $P(V)$ &amp; Algorithme MPPT « Perturb &amp; Observe »</h2>
+          <p class="section-intro">L’irradiance $G$ pilote surtout le courant ($I_{mp}$), tandis que la température $T$ déplace fortement la tension optimale ($V_{mp}$). L’algorithme P&amp;O recherche dynamiquement le sommet $P_{\max}$.</p>
+        </div>
+        <span class="section-slide-tag">Slides 109–113</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <div class="control-group" style="flex:1;min-width:170px;">
+              <label class="control-label" for="slider-g">Irradiance $G$ : <span id="val-g" class="mono-readout">1000 W/m²</span></label>
+              <input id="slider-g" type="range" min="200" max="1000" step="50" value="1000" oninput="updatePVFromSliders()">
+            </div>
+            <div class="control-group" style="flex:1;min-width:170px;">
+              <label class="control-label" for="slider-t">Température cellule $T$ : <span id="val-t" class="mono-readout">25 °C</span></label>
+              <input id="slider-t" type="range" min="10" max="70" step="5" value="25" oninput="updatePVFromSliders()">
+            </div>
+            <button id="po-play-btn" class="btn dc-active" type="button" onclick="togglePOAnim()">
+              <i data-lucide="pause" aria-hidden="true"></i> <span id="po-play-lbl">P&amp;O Auto</span>
+            </button>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-3-pv-po" viewBox="0 0 840 340" role="img" aria-label="Courbe puissance-tension interactive et organigramme P&O">
+              <defs>
+                <marker id="arr3-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--ac);"/>
+                </marker>
+              </defs>
+              <!-- Grille Courbe P-V (x: 55..455, y: 30..290) -->
+              <line x1="55" y1="290" x2="460" y2="290" class="axis-line"/>
+              <line x1="55" y1="30" x2="55" y2="290" class="axis-line"/>
+              <line x1="55" y1="225" x2="455" y2="225" class="grid-line"/>
+              <line x1="55" y1="160" x2="455" y2="160" class="grid-line"/>
+              <line x1="55" y1="95" x2="455" y2="95" class="grid-line"/>
+              <line x1="155" y1="30" x2="155" y2="290" class="grid-line"/>
+              <line x1="255" y1="30" x2="255" y2="290" class="grid-line"/>
+              <line x1="355" y1="30" x2="355" y2="290" class="grid-line"/>
+
+              <text x="255" y="322" text-anchor="middle" class="svg-sub">Tension panneau V (0 → 45 V)</text>
+              <text x="20" y="160" text-anchor="middle" transform="rotate(-90 20 160)" class="svg-sub">Puissance P (W)</text>
+              <text x="50" y="294" text-anchor="end" class="svg-sub">0</text>
+              <text x="50" y="164" text-anchor="end" class="svg-sub">175</text>
+              <text x="50" y="38" text-anchor="end" class="svg-sub">350</text>
+              <text x="255" y="306" text-anchor="middle" class="svg-sub">22,5 V</text>
+              <text x="455" y="306" text-anchor="middle" class="svg-sub">45 V</text>
+
+              <!-- Courbe de référence STC en gris -->
+              <path id="pv-stc-curve" fill="none" style="stroke:var(--outline-variant);stroke-width:1.5;stroke-dasharray:4 4;"/>
+              <!-- Courbe I-V légère -->
+              <path id="pv-iv-curve" fill="none" style="stroke:var(--ac);stroke-width:1.5;stroke-dasharray:2 3;opacity:0.65;"/>
+              <!-- Courbe P-V active -->
+              <path id="pv-active-curve" fill="none" style="stroke:var(--dc);stroke-width:3;stroke-linejoin:round;"/>
+
+              <!-- Crosshairs & Point MPP -->
+              <line id="mpp-vx" x1="0" y1="30" x2="0" y2="290" style="stroke:var(--warn);stroke-width:1.2;stroke-dasharray:3 3;"/>
+              <line id="mpp-hy" x1="55" y1="0" x2="455" y2="0" style="stroke:var(--warn);stroke-width:1.2;stroke-dasharray:3 3;"/>
+              <circle id="mpp-dot" cx="320" cy="70" r="6" style="fill:var(--warn);stroke:var(--surface-card);stroke-width:2;"/>
+              <circle id="po-osc-dot" cx="320" cy="70" r="4.5" style="fill:var(--ac);"/>
+              <text id="mpp-label" x="280" y="52" class="svg-mono-warn">MPP: 36,0 V · 300 W</text>
+
+              <!-- Séparateur Organigramme P&O -->
+              <line x1="485" y1="20" x2="485" y2="320" style="stroke:var(--outline-variant);stroke-width:1;"/>
+              <text x="660" y="32" text-anchor="middle" class="svg-title">Organigramme MPPT P&amp;O</text>
+
+              <!-- Étapes P&O -->
+              <g id="po-step-0" class="svg-node is-selected" tabindex="0" role="button" onclick="selectPOStep(0)"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPOStep(0);}">
+                <rect x="520" y="48" width="280" height="46" rx="5" class="svg-box-dc"/>
+                <text x="660" y="68" text-anchor="middle" class="svg-title">1. Mesurer V(k) et I(k)</text>
+                <text x="660" y="84" text-anchor="middle" class="svg-sub">Capteurs tension &amp; courant panneau</text>
+              </g>
+              <line x1="660" y1="94" x2="660" y2="112" class="wire-dc"/>
+
+              <g id="po-step-1" class="svg-node" tabindex="0" role="button" onclick="selectPOStep(1)"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPOStep(1);}">
+                <rect x="520" y="112" width="280" height="48" rx="5" class="svg-box"/>
+                <text x="660" y="133" text-anchor="middle" class="svg-title">2. Calculer P(k), ΔP, ΔV</text>
+                <text x="660" y="149" text-anchor="middle" class="svg-mono">ΔP = P(k)−P(k−1) · ΔV = V(k)−V(k−1)</text>
+              </g>
+              <line x1="660" y1="160" x2="660" y2="178" class="wire-dc"/>
+
+              <g id="po-step-2" class="svg-node" tabindex="0" role="button" onclick="selectPOStep(2)"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPOStep(2);}">
+                <rect x="520" y="178" width="280" height="48" rx="5" class="svg-box-warn"/>
+                <text x="660" y="199" text-anchor="middle" class="svg-title">3. Décider le sens d’action</text>
+                <text id="po-live-decision" x="660" y="216" text-anchor="middle" class="svg-mono-warn">Si ΔP &gt; 0 : garder même sens</text>
+              </g>
+              <line x1="660" y1="226" x2="660" y2="244" class="wire-dc"/>
+
+              <g id="po-step-3" class="svg-node" tabindex="0" role="button" onclick="selectPOStep(3)"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPOStep(3);}">
+                <rect x="520" y="244" width="280" height="50" rx="5" class="svg-box-ac"/>
+                <text x="660" y="266" text-anchor="middle" class="svg-title">4. Agir sur le rapport cyclique α</text>
+                <text x="660" y="283" text-anchor="middle" class="svg-mono-ac">V_ref ← V_ref ± ΔV (vers MPP)</text>
+              </g>
+              <path d="M 800 269 L 822 269 L 822 71 L 800 71" class="wire-ac" marker-end="url(#arr3-ac)"/>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-3" class="explain-panel">
+          <p class="explain-kicker" id="exp3-kicker">Algorithme P&amp;O · Slides 111–113</p>
+          <h3 class="explain-title" id="exp3-title">Point de fonctionnement &amp; Tableau des 4 cas</h3>
+          <p class="explain-body" id="exp3-body">
+            Cliquez sur une ligne du tableau des 4 cas ci-dessous pour visualiser la position sur la courbe $P(V)$ (à gauche ou à droite du sommet MPP) et la décision prise par le MPPT.
+          </p>
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Cas</th>
+                  <th>$\Delta P$</th>
+                  <th>$\Delta V$</th>
+                  <th>Décision sur $V$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="po-row-btn is-row-active" id="po-case-0" onclick="selectPOCase(0)">
+                  <td>Gauche MPP</td>
+                  <td class="mono-readout">$&gt; 0$</td>
+                  <td class="mono-readout">$&gt; 0$</td>
+                  <td class="mono-readout" style="color:var(--dc-text);">Augmenter $V$ ($\alpha\downarrow$)</td>
+                </tr>
+                <tr class="po-row-btn" id="po-case-1" onclick="selectPOCase(1)">
+                  <td>Droite MPP</td>
+                  <td class="mono-readout">$&lt; 0$</td>
+                  <td class="mono-readout">$&gt; 0$</td>
+                  <td class="mono-readout" style="color:var(--warn-text);">Diminuer $V$ ($\alpha\uparrow$)</td>
+                </tr>
+                <tr class="po-row-btn" id="po-case-2" onclick="selectPOCase(2)">
+                  <td>Droite MPP</td>
+                  <td class="mono-readout">$&gt; 0$</td>
+                  <td class="mono-readout">$&lt; 0$</td>
+                  <td class="mono-readout" style="color:var(--warn-text);">Diminuer $V$ ($\alpha\uparrow$)</td>
+                </tr>
+                <tr class="po-row-btn" id="po-case-3" onclick="selectPOCase(3)">
+                  <td>Gauche MPP</td>
+                  <td class="mono-readout">$&lt; 0$</td>
+                  <td class="mono-readout">$&lt; 0$</td>
+                  <td class="mono-readout" style="color:var(--dc-text);">Augmenter $V$ ($\alpha\downarrow$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="explain-specs" id="exp3-specs">
+            <div class="explain-spec-row"><span>$V_{mp}$ actuel</span><span id="spec3-vmp">36,0 V</span></div>
+            <div class="explain-spec-row"><span>$I_{mp}$ actuel</span><span id="spec3-imp">8,33 A</span></div>
+            <div class="explain-spec-row"><span>$P_{\max}$ actuel</span><span id="spec3-pmax">300,0 W</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box-label">Puissance &amp; MPP</span>
+            $$P = V \times I \qquad P_{\max} = V_{mp} \times I_{mp}$$
+          </div>
+          <div class="formula-box">
+            <span class="formula-box-label">Variations P&amp;O</span>
+            $$\Delta P = P(k) - P(k-1) \qquad \Delta V = V(k) - V(k-1)$$
+          </div>
+          <div class="formula-box ac">
+            <span class="formula-box-label">Exemple numérique (Slide 113)</span>
+            <p style="margin:0;">
+              $k-1$ : $V=18\,\text{V},\; I=4\,\text{A} \Rightarrow P = 72\,\text{W}$<br>
+              $k$ : $V=19\,\text{V},\; I=3{,}9\,\text{A} \Rightarrow P = 74{,}1\,\text{W}$
+            </p>
+          </div>
+        </div>
+        <details class="proof-box">
+          <summary>Déplier les étapes de calcul de l’exemple P&amp;O (Slide 113)</summary>
+          <div class="proof-content">
+            <p style="margin:0;">
+              1. Puissance à l’instant $k-1$ : $P(k-1) = 18 \times 4 = 72{,}0\,\text{W}$.<br>
+              2. Puissance à l’instant $k$ : $P(k) = 19 \times 3{,}9 = 74{,}1\,\text{W}$.<br>
+              3. Variation de puissance : $\Delta P = 74{,}1 - 72{,}0 = +2{,}1\,\text{W} &gt; 0$.<br>
+              4. Variation de tension : $\Delta V = 19 - 18 = +1\,\text{V} &gt; 0$.<br>
+              5. Conclusion : $\Delta P &gt; 0$ et $\Delta V &gt; 0 \Rightarrow$ le point se rapproche du MPP par la gauche : <strong>il faut continuer d’augmenter $V$</strong>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : Circuit Boost DC/DC + MPPT P&O (Slide 114) -->
+    <section id="sec-boost" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">4. Hacheur Boost DC/DC &amp; Adaptation d’impédance MPPT</h2>
+          <p class="section-intro">Le convertisseur élévateur (Boost) ajuste le rapport cyclique $\alpha$ pour transformer la résistance de charge $R$ en une impédance d’entrée optimale $R_{\text{in}} = R(1-\alpha)^2$ vue par le panneau.</p>
+        </div>
+        <span class="section-slide-tag">Slide 114</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+              <button id="boost-btn-on" class="btn" type="button" onclick="setBoostMode('ON')">Fermer (ON)</button>
+              <button id="boost-btn-off" class="btn" type="button" onclick="setBoostMode('OFF')">Ouvrir (OFF)</button>
+              <button id="boost-btn-pwm" class="btn dc-active" type="button" onclick="setBoostMode('PWM')">Auto PWM ($\alpha$)</button>
+            </div>
+            <div class="control-group" style="flex:1;min-width:190px;">
+              <label class="control-label" for="slider-alpha">Rapport cyclique $\alpha$ : <span id="val-alpha" class="mono-readout">0,50</span></label>
+              <input id="slider-alpha" type="range" min="0.10" max="0.80" step="0.05" value="0.50" oninput="updateAlpha(this.value)">
+            </div>
+            <div class="mono-readout" id="boost-live-badge" style="color:var(--dc-text);">État : PWM (ON/OFF)</div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-4-boost" viewBox="0 0 840 360" role="img" aria-label="Circuit hacheur Boost DC/DC avec chronogramme PWM synchronisé">
+              <!-- Rails de puissance -->
+              <line x1="90" y1="80" x2="180" y2="80" class="wire-dc"/>
+              <line x1="270" y1="80" x2="400" y2="80" class="wire-dc"/>
+              <line x1="470" y1="80" x2="720" y2="80" class="wire-dc"/>
+              <line x1="90" y1="210" x2="720" y2="210" class="axis-line"/>
+              <!-- Branches verticales K, Co, R -->
+              <line x1="340" y1="80" x2="340" y2="115" class="wire-dc"/>
+              <line x1="340" y1="175" x2="340" y2="210" class="wire-dc"/>
+              <line x1="560" y1="80" x2="560" y2="132" class="wire-dc"/>
+              <line x1="560" y1="158" x2="560" y2="210" class="wire-dc"/>
+              <line x1="720" y1="80" x2="720" y2="115" class="wire-dc"/>
+              <line x1="720" y1="175" x2="720" y2="210" class="wire-dc"/>
+
+              <!-- Particules animées Boost -->
+              <g id="boost-particles"></g>
+
+              <!-- Source PV -->
+              <g id="boost-node-pv" class="svg-node" tabindex="0" role="button" onclick="selectBoostPart('pv')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoostPart('pv');}">
+                <circle cx="90" cy="145" r="32" class="svg-box-dc"/>
+                <line x1="90" y1="80" x2="90" y2="113" class="wire-dc"/>
+                <line x1="90" y1="177" x2="90" y2="210" class="wire-dc"/>
+                <text x="90" y="142" text-anchor="middle" class="svg-title">PV</text>
+                <text x="90" y="158" text-anchor="middle" class="svg-mono-dc">V = 18 V</text>
+              </g>
+
+              <!-- Inductance L -->
+              <g id="boost-node-L" class="svg-node is-selected" tabindex="0" role="button" onclick="selectBoostPart('L')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoostPart('L');}">
+                <rect x="176" y="54" width="98" height="44" rx="4" fill="transparent"/>
+                <path d="M180,80 C180,62 202,62 202,80 C202,62 224,62 224,80 C224,62 246,62 246,80 C246,62 268,62 268,80"
+                      fill="none" style="stroke:var(--dc);stroke-width:3;"/>
+                <text x="225" y="50" text-anchor="middle" class="svg-mono-dc">Bobine L</text>
+                <text id="boost-L-state" x="225" y="106" text-anchor="middle" class="svg-sub">Stocke (ON)</text>
+              </g>
+
+              <!-- Interrupteur K (MOSFET) -->
+              <g id="boost-node-K" class="svg-node" tabindex="0" role="button" onclick="selectBoostPart('K')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoostPart('K');}">
+                <rect x="305" y="110" width="70" height="70" rx="4" class="svg-box"/>
+                <circle cx="340" cy="122" r="3.5" style="fill:var(--on-surface);"/>
+                <circle cx="340" cy="168" r="3.5" style="fill:var(--on-surface);"/>
+                <line id="boost-switch-arm" x1="340" y1="168" x2="340" y2="122" style="stroke:var(--dc);stroke-width:3.5;stroke-linecap:round;"/>
+                <text x="292" y="149" text-anchor="end" class="svg-mono">K (PWM)</text>
+                <text id="boost-K-state" x="382" y="149" class="svg-mono-dc">FERMÉ</text>
+              </g>
+
+              <!-- Diode D -->
+              <g id="boost-node-D" class="svg-node" tabindex="0" role="button" onclick="selectBoostPart('D')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoostPart('D');}">
+                <rect x="400" y="56" width="70" height="48" rx="4" fill="transparent"/>
+                <polygon id="boost-diode-poly" points="415,64 415,96 450,80" style="fill:var(--warn-soft);stroke:var(--warn);stroke-width:2.5;"/>
+                <line id="boost-diode-bar" x1="452" y1="64" x2="452" y2="96" style="stroke:var(--warn);stroke-width:3;"/>
+                <text x="435" y="50" text-anchor="middle" class="svg-mono">Diode D</text>
+                <text id="boost-D-state" x="435" y="116" text-anchor="middle" class="svg-mono-warn">BLOQUÉE</text>
+              </g>
+
+              <!-- Condensateur Co -->
+              <g id="boost-node-Co" class="svg-node" tabindex="0" role="button" onclick="selectBoostPart('Co')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoostPart('Co');}">
+                <rect x="530" y="122" width="60" height="46" rx="4" fill="transparent"/>
+                <line x1="538" y1="133" x2="582" y2="133" style="stroke:var(--ac);stroke-width:3.5;"/>
+                <line x1="538" y1="157" x2="582" y2="157" style="stroke:var(--ac);stroke-width:3.5;"/>
+                <text x="595" y="149" class="svg-mono-ac">Co</text>
+                <text id="boost-Co-state" x="595" y="166" class="svg-sub">Alimente R</text>
+              </g>
+
+              <!-- Charge R -->
+              <g id="boost-node-R" class="svg-node" tabindex="0" role="button" onclick="selectBoostPart('R')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoostPart('R');}">
+                <rect x="702" y="115" width="36" height="60" rx="2" class="svg-box-ac"/>
+                <text x="720" y="149" text-anchor="middle" class="svg-mono-ac">R</text>
+                <text x="765" y="138" class="svg-mono-ac">20 Ω</text>
+                <text id="boost-svg-vo" x="765" y="156" class="svg-mono-ac">Vo = 36,0 V</text>
+                <text id="boost-svg-io" x="765" y="174" class="svg-sub">Io = 1,80 A</text>
+              </g>
+
+              <!-- Chronogramme PWM synchronisé (y: 235..350) -->
+              <rect x="40" y="232" width="760" height="114" rx="4" style="fill:var(--surface-container);stroke:var(--outline-variant);stroke-width:1;"/>
+              <text x="54" y="250" class="svg-mono">Chronogramme PWM u_gs(t) &amp; courant i_L(t)</text>
+              <text id="boost-pwm-label" x="786" y="250" text-anchor="end" class="svg-mono-dc">α = 0,50 · T_s = 1 cycle</text>
+              <line x1="55" y1="300" x2="785" y2="300" class="grid-line"/>
+              <line x1="55" y1="334" x2="785" y2="334" class="axis-line"/>
+              <path id="boost-pwm-wave" fill="none" style="stroke:var(--dc);stroke-width:2.5;"/>
+              <path id="boost-il-wave" fill="none" style="stroke:var(--ac);stroke-width:2;"/>
+              <line id="boost-cursor" x1="55" y1="256" x2="55" y2="340" style="stroke:var(--warn);stroke-width:2;"/>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-4" class="explain-panel">
+          <p class="explain-kicker" id="exp4-kicker">Composant sélectionné · Slide 114</p>
+          <h3 class="explain-title" id="exp4-title">Inductance $L$ (Stockage magnétique)</h3>
+          <p class="explain-body" id="exp4-body">
+            Lorsque $K$ est fermé (ON), $L$ est soumise à $V > 0$ et accumule de l’énergie magnétique ($\frac{1}{2}Li_L^2$). À l’ouverture de $K$ (OFF), $L$ s’oppose à la baisse du courant et restitue son énergie en élevant $V_o$ au-dessus de $V$.
+          </p>
+          <div class="explain-specs">
+            <div class="explain-spec-row"><span>Tension entrée PV ($V$)</span><span class="mono-readout">18,0 V</span></div>
+            <div class="explain-spec-row"><span>Charge sortie ($R$)</span><span class="mono-readout">20,0 Ω</span></div>
+            <div class="explain-spec-row"><span>Tension sortie $V_o = \frac{V}{1-\alpha}$</span><span id="calc-boost-vo" class="mono-readout" style="color:var(--ac-text);">36,0 V</span></div>
+            <div class="explain-spec-row"><span>Courant sortie $I_o = \frac{V_o}{R}$</span><span id="calc-boost-io" class="mono-readout" style="color:var(--ac-text);">1,80 A</span></div>
+            <div class="explain-spec-row"><span>Courant entrée $I = \frac{I_o}{1-\alpha}$</span><span id="calc-boost-iin" class="mono-readout" style="color:var(--dc-text);">3,60 A</span></div>
+            <div class="explain-spec-row"><span>Impédance vue $R_{\text{in}} = R(1-\alpha)^2$</span><span id="calc-boost-rin" class="mono-readout" style="color:var(--dc-text);">5,00 Ω</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box-label">Relations entrée / sortie</span>
+            $$V_o = \frac{V}{1 - \alpha} \qquad I_o = I(1 - \alpha)$$
+          </div>
+          <div class="formula-box ac">
+            <span class="formula-box-label">Impédance équivalente vue par le PV</span>
+            $$R_{\text{in}} = \frac{V}{I} = \frac{V_o (1-\alpha)^2}{I_o} = R(1 - \alpha)^2$$
+          </div>
+        </div>
+        <details class="proof-box">
+          <summary>Déplier la démonstration complète de $V_o$, $I_o$ et $R_{\text{in}} = R(1-\alpha)^2$</summary>
+          <div class="proof-content">
+            <p style="margin:0;">
+              <strong>1. Tension moyenne nulle aux bornes de $L$ en régime permanent :</strong><br>
+              Pendant $t \in [0, \alpha T_s]$ ($K$ fermé) : $v_L = V$. Pendant $t \in [\alpha T_s, T_s]$ ($K$ ouvert, $D$ passante) : $v_L = V - V_o$.<br>
+              $$\langle v_L \rangle = \alpha V + (1-\alpha)(V - V_o) = 0 \implies V - (1-\alpha)V_o = 0 \implies V_o = \frac{V}{1-\alpha}$$
+              <strong>2. Conservation de la puissance (hacheur idéal $\eta = 1$) :</strong><br>
+              $$P_{\text{in}} = P_{\text{out}} \implies V \cdot I = V_o \cdot I_o \implies I_o = I \cdot \frac{V}{V_o} = I(1 - \alpha)$$
+              <strong>3. Impédance équivalente vue par le panneau :</strong><br>
+              $$R_{\text{in}} = \frac{V}{I} = \frac{V_o(1-\alpha)}{I_o / (1-\alpha)} = \frac{V_o(1-\alpha)^2}{I_o} = R(1-\alpha)^2 \quad \text{avec } R = \frac{V_o}{I_o}$$
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : Batterie solaire & Jauge DoD (Slides 115-116) -->
+    <section id="sec-battery" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">5. Batterie solaire, Capacité &amp; Profondeur de décharge (DoD)</h2>
+          <p class="section-intro">L’énergie utilisable dépend de la profondeur de décharge maximale autorisée ($\text{DoD}_{\max}$) : 90 % pour une batterie LiFePO₄ moderne contre seulement 50 % pour du plomb-acide.</p>
+        </div>
+        <span class="section-slide-tag">Slides 115–116</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+              <button id="bat-tech-lfp" class="btn dc-active" type="button" onclick="setBatTech('lfp')">LiFePO₄ (51,2 V · 130 Ah)</button>
+              <button id="bat-tech-pb" class="btn" type="button" onclick="setBatTech('pb')">Plomb-Acide (12 V · 200 Ah)</button>
+            </div>
+            <div style="display:flex;gap:var(--space-xs);">
+              <button id="bat-act-chg" class="btn" type="button" onclick="setBatFlow('charge')">Charger</button>
+              <button id="bat-act-dis" class="btn" type="button" onclick="setBatFlow('discharge')">Décharger</button>
+              <button id="bat-act-idle" class="btn is-active" type="button" onclick="setBatFlow('idle')">Repos</button>
+            </div>
+            <div class="control-group" style="flex:1;min-width:170px;">
+              <label class="control-label" for="slider-soc">État de charge SoC : <span id="val-soc" class="mono-readout">80 % (DoD 20 %)</span></label>
+              <input id="slider-soc" type="range" min="5" max="100" step="1" value="80" oninput="updateSocSlider(this.value)">
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-5-battery" viewBox="0 0 840 250" role="img" aria-label="Jauge animée de batterie solaire et DoD">
+              <!-- Corps de batterie -->
+              <g id="bat-node-cell" class="svg-node is-selected" tabindex="0" role="button" onclick="selectBatPart('cell')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBatPart('cell');}">
+                <rect x="45" y="45" width="350" height="160" rx="8" class="svg-box"/>
+                <rect x="395" y="92" width="16" height="66" rx="3" style="fill:var(--outline);"/>
+                <!-- Zone interdite DoD max -->
+                <rect id="bat-reserve-zone" x="53" y="53" width="33" height="144" rx="4" style="fill:var(--warn-soft);stroke:var(--warn);stroke-dasharray:3 3;"/>
+                <!-- Barre de charge animée -->
+                <rect id="bat-fill-rect" x="53" y="53" width="265" height="144" rx="4" style="fill:var(--dc);opacity:0.85;"/>
+                <text id="bat-svg-model" x="220" y="95" text-anchor="middle" class="svg-title">Discover AES 42-48-6650 (LiFePO₄)</text>
+                <text id="bat-svg-nom" x="220" y="122" text-anchor="middle" class="svg-mono">51,2 V · 130 Ah → E_nom = 6,66 kWh</text>
+                <text id="bat-svg-usable" x="220" y="146" text-anchor="middle" class="svg-mono">DoD_max = 90 % → E_utilisable = 5,99 kWh</text>
+                <text id="bat-svg-flow-txt" x="220" y="176" text-anchor="middle" class="svg-sub">Flux : Repos (0 A)</text>
+              </g>
+
+              <!-- Jauge DoD / SoC circulaire -->
+              <g id="bat-node-gauge" class="svg-node" tabindex="0" role="button" onclick="selectBatPart('gauge')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBatPart('gauge');}">
+                <rect x="460" y="25" width="340" height="200" rx="8" class="svg-box"/>
+                <path d="M 520 175 A 110 110 0 0 1 740 175" fill="none" style="stroke:var(--surface-container-high);stroke-width:18;stroke-linecap:round;"/>
+                <path id="bat-gauge-arc" d="M 520 175 A 110 110 0 0 1 740 175" fill="none"
+                      style="stroke:var(--dc);stroke-width:18;stroke-linecap:round;" stroke-dasharray="345" stroke-dashoffset="69"/>
+                <text id="bat-gauge-soc" x="630" y="142" text-anchor="middle" class="svg-title" style="font-size:24px;">80 % SoC</text>
+                <text id="bat-gauge-dod" x="630" y="168" text-anchor="middle" class="svg-mono-dc">DoD actuelle : 20 %</text>
+                <text id="bat-gauge-kwh" x="630" y="195" text-anchor="middle" class="svg-sub">Énergie stockée : 5,32 kWh</text>
+                <text id="bat-gauge-warn" x="630" y="214" text-anchor="middle" class="svg-mono-warn"></text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-5" class="explain-panel">
+          <p class="explain-kicker" id="exp5-kicker">Stockage LiFePO₄ · Slides 115–116</p>
+          <h3 class="explain-title" id="exp5-title">Discover AES 42-48-6650 (51,2 V · 130 Ah)</h3>
+          <p class="explain-body" id="exp5-body">
+            Une batterie LiFePO₄ supporte une profondeur de décharge jusqu’à $\text{DoD}_{\max} = 90\,\%$ sans dégradation prématurée, offrant 3 000 à 6 000 cycles contre 500–800 pour du plomb-acide limité à 50 % de DoD.
+          </p>
+          <div class="explain-specs">
+            <div class="explain-spec-row"><span>Énergie nominale $E_{\text{nom}}$</span><span id="spec5-enom" class="mono-readout">6,66 kWh (6656 Wh)</span></div>
+            <div class="explain-spec-row"><span>$\text{DoD}_{\max}$ recommandée</span><span id="spec5-dodmax" class="mono-readout">90 %</span></div>
+            <div class="explain-spec-row"><span>Énergie utilisable</span><span id="spec5-euse" class="mono-readout" style="color:var(--dc-text);">5,99 kWh</span></div>
+            <div class="explain-spec-row"><span>Énergie disponible actuelle</span><span id="spec5-ecur" class="mono-readout">5,32 kWh</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box-label">Énergie stockée (exemple Plomb 12 V · 200 Ah)</span>
+            $$E = U \times C = 12\,\text{V} \times 200\,\text{Ah} = 2400\,\text{Wh} = 2{,}4\,\text{kWh}$$
+          </div>
+          <div class="formula-box">
+            <span class="formula-box-label">LiFePO₄ Discover AES 42-48-6650</span>
+            $$E_{\text{nom}} = 51{,}2 \times 130 = 6656\,\text{Wh} \approx 6{,}66\,\text{kWh}$$
+            $$E_{\text{utilisable}} = E_{\text{nom}} \times \text{DoD}_{\max} = 6{,}66 \times 0{,}90 \approx 5{,}99\,\text{kWh}$$
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : Couplages de batteries (Slide 117) -->
+    <section id="sec-coupling" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">6. Couplages de batteries : Série, Parallèle &amp; Mixte</h2>
+          <p class="section-intro">Pour adapter la tension du parc ($12\,\text{V} \to 24\,\text{V} \to 48\,\text{V}$) et la capacité ($\text{Ah}$), on associe 4 modules identiques ($12\,\text{V} \cdot 100\,\text{Ah}$) tout en conservant l’énergie totale.</p>
+        </div>
+        <span class="section-slide-tag">Slide 117</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <button id="coup-btn-series" class="btn dc-active" type="button" onclick="setCoupling('series')">Série (4S · $U\uparrow$)</button>
+            <button id="coup-btn-parallel" class="btn" type="button" onclick="setCoupling('parallel')">Parallèle (4P · $C\uparrow$)</button>
+            <button id="coup-btn-mixed" class="btn" type="button" onclick="setCoupling('mixed')">Mixte (2S2P)</button>
+            <span id="coup-summary" class="mono-readout" style="margin-left:auto;">U_eq = 48 V · C_eq = 100 Ah · E = 4,80 kWh</span>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-6-coupling" viewBox="0 0 840 260" role="img" aria-label="Schéma des couplages de batteries série, parallèle et mixte">
+              <!-- Fils dynamiques -->
+              <g id="coup-wires"></g>
+              <!-- Particules animées -->
+              <g id="coup-particles"></g>
+
+              <!-- 4 modules batterie 12V / 100Ah -->
+              <g id="coup-bat-1" class="svg-node" tabindex="0" role="button" onclick="selectCouplingPart('mod')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCouplingPart('mod');}">
+                <rect x="110" y="38" width="130" height="72" rx="5" class="svg-box-dc"/>
+                <text x="175" y="65" text-anchor="middle" class="svg-title">Bat 1</text>
+                <text x="175" y="86" text-anchor="middle" class="svg-mono-dc">12 V · 100 Ah</text>
+                <text x="122" y="54" class="svg-mono-warn">+</text>
+                <text x="224" y="54" class="svg-mono">−</text>
+              </g>
+              <g id="coup-bat-2" class="svg-node" tabindex="0" role="button" onclick="selectCouplingPart('mod')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCouplingPart('mod');}">
+                <rect x="290" y="38" width="130" height="72" rx="5" class="svg-box-dc"/>
+                <text x="355" y="65" text-anchor="middle" class="svg-title">Bat 2</text>
+                <text x="355" y="86" text-anchor="middle" class="svg-mono-dc">12 V · 100 Ah</text>
+                <text x="302" y="54" class="svg-mono-warn">+</text>
+                <text x="404" y="54" class="svg-mono">−</text>
+              </g>
+              <g id="coup-bat-3" class="svg-node" tabindex="0" role="button" onclick="selectCouplingPart('mod')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCouplingPart('mod');}">
+                <rect x="110" y="150" width="130" height="72" rx="5" class="svg-box-dc"/>
+                <text x="175" y="177" text-anchor="middle" class="svg-title">Bat 3</text>
+                <text x="175" y="198" text-anchor="middle" class="svg-mono-dc">12 V · 100 Ah</text>
+                <text x="122" y="166" class="svg-mono-warn">+</text>
+                <text x="224" y="166" class="svg-mono">−</text>
+              </g>
+              <g id="coup-bat-4" class="svg-node" tabindex="0" role="button" onclick="selectCouplingPart('mod')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCouplingPart('mod');}">
+                <rect x="290" y="150" width="130" height="72" rx="5" class="svg-box-dc"/>
+                <text x="355" y="177" text-anchor="middle" class="svg-title">Bat 4</text>
+                <text x="355" y="198" text-anchor="middle" class="svg-mono-dc">12 V · 100 Ah</text>
+                <text x="302" y="166" class="svg-mono-warn">+</text>
+                <text x="404" y="166" class="svg-mono">−</text>
+              </g>
+
+              <!-- Bornes de sortie équivalentes -->
+              <g id="coup-out-box" class="svg-node is-selected" tabindex="0" role="button" onclick="selectCouplingPart('out')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCouplingPart('out');}">
+                <rect x="520" y="55" width="280" height="150" rx="6" class="svg-box"/>
+                <text x="660" y="88" text-anchor="middle" class="svg-title">Parc Équivalent</text>
+                <text id="coup-svg-u" x="660" y="122" text-anchor="middle" class="svg-mono-dc" style="font-size:16px;">U_eq = 48 V</text>
+                <text id="coup-svg-c" x="660" y="148" text-anchor="middle" class="svg-mono-ac" style="font-size:16px;">C_eq = 100 Ah</text>
+                <text id="coup-svg-e" x="660" y="178" text-anchor="middle" class="svg-mono">E_tot = 4,80 kWh</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-6" class="explain-panel">
+          <p class="explain-kicker" id="exp6-kicker">Couplage Série (4S) · Slide 117</p>
+          <h3 class="explain-title" id="exp6-title">Mise en série : les tensions s’additionnent</h3>
+          <p class="explain-body" id="exp6-body">
+            Relier la borne $+$ d’un module à la borne $-$ du suivant additionne les tensions ($U_{\text{eq}} = 4 \times 12 = 48\,\text{V}$) tout en conservant la capacité d’une branche ($100\,\text{Ah}$). Réduit les pertes par effet Joule ($I$ plus faible).
+          </p>
+          <div class="callout">
+            <p class="callout-title">Règle de sécurité câblage</p>
+            <p style="margin:0;font-size:0.9rem;">Ne jamais coupler des batteries d’âges, de capacités ou de niveaux de charge différents (risque de courants de circulation et de déséquilibre).</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : Onduleur DC->AC & On-grid vs Off-grid (Slides 118-121) -->
+    <section id="sec-inverter" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">7. Onduleur DC→AC &amp; Architectures On-Grid vs Off-Grid</h2>
+          <p class="section-intro">L’onduleur transforme le bus continu (DC) en tension sinusoïdale alternative $230\,\text{V} / 50\,\text{Hz}$ et gère les échanges bidirectionnels avec le réseau public.</p>
+        </div>
+        <span class="section-slide-tag">Slides 118–121</span>
+      </div>
+
+      <div class="lab-split">
+        <div class="svg-stage">
+          <div class="svg-toolbar">
+            <button id="inv-mode-day" class="btn dc-active" type="button" onclick="setInvMode('day')">Jour (surplus)</button>
+            <button id="inv-mode-night" class="btn" type="button" onclick="setInvMode('night')">Nuit (déficit)</button>
+            <button id="inv-mode-offgrid" class="btn" type="button" onclick="setInvMode('offgrid')">Off-grid (isolé)</button>
+            <span id="inv-status-txt" class="mono-readout" style="margin-left:auto;">Compteur bidirectionnel : EXPORT +1,8 kW</span>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-7-inverter" viewBox="0 0 840 350" role="img" aria-label="Oscilloscope DC vers AC et flux on-grid versus off-grid">
+              <defs>
+                <marker id="arr7-dc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--dc);"/>
+                </marker>
+                <marker id="arr7-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--ac);"/>
+                </marker>
+                <marker id="arr7-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L10,5 L0,9 z" style="fill:var(--warn);"/>
+                </marker>
+              </defs>
+
+              <!-- Zone supérieure : Oscilloscope DC -> AC -->
+              <rect x="20" y="12" width="260" height="126" rx="5" class="svg-box"/>
+              <text x="32" y="30" class="svg-mono-dc">Bus DC continu : +51,2 V</text>
+              <line x1="32" y1="115" x2="268" y2="115" class="axis-line"/>
+              <line x1="32" y1="62" x2="268" y2="62" style="stroke:var(--dc);stroke-width:3;"/>
+              <text x="268" y="54" text-anchor="end" class="svg-sub">I_DC = 41,1 A (à 2 kW)</text>
+
+              <g id="inv-node-bridge" class="svg-node is-selected" tabindex="0" role="button" onclick="selectInvNode('bridge')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInvNode('bridge');}">
+                <rect x="330" y="25" width="180" height="100" rx="6" class="svg-box-ac"/>
+                <text x="420" y="58" text-anchor="middle" class="svg-title">Onduleur DC → AC</text>
+                <text x="420" y="80" text-anchor="middle" class="svg-mono-ac">Pont MLI + Filtre LC</text>
+                <text x="420" y="102" text-anchor="middle" class="svg-sub">η = 95 % · Pur sinus</text>
+              </g>
+              <line x1="280" y1="75" x2="330" y2="75" class="wire-dc" marker-end="url(#arr7-dc)"/>
+              <line x1="510" y1="75" x2="560" y2="75" class="wire-ac" marker-end="url(#arr7-ac)"/>
+
+              <rect x="560" y="12" width="260" height="126" rx="5" class="svg-box"/>
+              <text x="572" y="30" class="svg-mono-ac">Oscilloscope AC : 230 V / 50 Hz</text>
+              <line x1="572" y1="84" x2="808" y2="84" class="axis-line"/>
+              <path id="inv-sine-wave" fill="none" style="stroke:var(--ac);stroke-width:2.5;"/>
+
+              <!-- Zone inférieure : Flux Jour / Nuit / Off-grid -->
+              <line x1="20" y1="156" x2="820" y2="156" style="stroke:var(--outline-variant);stroke-width:1;"/>
+
+              <!-- Nœuds bas -->
+              <g id="inv-node-pv" class="svg-node" tabindex="0" role="button" onclick="selectInvNode('pv')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInvNode('pv');}">
+                <rect x="30" y="176" width="145" height="68" rx="6" class="svg-box-dc"/>
+                <text x="102" y="205" text-anchor="middle" class="svg-title">Panneaux PV</text>
+                <text id="inv-pv-val" x="102" y="226" text-anchor="middle" class="svg-mono-dc">Prod : 4,2 kW</text>
+              </g>
+
+              <g id="inv-node-bat" class="svg-node" tabindex="0" role="button" onclick="selectInvNode('bat')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInvNode('bat');}">
+                <rect x="30" y="266" width="145" height="68" rx="6" class="svg-box-dc"/>
+                <text x="102" y="295" text-anchor="middle" class="svg-title">Batterie</text>
+                <text id="inv-bat-val" x="102" y="316" text-anchor="middle" class="svg-mono-dc">Charge : +1,2 kW</text>
+              </g>
+
+              <g id="inv-node-hub" class="svg-node" tabindex="0" role="button" onclick="selectInvNode('hub')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInvNode('hub');}">
+                <rect x="315" y="216" width="190" height="76" rx="6" class="svg-box-ac"/>
+                <text x="410" y="248" text-anchor="middle" class="svg-title">Onduleur Hybride</text>
+                <text x="410" y="270" text-anchor="middle" class="svg-sub">Gestion flux DC/AC</text>
+              </g>
+
+              <g id="inv-node-load" class="svg-node" tabindex="0" role="button" onclick="selectInvNode('load')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInvNode('load');}">
+                <rect x="640" y="176" width="170" height="68" rx="6" class="svg-box-ac"/>
+                <text x="725" y="205" text-anchor="middle" class="svg-title">Charges AC</text>
+                <text id="inv-load-val" x="725" y="226" text-anchor="middle" class="svg-mono-ac">Conso : 1,2 kW</text>
+              </g>
+
+              <g id="inv-node-grid" class="svg-node" tabindex="0" role="button" onclick="selectInvNode('grid')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInvNode('grid');}">
+                <rect id="inv-grid-box" x="640" y="266" width="170" height="68" rx="6" class="svg-box"/>
+                <text x="725" y="293" text-anchor="middle" class="svg-title">Compteur &amp; Réseau</text>
+                <text id="inv-grid-val" x="725" y="315" text-anchor="middle" class="svg-mono-dc">Export : +1,8 kW</text>
+              </g>
+
+              <!-- Flèches dynamiques flux -->
+              <g id="inv-arrows"></g>
+              <g id="inv-particles"></g>
+            </svg>
+          </div>
+        </div>
+
+        <aside id="explain-7" class="explain-panel ac">
+          <p class="explain-kicker" id="exp7-kicker">Conversion DC→AC · Slides 118–121</p>
+          <h3 class="explain-title" id="exp7-title">Onduleur &amp; Raccordement bidirectionnel</h3>
+          <p class="explain-body" id="exp7-body">
+            En mode <strong>On-grid</strong>, l’onduleur se synchronise sur la fréquence ($50\,\text{Hz}$) et la phase du réseau, et coupe l’injection en cas de coupure réseau (protection anti-îlotage). En mode <strong>Off-grid</strong>, il génère sa propre référence de tension sinusoïdale.
+          </p>
+          <div class="explain-specs">
+            <div class="explain-spec-row"><span>Puissance charges $P_{\text{ch}}$</span><span class="mono-readout">2000 W</span></div>
+            <div class="explain-spec-row"><span>Dimensionnement (+25 %)</span><span class="mono-readout" style="color:var(--ac-text);">2500 W</span></div>
+            <div class="explain-spec-row"><span>Courant DC ($51{,}2\,\text{V}, \eta=95\,\%$)</span><span class="mono-readout" style="color:var(--dc-text);">41,1 A</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-grid">
+          <div class="formula-box ac">
+            <span class="formula-box-label">Dimensionnement de l’onduleur (Slide 119)</span>
+            $$P_{\text{ond}} = 1{,}25 \times P_{\text{charges}} = 1{,}25 \times 2000 = 2500\,\text{W}$$
+          </div>
+          <div class="formula-box">
+            <span class="formula-box-label">Courant tiré côté batterie (Slide 119)</span>
+            $$I_{DC} = \frac{P_{AC}}{U_{\text{bat}} \times \eta_{\text{ond}}} = \frac{2000}{51{,}2 \times 0{,}95} \approx 41{,}1\,\text{A}$$
+          </div>
+        </div>
+        <details class="proof-box">
+          <summary>Pourquoi la marge de 1,25 et pourquoi $I_{DC}$ est-il si élevé ?</summary>
+          <div class="proof-content">
+            <p style="margin:0;">
+              <strong>1. Marge de 25 % :</strong> Elle évite de faire fonctionner l’onduleur en surcharge thermique permanente et absorbe les légers appels de courant au démarrage des appareils (réfrigérateur, pompe) ainsi que le vieillissement.<br>
+              <strong>2. Courant DC élevé :</strong> À puissance égale ($2000\,\text{W}$), côté AC ($230\,\text{V}$) le courant vaut seulement $\approx 8{,}7\,\text{A}$, tandis que côté DC ($51{,}2\,\text{V}$), en intégrant le rendement $\eta = 0{,}95$ ($P_{DC} = P_{AC}/\eta \approx 2105\,\text{W}$), le courant atteint $41{,}1\,\text{A}$, imposant des câbles DC de forte section et un fusible calibré.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 8 : Tableaux comparatifs -->
+    <section id="sec-tables" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">8. Tableaux comparatifs : Batteries &amp; Types d’onduleurs</h2>
+          <p class="section-intro">Synthèse technique pour choisir la technologie de stockage et l’architecture d’onduleur adaptées au cahier des charges.</p>
+        </div>
+        <span class="section-slide-tag">Slides 115–121</span>
+      </div>
+
+      <div class="card" style="display:grid;gap:var(--space-lg);">
+        <div>
+          <h3 style="margin:0 0 var(--space-sm);font-family:var(--font-headline);color:var(--on-surface);">Comparatif des technologies de batteries solaires</h3>
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Technologie</th>
+                  <th>Tension / cellule</th>
+                  <th>DoD max</th>
+                  <th>Durée de vie (cycles)</th>
+                  <th>Rendement</th>
+                  <th>Maintenance &amp; Points clés</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Plomb-Acide ouvert</strong></td>
+                  <td class="mono-readout">2,0 V</td>
+                  <td class="mono-readout" style="color:var(--warn-text);">50 %</td>
+                  <td class="mono-readout">400 – 800</td>
+                  <td class="mono-readout">75 – 82 %</td>
+                  <td>Appoint d’eau distillée, dégazage H₂ (local ventilé), coût initial faible.</td>
+                </tr>
+                <tr>
+                  <td><strong>AGM / Gel (VRLA)</strong></td>
+                  <td class="mono-readout">2,0 V</td>
+                  <td class="mono-readout" style="color:var(--warn-text);">50 – 60 %</td>
+                  <td class="mono-readout">600 – 1 200</td>
+                  <td class="mono-readout">80 – 85 %</td>
+                  <td>Étanche sans maintenance, sensible aux surtensions et températures élevées.</td>
+                </tr>
+                <tr>
+                  <td><strong>LiFePO₄ (Lithium Fer Phosphate)</strong></td>
+                  <td class="mono-readout">3,2 V</td>
+                  <td class="mono-readout" style="color:var(--dc-text);">80 – 90 %</td>
+                  <td class="mono-readout">3 000 – 6 000+</td>
+                  <td class="mono-readout">95 – 98 %</td>
+                  <td>BMS intégré obligatoire, très grande énergie massique, coût total (LCOE) optimal.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 var(--space-sm);font-family:var(--font-headline);color:var(--on-surface);">Les 4 types d’onduleurs photovoltaïques</h3>
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Type d’onduleur</th>
+                  <th>Architecture &amp; MPPT</th>
+                  <th>Tolérance ombrage</th>
+                  <th>Batterie / Réseau</th>
+                  <th>Usage typique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Onduleur central</strong></td>
+                  <td>Un seul onduleur de forte puissance pour de multiples chaînes en parallèle.</td>
+                  <td>Faible (1 MPPT global ou quelques entrées).</td>
+                  <td>On-grid haute puissance (AC triphasé).</td>
+                  <td>Centrales solaires au sol et grandes toitures industrielles (&gt; 100 kW).</td>
+                </tr>
+                <tr>
+                  <td><strong>Onduleur de chaîne (String)</strong></td>
+                  <td>Panneaux câblés en série par « strings » vers 1 à 3 trackers MPPT.</td>
+                  <td>Moyenne (un panneau ombragé pénalise sa chaîne).</td>
+                  <td>On-grid résidentiel / tertiaire (3 à 100 kW).</td>
+                  <td>Toitures homogènes sans ombrage complexe, excellent rapport coût/rendement.</td>
+                </tr>
+                <tr>
+                  <td><strong>Micro-onduleur</strong></td>
+                  <td>1 micro-onduleur MPPT directement sous 1 (ou 2) module(s).</td>
+                  <td>Maximale (chaque panneau est indépendant).</td>
+                  <td>Bus AC directement en toiture, évolutif.</td>
+                  <td>Toitures résidentielles multi-orientations ou ombrages partiels, sécurité DC basse tension.</td>
+                </tr>
+                <tr>
+                  <td><strong>Onduleur hybride</strong></td>
+                  <td>Combine MPPT PV, chargeur/déchargeur batterie et onduleur bidirectionnel.</td>
+                  <td>Bonne (souvent 2 trackers MPPT).</td>
+                  <td>Gère autoconsommation, batterie et secours (back-up).</td>
+                  <td>Installations résidentielles avec stockage et transition On-grid / Back-up.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 : Évaluation (QCM 8q + Examens Blancs 1 & 2) -->
+    <section id="sec-eval" class="course-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">9. Entraînement &amp; Examens blancs</h2>
+          <p class="section-intro">Le QCM corrige chaque réponse immédiatement. Les Examens blancs 1 et 2 masquent toute correction jusqu’à la soumission finale.</p>
+        </div>
+        <span class="section-slide-tag">Validation des acquis</span>
+      </div>
+
+      <div class="eval-tabs" role="tablist" aria-label="Modes d'évaluation">
+        <button id="tab-qcm" class="btn ac-active" type="button" role="tab" aria-selected="true" onclick="switchEvalTab('qcm')">QCM Entraînement (8 q.)</button>
+        <button id="tab-exam1" class="btn" type="button" role="tab" aria-selected="false" onclick="switchEvalTab('exam1')">Examen Blanc 1 (5 q.)</button>
+        <button id="tab-exam2" class="btn" type="button" role="tab" aria-selected="false" onclick="switchEvalTab('exam2')">Examen Blanc 2 (5 q.)</button>
+      </div>
+
+      <!-- QCM -->
+      <div id="panel-qcm" class="eval-panel is-open">
+        <div class="score-banner">
+          <div>
+            <strong style="color:var(--on-surface);">QCM rapide — Correction immédiate</strong>
+            <div id="qcm-score-txt" class="mono-readout" style="color:var(--ac-text);">Score : 0 / 8 (0 répondue(s))</div>
+          </div>
+          <button id="qcm-reset-btn" class="btn" type="button" onclick="resetQcm(this)">Réinitialiser le QCM</button>
+        </div>
+        <div id="qcm-container" style="display:grid;gap:var(--space-md);"></div>
+      </div>
+
+      <!-- Examen Blanc 1 -->
+      <div id="panel-exam1" class="eval-panel">
+        <div class="score-banner">
+          <div>
+            <strong style="color:var(--on-surface);">Examen Blanc 1 — Conditions d’examen (correction masquée jusqu’à soumission)</strong>
+            <div id="exam1-score-txt" class="mono-readout" style="color:var(--warn-text);">En cours — Répondez aux 5 questions puis soumettez</div>
+          </div>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button id="exam1-submit-btn" class="btn dc-active" type="button" onclick="submitExam(1)">Soumettre l’Examen 1</button>
+            <button id="exam1-reset-btn" class="btn" type="button" onclick="resetExam(1, this)">Réinitialiser</button>
+          </div>
+        </div>
+        <div id="exam1-container" style="display:grid;gap:var(--space-md);"></div>
+      </div>
+
+      <!-- Examen Blanc 2 -->
+      <div id="panel-exam2" class="eval-panel">
+        <div class="score-banner">
+          <div>
+            <strong style="color:var(--on-surface);">Examen Blanc 2 — Synthèse &amp; Calculs (correction masquée jusqu’à soumission)</strong>
+            <div id="exam2-score-txt" class="mono-readout" style="color:var(--warn-text);">En cours — Répondez aux 5 questions puis soumettez</div>
+          </div>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button id="exam2-submit-btn" class="btn dc-active" type="button" onclick="submitExam(2)">Soumettre l’Examen 2</button>
+            <button id="exam2-reset-btn" class="btn" type="button" onclick="resetExam(2, this)">Réinitialiser</button>
+          </div>
+        </div>
+        <div id="exam2-container" style="display:grid;gap:var(--space-md);"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Cours Énergie Renouvelable · EEIA S5 · Chapitre VII : Installation photovoltaïque (Slides 101–121) · Modern Engineering Studio
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // --- État global persistable ---
+    const appState = {
+      theme: `light`,
+      chainNode: `captation`,
+      kitMode: `MPPT`,
+      kitNode: `pv`,
+      g: 1000,
+      t: 25,
+      poPlaying: true,
+      poStep: 0,
+      poCase: 0,
+      boostMode: `PWM`,
+      alpha: 0.5,
+      boostPart: `L`,
+      batTech: `lfp`,
+      batFlow: `idle`,
+      soc: 80,
+      coupling: `series`,
+      invMode: `day`,
+      evalTab: `qcm`,
+      qcmAnswers: {},
+      exam1Answers: {},
+      exam1Submitted: false,
+      exam2Answers: {},
+      exam2Submitted: false
+    };
+
+    // --- Données pédagogiques ---
+    const chainData = {
+      captation: {
+        kicker: `Étape 1 · Slides 101–102`,
+        title: `Captation photovoltaïque (Champ PV)`,
+        body: `Les modules photovoltaïques convertissent directement l’irradiance solaire $G$ ($\\text{W/m}^2$) en courant continu (DC). Leur caractéristique $P(V)$ est fortement non linéaire et dépend de $G$ et de la température $T$.`,
+        specs: [
+          [`Grandeur d’entrée`, `Irradiance G (W/m²)`],
+          [`Grandeur de sortie`, `Courant continu (DC)`],
+          [`Point clé`, `Tension dépend de T, courant de G`]
+        ]
+      },
+      conversion: {
+        kicker: `Étape 2 · Slides 102–103`,
+        title: `Conversion MPPT & Onduleur`,
+        body: `L’étage DC/DC (MPPT) adapte l’impédance pour extraire $P_{\\max}$, tandis que l’onduleur transforme le bus continu en courant alternatif sinusoïdal $230\\,\\text{V} / 50\\,\\text{Hz}$.`,
+        specs: [
+          [`Étage DC/DC`, `Hacheur MPPT (Boost/Buck)`],
+          [`Étage DC/AC`, `Onduleur MLI pur sinus`],
+          [`Rendement global`, `94 % à 98 %`]
+        ]
+      },
+      autoconso: {
+        kicker: `Étape 3a · Slide 104`,
+        title: `Autoconsommation directe`,
+        body: `L’énergie produite est consommée instantanément par les charges AC locales du bâtiment, évitant les pertes de stockage et maximisant la rentabilité.`,
+        specs: [
+          [`Priorité flux`, `1ère destination de l’énergie`],
+          [`Nature`, `Alternatif 230 V / 50 Hz`],
+          [`Gain`, `0 % pertes batterie`]
+        ]
+      },
+      stockage: {
+        kicker: `Étape 3b · Slide 104`,
+        title: `Stockage sur batterie (DC)`,
+        body: `Le surplus diurne recharge le parc batteries via le régulateur ou l’onduleur hybride pour restituer l’énergie durant la nuit ou les passages nuageux.`,
+        specs: [
+          [`Technologies`, `LiFePO₄ (90 % DoD) / Plomb (50 %)`],
+          [`Bus courant`, `Continu (12 / 24 / 48 V)`],
+          [`Protection`, `BMS & régulateur de charge`]
+        ]
+      },
+      reseau: {
+        kicker: `Étape 3c · Slide 104`,
+        title: `Réseau public (Compteur bidirectionnel)`,
+        body: `Lorsque production et batterie sont saturées, le surplus est injecté sur le réseau. En cas de déficit nocturne, le réseau complète l’alimentation.`,
+        specs: [
+          [`Comptage`, `Bidirectionnel (Injection / Soutirage)`],
+          [`Sécurité`, `Découplage anti-îlotage obligatoire`],
+          [`Synchronisation`, `50 Hz calé sur réseau`]
+        ]
+      }
+    };
+
+    const kitData = {
+      pv: {
+        kicker: `Élément 1/4 · Slide 105`,
+        title: `1. Panneau photovoltaïque`,
+        body: `Générateur DC élémentaire. Un panneau « 24 V » de $300\\,\\text{W}_c$ atteint sa puissance crête autour de $V_{mp} \\approx 36\\,\\text{V}$ et $I_{mp} \\approx 8{,}33\\,\\text{A}$.`,
+        specs: [
+          [`Type d’énergie`, `DC variable selon G et T`],
+          [`Tension V_mp`, `36,0 V (exemple 300 Wc)`],
+          [`Rôle`, `Convertir les photons en électricité`]
+        ]
+      },
+      reg: {
+        kicker: `Élément 2/4 · Slides 106–107`,
+        title: `2. Régulateur de charge (PWM vs MPPT)`,
+        body: `Le régulateur PWM agit comme un interrupteur qui force $V_{pv} \\approx U_{\\text{bat}}$ (grosse perte de tension). Le MPPT utilise un hacheur DC/DC pour maintenir le panneau à $V_{mp}$ tout en convertissant l’excès de tension en courant.`,
+        specs: [
+          [`PWM`, `Simple interrupteur, Vpv ≈ Ubat`],
+          [`MPPT`, `Convertisseur DC/DC + suivi P_max`],
+          [`Gain MPPT`, `+15 % à +30 % d’énergie`]
+        ]
+      },
+      bat: {
+        kicker: `Élément 3/4 · Slide 107`,
+        title: `3. Batterie solaire`,
+        body: `Assure le tampon énergétique entre la production intermittente du soleil et les besoins continus ou nocturnes de l’utilisateur.`,
+        specs: [
+          [`Paramètres clés`, `Tension U (V), Capacité C (Ah), DoD`],
+          [`Rôle`, `Stocker et stabiliser le bus DC`],
+          [`Contrainte`, `Respecter DoD_max pour durer`]
+        ]
+      },
+      inv: {
+        kicker: `Élément 4/4 · Slide 108`,
+        title: `4. Onduleur DC → AC`,
+        body: `Convertit la basse tension continue de la batterie ($12/24/48\\,\\text{V}$) en tension alternative $230\\,\\text{V} / 50\\,\\text{Hz}$ compatible avec les appareils domestiques.`,
+        specs: [
+          [`Entrée`, `Bus DC batterie`],
+          [`Sortie`, `AC 230 V / 50 Hz pur sinus`],
+          [`Marge`, `P_ond = 1,25 × P_charges`]
+        ]
+      }
+    };
+
+    const boostPartData = {
+      pv: [`Source PV ($V = 18\\,\\text{V}$)`, `Fournit la puissance d’entrée $P = V \\cdot I$. Pour travailler au MPP, son courant $I$ doit s’ajuster via le rapport cyclique $\\alpha$.`],
+      L: [`Inductance $L$ (Stockage magnétique)`, `Lorsque $K$ est fermé (ON), $L$ accumule de l’énergie sous $V$. À l’ouverture de $K$ (OFF), $L$ restitue son énergie en série avec $V$, élevant la tension $V_o > V$.`],
+      K: [`Interrupteur commandé $K$ (MOSFET)`, `Piloté par le signal PWM à haute fréquence ($10$–$100\\,\\text{kHz}$) avec rapport cyclique $\\alpha = t_{\\text{ON}}/T_s$. Fermé en ON, ouvert en OFF.`],
+      D: [`Diode de roue libre / blocage $D$`, `Bloquée pendant ON (empêche $C_o$ de se décharger dans $K$ !), passante pendant OFF pour transférer l’énergie de $V + L$ vers la sortie.`],
+      Co: [`Condensateur de filtrage $C_o$`, `Maintient la tension de sortie $V_o$ quasi constante en alimentant $R$ pendant la phase ON et en se rechargeant pendant la phase OFF.`],
+      R: [`Charge équivalente $R = 20\\,\\Omega$`, `Consomme $P_o = V_o^2 / R$. Grâce au hacheur, le panneau ne voit pas $R$ directement, mais $R_{\\text{in}} = R(1-\\alpha)^2$.`]
+    };
+
+    const qcmQuestions = [
+      {
+        q: `Dans une chaîne photovoltaïque, quelle grandeur électrique délivre directement un module PV ?`,
+        opts: [`Courant alternatif 50 Hz`, `Courant continu (DC)`, `Courant triphasé 400 V`, `Impulsions haute fréquence`],
+        ans: 1,
+        exp: `Un module PV convertit le rayonnement solaire en courant continu (DC). L’onduleur assure ensuite le passage DC → AC.`
+      },
+      {
+        q: `Pourquoi un régulateur MPPT est-il nettement plus performant qu’un régulateur PWM sur un panneau 36 V relié à une batterie 12 V ?`,
+        opts: [`Il double la tension de la batterie`, `Il supprime le besoin d’onduleur`, `Il découple V_pv de U_bat via un DC/DC et extrait P_max`, `Il refroidit les cellules par effet Peltier`],
+        ans: 2,
+        exp: `Le PWM force V_pv ≈ U_bat (~13 V), perdant l’essentiel de la puissance. Le MPPT laisse le panneau à V_mp = 36 V et convertit l’excès de tension en courant.`
+      },
+      {
+        q: `Comment évolue la caractéristique P(V) d’un panneau PV lorsque la température cellule augmente fortement ?`,
+        opts: [`V_mp et P_max diminuent`, `V_mp augmente fortement`, `I_sc chute à zéro`, `P_max reste strictement constant`],
+        ans: 0,
+        exp: `La hausse de température réduit la tension à vide V_oc et la tension optimale V_mp (environ -0,35 %/°C), faisant chuter P_max.`
+      },
+      {
+        q: `Dans l’algorithme P&O, si ΔP > 0 et ΔV < 0, quelle action faut-il entreprendre ?`,
+        opts: [`Augmenter la tension V`, `Continuer à diminuer la tension V`, `Ouvrir définitivement le circuit`, `Passer en mode PWM fixe`],
+        ans: 1,
+        exp: `Puisque ΔP > 0, la perturbation précédente était dans le bon sens : comme ΔV < 0 (on a baissé V), on continue à diminuer V.`
+      },
+      {
+        q: `Pour un hacheur Boost idéal alimentant une charge R = 20 Ω avec α = 0,5, quelle est l’impédance d’entrée R_in vue par le panneau ?`,
+        opts: [`20 Ω`, `10 Ω`, `5 Ω`, `80 Ω`],
+        ans: 2,
+        exp: `R_in = R(1 − α)² = 20 × (1 − 0,5)² = 20 × 0,25 = 5 Ω.`
+      },
+      {
+        q: `Une batterie LiFePO₄ (51,2 V · 130 Ah) a une DoD_max de 90 %. Quelle est son énergie utilisable ?`,
+        opts: [`6,66 kWh`, `5,99 kWh`, `3,33 kWh`, `7,40 kWh`],
+        ans: 1,
+        exp: `E_nom = 51,2 × 130 = 6656 Wh ≈ 6,66 kWh. E_utilisable = 6,66 × 0,90 ≈ 5,99 kWh.`
+      },
+      {
+        q: `En couplant 4 batteries identiques (12 V · 100 Ah) en parallèle (4P), qu’obtient-on ?`,
+        opts: [`48 V · 100 Ah`, `24 V · 200 Ah`, `12 V · 400 Ah`, `48 V · 400 Ah`],
+        ans: 2,
+        exp: `En parallèle, la tension reste identique (12 V) et les capacités s’additionnent (4 × 100 = 400 Ah).`
+      },
+      {
+        q: `Quel type d’onduleur isole chaque panneau (ou paire) avec son propre MPPT pour minimiser l’impact d’un ombrage partiel ?`,
+        opts: [`L’onduleur central`, `Le micro-onduleur`, `Le régulateur PWM`, `Le transformateur d’isolement`],
+        ans: 1,
+        exp: `Le micro-onduleur effectue le MPPT et l’inversion DC→AC au niveau de chaque module, rendant les panneaux indépendants face à l’ombrage.`
+      }
+    ];
+
+    const exam1Questions = [
+      {
+        type: `qcm`,
+        q: `Dans l’exemple P&O de la slide 113, à k−1 : (18 V ; 4 A) et à k : (19 V ; 3,9 A). Quelle décision prend le MPPT ?`,
+        opts: [`Diminuer V car I a baissé`, `Augmenter V car ΔP = +2,1 W > 0 et ΔV = +1 V > 0`, `Rester immobile car ΔV = +1 V`, `Couper l’interrupteur K définitivement`],
+        ans: 1,
+        exp: `P(k−1) = 72 W, P(k) = 74,1 W ⇒ ΔP = +2,1 W > 0 avec ΔV = +1 V > 0 ⇒ continuer d’augmenter V.`
+      },
+      {
+        type: `tf`,
+        q: `Vrai ou Faux : Pendant la phase ON (interrupteur K fermé) d’un hacheur Boost, la diode D est passante et le panneau alimente directement la charge R.`,
+        opts: [`Vrai`, `Faux`],
+        ans: 1,
+        exp: `Faux ! Pendant ON, K court-circuite la sortie de la bobine L vers la masse : la diode D est bloquée (polarisée en inverse par V_o > 0) et c’est le condensateur C_o qui alimente seul la charge R.`
+      },
+      {
+        type: `calc`,
+        q: `Calcul : Un hacheur Boost reçoit V = 24 V en entrée avec un rapport cyclique α = 0,4. Calculez la tension de sortie idéale V_o (en V).`,
+        ans: 40,
+        tol: 0.5,
+        unit: `V`,
+        exp: `V_o = V / (1 − α) = 24 / (1 − 0,4) = 24 / 0,6 = 40 V.`
+      },
+      {
+        type: `qcm`,
+        q: `Pourquoi dimensionne-t-on un onduleur avec P_ond = 1,25 × P_charges ?`,
+        opts: [`Pour doubler la fréquence à 100 Hz`, `Pour absorber les appels de courant de démarrage et éviter la saturation thermique`, `Pour réduire la DoD de la batterie`, `Pour contourner le compteur bidirectionnel`],
+        ans: 1,
+        exp: `La marge de 25 % garantit la tenue aux appels de courant transitoires des charges et préserve la durée de vie de l’onduleur.`
+      },
+      {
+        type: `tf`,
+        q: `Vrai ou Faux : Un onduleur raccordé au réseau (On-grid) continue d’injecter sur la ligne publique lors d’une coupure du distributeur pour dépanner le quartier.`,
+        opts: [`Vrai`, `Faux`],
+        ans: 1,
+        exp: `Faux ! La protection anti-îlotage impose un arrêt immédiat de l’injection en cas de perte réseau pour protéger les techniciens.`
+      }
+    ];
+
+    const exam2Questions = [
+      {
+        type: `calc`,
+        q: `Calcul : Des charges AC totalisent P_charges = 3200 W. Quelle puissance minimale d’onduleur P_ond (en W) faut-il choisir avec la règle P_ond = 1,25 × P_charges ?`,
+        ans: 4000,
+        tol: 10,
+        unit: `W`,
+        exp: `P_ond = 1,25 × 3200 = 4000 W.`
+      },
+      {
+        type: `calc`,
+        q: `Calcul : Un onduleur (η = 0,95) alimente P_AC = 2000 W à partir d’une batterie U_bat = 51,2 V. Calculez le courant continu I_DC (en A, arrondi à 0,1 A).`,
+        ans: 41.1,
+        tol: 0.4,
+        unit: `A`,
+        exp: `I_DC = P_AC / (U_bat × η_ond) = 2000 / (51,2 × 0,95) = 2000 / 48,64 ≈ 41,1 A.`
+      },
+      {
+        type: `qcm`,
+        q: `Quelle quantité d’énergie utilisable offre un parc de 2 batteries Plomb-Acide (12 V · 200 Ah chacune) limitées à DoD_max = 50 % ?`,
+        opts: [`4,80 kWh`, `2,40 kWh`, `1,20 kWh`, `5,99 kWh`],
+        ans: 1,
+        exp: `E_nom totale = 2 × (12 × 200) = 4800 Wh = 4,80 kWh. Avec DoD_max = 50 %, E_utilisable = 4,80 × 0,50 = 2,40 kWh.`
+      },
+      {
+        type: `tf`,
+        q: `Vrai ou Faux : Quelle que soit la topologie choisie (4S, 4P ou 2S2P) pour 4 batteries identiques, l’énergie totale nominale stockée reste identique.`,
+        opts: [`Vrai`, `Faux`],
+        ans: 0,
+        exp: `Vrai ! 48 V × 100 Ah = 12 V × 400 Ah = 24 V × 200 Ah = 4800 Wh (4,80 kWh).`
+      },
+      {
+        type: `qcm`,
+        q: `Lors d’une nuit sans soleil sur une installation On-grid hybride avec batterie chargée puis épuisée, comment circule l’énergie ?`,
+        opts: [`Le panneau injecte vers le réseau`, `La batterie fournit d’abord les charges jusqu’à DoD_max, puis le compteur bidirectionnel soutire le déficit du réseau`, `L’onduleur fonctionne en PWM vers la batterie`, `Les charges renvoient du courant DC vers le PV`],
+        ans: 1,
+        exp: `La nuit, PV = 0 : la batterie couvre les charges tant que SoC > 1 − DoD_max, puis le réseau public complète via le compteur bidirectionnel (mode soutirage).`
+      }
+    ];
+
+    // --- Utilitaires DOM & Persistence ---
+    function renderLatexIn(el) {
+      if (typeof renderMathInElement === `function` && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) { /* ignore sandbox limits */ }
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute(`data-theme`, theme === `dark` ? `dark` : `light`);
+      const lbl = document.getElementById(`theme-label`);
+      if (lbl) lbl.textContent = theme === `dark` ? `Mode Jour` : `Mode Nuit`;
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveAppState();
+    }
+
+    // --- 1. Chaîne PV ---
+    function selectChainNode(id) {
+      appState.chainNode = id;
+      [`captation`, `conversion`, `autoconso`, `stockage`, `reseau`].forEach(k => {
+        const node = document.getElementById(`chain-node-${k}`);
+        const btn = document.getElementById(`chain-btn-${k}`);
+        if (node) node.classList.toggle(`is-selected`, k === id);
+        if (btn) btn.className = `btn` + (k === id ? (k === `autoconso` || k === `reseau` ? ` ac-active` : ` dc-active`) : ``);
+      });
+      const d = chainData[id];
+      if (!d) return;
+      const kicker = document.getElementById(`exp1-kicker`);
+      const title = document.getElementById(`exp1-title`);
+      const body = document.getElementById(`exp1-body`);
+      const specs = document.getElementById(`exp1-specs`);
+      const panel = document.getElementById(`explain-1`);
+      if (panel) panel.className = `explain-panel` + (id === `autoconso` || id === `reseau` ? ` ac` : ``);
+      if (kicker) kicker.textContent = d.kicker;
+      if (title) title.textContent = d.title;
+      if (body) body.innerHTML = d.body;
+      if (specs) {
+        specs.innerHTML = d.specs.map(r => `<div class="explain-spec-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join(``);
+      }
+      renderLatexIn(panel);
+    }
+
+    // --- 2. Kit Solaire ---
+    function setKitRegMode(mode) {
+      appState.kitMode = mode;
+      const isMppt = mode === `MPPT`;
+      const btnM = document.getElementById(`kit-mode-mppt`);
+      const btnP = document.getElementById(`kit-mode-pwm`);
+      if (btnM) btnM.className = `btn` + (isMppt ? ` dc-active` : ``);
+      if (btnP) btnP.className = `btn` + (!isMppt ? ` warn-active` : ``);
+
+      const sum = document.getElementById(`kit-power-summary`);
+      const vpv = document.getElementById(`kit-svg-vpv`);
+      const ppv = document.getElementById(`kit-svg-ppv`);
+      const rtype = document.getElementById(`kit-svg-regtype`);
+      const rdesc = document.getElementById(`kit-svg-regdesc`);
+      const reta = document.getElementById(`kit-svg-regeta`);
+      const ibat = document.getElementById(`kit-svg-ibat`);
+
+      if (isMppt) {
+        if (sum) sum.textContent = `MPPT : Panneau 36 V · 8,33 A → 300 W captés`;
+        if (vpv) vpv.textContent = `Vpv = 36,0 V (MPP)`;
+        if (ppv) ppv.textContent = `P = 300 W`;
+        if (rtype) rtype.textContent = `MPPT (DC/DC)`;
+        if (rdesc) rdesc.textContent = `Découple Vpv et Ubat`;
+        if (reta) reta.textContent = `Rendement ~98 %`;
+        if (ibat) ibat.textContent = `Icharge = 24,5 A`;
+      } else {
+        if (sum) sum.textContent = `PWM : Vpv tiré à 13,5 V · 8,8 A → 119 W captés (−60 %)`;
+        if (vpv) vpv.textContent = `Vpv = 13,5 V (forcé)`;
+        if (ppv) ppv.textContent = `P = 119 W`;
+        if (rtype) rtype.textContent = `PWM (Interrupteur)`;
+        if (rdesc) rdesc.textContent = `Impose Vpv ≈ Ubat`;
+        if (reta) reta.textContent = `Excès de tension perdu`;
+        if (ibat) ibat.textContent = `Icharge = 8,8 A`;
+      }
+    }
+
+    function selectKitNode(id) {
+      appState.kitNode = id;
+      [`pv`, `reg`, `bat`, `inv`].forEach(k => {
+        const el = document.getElementById(`kit-node-${k}`);
+        if (el) el.classList.toggle(`is-selected`, k === id);
+      });
+      const d = kitData[id];
+      if (!d) return;
+      const panel = document.getElementById(`explain-2`);
+      if (panel) panel.className = `explain-panel` + (id === `inv` ? ` ac` : ``);
+      const kicker = document.getElementById(`exp2-kicker`);
+      const title = document.getElementById(`exp2-title`);
+      const body = document.getElementById(`exp2-body`);
+      const specs = document.getElementById(`exp2-specs`);
+      if (kicker) kicker.textContent = d.kicker;
+      if (title) title.textContent = d.title;
+      if (body) body.innerHTML = d.body;
+      if (specs) {
+        specs.innerHTML = d.specs.map(r => `<div class="explain-spec-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join(``);
+      }
+      renderLatexIn(panel);
+    }
+
+    // --- 3. Courbes P-V & Organigramme P&O ---
+    function pvCurrent(V, G, T) {
+      const Voc = 43.2 * (1 - 0.0033 * (T - 25)) * (1 + 0.025 * Math.log(Math.max(G, 100) / 1000));
+      const Isc = 9.0 * (G / 1000) * (1 + 0.0005 * (T - 25));
+      if (V >= Voc || V < 0) return { I: 0, P: 0, Voc };
+      const k = 11.5;
+      const I = Math.max(0, Isc * (1 - Math.exp(k * (V / Voc - 1))));
+      return { I, P: V * I, Voc };
+    }
+
+    function computePVCurves() {
+      const G = appState.g;
+      const T = appState.t;
+      const xMin = 55, xMax = 455, yMaxPx = 290, yMinPx = 30;
+      const vScale = (xMax - xMin) / 45;
+      const pScale = (yMaxPx - yMinPx) / 350;
+      const iScale = (yMaxPx - yMinPx) / 12;
+
+      let pPath = ``, iPath = ``, stcPath = ``;
+      let best = { V: 0, I: 0, P: 0 };
+
+      for (let i = 0; i <= 90; i++) {
+        const V = (i / 90) * 45;
+        const { I, P } = pvCurrent(V, G, T);
+        const stc = pvCurrent(V, 1000, 25);
+        const x = (xMin + V * vScale).toFixed(1);
+        const yP = (yMaxPx - Math.min(P, 350) * pScale).toFixed(1);
+        const yI = (yMaxPx - Math.min(I, 12) * iScale).toFixed(1);
+        const yS = (yMaxPx - Math.min(stc.P, 350) * pScale).toFixed(1);
+        pPath += (i === 0 ? `M` : `L`) + `${x},${yP} `;
+        iPath += (i === 0 ? `M` : `L`) + `${x},${yI} `;
+        stcPath += (i === 0 ? `M` : `L`) + `${x},${yS} `;
+        if (P > best.P) best = { V, I, P };
+      }
+
+      const pEl = document.getElementById(`pv-active-curve`);
+      const iEl = document.getElementById(`pv-iv-curve`);
+      const sEl = document.getElementById(`pv-stc-curve`);
+      if (pEl) pEl.setAttribute(`d`, pPath);
+      if (iEl) iEl.setAttribute(`d`, iPath);
+      if (sEl) sEl.setAttribute(`d`, stcPath);
+
+      const mppX = xMin + best.V * vScale;
+      const mppY = yMaxPx - best.P * pScale;
+      const vx = document.getElementById(`mpp-vx`);
+      const hy = document.getElementById(`mpp-hy`);
+      const dot = document.getElementById(`mpp-dot`);
+      const lbl = document.getElementById(`mpp-label`);
+      if (vx) { vx.setAttribute(`x1`, mppX.toFixed(1)); vx.setAttribute(`x2`, mppX.toFixed(1)); }
+      if (hy) { hy.setAttribute(`y1`, mppY.toFixed(1)); hy.setAttribute(`y2`, mppY.toFixed(1)); }
+      if (dot) { dot.setAttribute(`cx`, mppX.toFixed(1)); dot.setAttribute(`cy`, mppY.toFixed(1)); }
+      if (lbl) {
+        lbl.setAttribute(`x`, Math.min(mppX - 10, 310).toFixed(1));
+        lbl.setAttribute(`y`, Math.max(mppY - 12, 46).toFixed(1));
+        lbl.textContent = `MPP: ${best.V.toFixed(1)} V · ${best.P.toFixed(0)} W`;
+      }
+
+      const sv = document.getElementById(`spec3-vmp`);
+      const si = document.getElementById(`spec3-imp`);
+      const sp = document.getElementById(`spec3-pmax`);
+      if (sv) sv.textContent = `${best.V.toFixed(1)} V`;
+      if (si) si.textContent = `${best.I.toFixed(2)} A`;
+      if (sp) sp.textContent = `${best.P.toFixed(1)} W`;
+      appState._bestMPP = best;
+    }
+
+    function updatePVFromSliders() {
+      const sg = document.getElementById(`slider-g`);
+      const st = document.getElementById(`slider-t`);
+      if (sg) appState.g = Number(sg.value);
+      if (st) appState.t = Number(st.value);
+      const vg = document.getElementById(`val-g`);
+      const vt = document.getElementById(`val-t`);
+      if (vg) vg.textContent = `${appState.g} W/m²`;
+      if (vt) vt.textContent = `${appState.t} °C`;
+      computePVCurves();
+    }
+
+    function selectPOStep(stepIdx) {
+      appState.poStep = stepIdx;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`po-step-${i}`);
+        if (el) el.classList.toggle(`is-selected`, i === stepIdx);
+      }
+    }
+
+    function togglePOAnim() {
+      appState.poPlaying = !appState.poPlaying;
+      const btn = document.getElementById(`po-play-btn`);
+      const lbl = document.getElementById(`po-play-lbl`);
+      if (btn) btn.className = `btn` + (appState.poPlaying ? ` dc-active` : ``);
+      if (lbl) lbl.textContent = appState.poPlaying ? `P&O Auto` : `Pause`;
+    }
+
+    function selectPOCase(idx) {
+      appState.poCase = idx;
+      for (let i = 0; i < 4; i++) {
+        const r = document.getElementById(`po-case-${i}`);
+        if (r) r.classList.toggle(`is-row-active`, i === idx);
+      }
+      const msgs = [
+        `ΔP > 0, ΔV > 0 → Monter V (à gauche du MPP)`,
+        `ΔP < 0, ΔV > 0 → Baisser V (dépassé à droite)`,
+        `ΔP > 0, ΔV < 0 → Baisser V (à droite du MPP)`,
+        `ΔP < 0, ΔV < 0 → Monter V (dépassé à gauche)`
+      ];
+      const dec = document.getElementById(`po-live-decision`);
+      if (dec) dec.textContent = msgs[idx];
+      selectPOStep(2);
+    }
+
+    // --- 4. Hacheur Boost DC/DC ---
+    function updateBoostCalcs() {
+      const a = appState.alpha;
+      const V = 18.0;
+      const R = 20.0;
+      const Vo = V / (1 - a);
+      const Io = Vo / R;
+      const Iin = Io / (1 - a);
+      const Rin = R * (1 - a) * (1 - a);
+
+      const eVo = document.getElementById(`calc-boost-vo`);
+      const eIo = document.getElementById(`calc-boost-io`);
+      const eIin = document.getElementById(`calc-boost-iin`);
+      const eRin = document.getElementById(`calc-boost-rin`);
+      const sVo = document.getElementById(`boost-svg-vo`);
+      const sIo = document.getElementById(`boost-svg-io`);
+      const pwmLbl = document.getElementById(`boost-pwm-label`);
+
+      if (eVo) eVo.textContent = `${Vo.toFixed(1)} V`;
+      if (eIo) eIo.textContent = `${Io.toFixed(2)} A`;
+      if (eIin) eIin.textContent = `${Iin.toFixed(2)} A`;
+      if (eRin) eRin.textContent = `${Rin.toFixed(2)} Ω`;
+      if (sVo) sVo.textContent = `Vo = ${Vo.toFixed(1)} V`;
+      if (sIo) sIo.textContent = `Io = ${Io.toFixed(2)} A`;
+      if (pwmLbl) pwmLbl.textContent = `α = ${a.toFixed(2)} · 3 périodes`;
+
+      // Construire le chronogramme PWM + i_L (x: 55..785 -> 3 périodes)
+      const x0 = 55, wPeriod = (785 - 55) / 3;
+      let pwmD = ``, ilD = ``;
+      for (let p = 0; p < 3; p++) {
+        const xs = x0 + p * wPeriod;
+        const xOn = xs + a * wPeriod;
+        const xEnd = xs + wPeriod;
+        pwmD += (p === 0 ? `M` : `L`) + `${xs.toFixed(1)},294 L${xs.toFixed(1)},262 L${xOn.toFixed(1)},262 L${xOn.toFixed(1)},294 L${xEnd.toFixed(1)},294 `;
+        ilD += (p === 0 ? `M` : `L`) + `${xs.toFixed(1)},328 L${xOn.toFixed(1)},306 L${xEnd.toFixed(1)},328 `;
+      }
+      const pW = document.getElementById(`boost-pwm-wave`);
+      const iW = document.getElementById(`boost-il-wave`);
+      if (pW) pW.setAttribute(`d`, pwmD);
+      if (iW) iW.setAttribute(`d`, ilD);
+    }
+
+    function updateAlpha(val) {
+      appState.alpha = Number(val);
+      const lbl = document.getElementById(`val-alpha`);
+      if (lbl) lbl.textContent = appState.alpha.toFixed(2).replace(`.`, `,`);
+      updateBoostCalcs();
+    }
+
+    function setBoostMode(mode) {
+      appState.boostMode = mode;
+      const bOn = document.getElementById(`boost-btn-on`);
+      const bOff = document.getElementById(`boost-btn-off`);
+      const bPwm = document.getElementById(`boost-btn-pwm`);
+      if (bOn) bOn.className = `btn` + (mode === `ON` ? ` dc-active` : ``);
+      if (bOff) bOff.className = `btn` + (mode === `OFF` ? ` ac-active` : ``);
+      if (bPwm) bPwm.className = `btn` + (mode === `PWM` ? ` dc-active` : ``);
+      const badge = document.getElementById(`boost-live-badge`);
+      if (badge) {
+        badge.textContent = mode === `ON` ? `État : K FERMÉ (ON)` : (mode === `OFF` ? `État : K OUVERT (OFF)` : `État : Auto PWM (α)`);
+      }
+    }
+
+    function selectBoostPart(part) {
+      appState.boostPart = part;
+      [`pv`, `L`, `K`, `D`, `Co`, `R`].forEach(k => {
+        const el = document.getElementById(`boost-node-${k}`);
+        if (el) el.classList.toggle(`is-selected`, k === part);
+      });
+      const info = boostPartData[part];
+      if (!info) return;
+      const t = document.getElementById(`exp4-title`);
+      const b = document.getElementById(`exp4-body`);
+      if (t) t.innerHTML = info[0];
+      if (b) b.innerHTML = info[1];
+      renderLatexIn(document.getElementById(`explain-4`));
+    }
+
+    function applyBoostVisualPhase(isOn) {
+      const arm = document.getElementById(`boost-switch-arm`);
+      const kTxt = document.getElementById(`boost-K-state`);
+      const dPoly = document.getElementById(`boost-diode-poly`);
+      const dBar = document.getElementById(`boost-diode-bar`);
+      const dTxt = document.getElementById(`boost-D-state`);
+      const lTxt = document.getElementById(`boost-L-state`);
+      const coTxt = document.getElementById(`boost-Co-state`);
+
+      if (isOn) {
+        if (arm) { arm.setAttribute(`x2`, `340`); arm.setAttribute(`y2`, `122`); arm.style.stroke = `var(--dc)`; }
+        if (kTxt) { kTxt.textContent = `FERMÉ`; kTxt.setAttribute(`class`, `svg-mono-dc`); }
+        if (dPoly) { dPoly.style.fill = `var(--warn-soft)`; dPoly.style.stroke = `var(--warn)`; }
+        if (dBar) dBar.style.stroke = `var(--warn)`;
+        if (dTxt) { dTxt.textContent = `BLOQUÉE`; dTxt.setAttribute(`class`, `svg-mono-warn`); }
+        if (lTxt) lTxt.textContent = `Charge L (ON)`;
+        if (coTxt) coTxt.textContent = `Co → R seul`;
+      } else {
+        if (arm) { arm.setAttribute(`x2`, `362`); arm.setAttribute(`y2`, `132`); arm.style.stroke = `var(--warn)`; }
+        if (kTxt) { kTxt.textContent = `OUVERT`; kTxt.setAttribute(`class`, `svg-mono-warn`); }
+        if (dPoly) { dPoly.style.fill = `var(--dc-soft)`; dPoly.style.stroke = `var(--dc)`; }
+        if (dBar) dBar.style.stroke = `var(--dc)`;
+        if (dTxt) { dTxt.textContent = `PASSANTE`; dTxt.setAttribute(`class`, `svg-mono-dc`); }
+        if (lTxt) lTxt.textContent = `Restitue L (OFF)`;
+        if (coTxt) coTxt.textContent = `Recharge Co + R`;
+      }
+    }
+
+    // --- 5. Batterie & Jauge DoD ---
+    function updateBatteryUI() {
+      const isLfp = appState.batTech === `lfp`;
+      const enom = isLfp ? 6.656 : 2.400;
+      const dodMax = isLfp ? 90 : 50;
+      const eUse = enom * (dodMax / 100);
+      const soc = Math.round(appState.soc);
+      const dod = 100 - soc;
+      const eCur = enom * (soc / 100);
+      const overDoD = dod > dodMax;
+
+      const sVal = document.getElementById(`val-soc`);
+      if (sVal) sVal.textContent = `${soc} % (DoD ${dod} %)`;
+
+      const fill = document.getElementById(`bat-fill-rect`);
+      const resZone = document.getElementById(`bat-reserve-zone`);
+      const mTxt = document.getElementById(`bat-svg-model`);
+      const nTxt = document.getElementById(`bat-svg-nom`);
+      const uTxt = document.getElementById(`bat-svg-usable`);
+      const gArc = document.getElementById(`bat-gauge-arc`);
+      const gSoc = document.getElementById(`bat-gauge-soc`);
+      const gDod = document.getElementById(`bat-gauge-dod`);
+      const gKwh = document.getElementById(`bat-gauge-kwh`);
+      const gWarn = document.getElementById(`bat-gauge-warn`);
+
+      if (fill) {
+        fill.setAttribute(`width`, ((soc / 100) * 334).toFixed(1));
+        fill.style.fill = overDoD ? `var(--warn)` : `var(--dc)`;
+      }
+      if (resZone) resZone.setAttribute(`width`, (((100 - dodMax) / 100) * 334).toFixed(1));
+      if (mTxt) mTxt.textContent = isLfp ? `Discover AES 42-48-6650 (LiFePO₄)` : `Batterie Plomb-Acide Stationnaire`;
+      if (nTxt) nTxt.textContent = isLfp ? `51,2 V · 130 Ah → E_nom = 6,66 kWh` : `12,0 V · 200 Ah → E_nom = 2,40 kWh`;
+      if (uTxt) uTxt.textContent = `DoD_max = ${dodMax} % → E_utilisable = ${eUse.toFixed(2).replace(`.`, `,`)} kWh`;
+
+      const totalLen = 345;
+      if (gArc) {
+        gArc.setAttribute(`stroke-dashoffset`, (totalLen * (1 - soc / 100)).toFixed(1));
+        gArc.style.stroke = overDoD ? `var(--warn)` : `var(--dc)`;
+      }
+      if (gSoc) gSoc.textContent = `${soc} % SoC`;
+      if (gDod) {
+        gDod.textContent = `DoD actuelle : ${dod} %`;
+        gDod.setAttribute(`class`, overDoD ? `svg-mono-warn` : `svg-mono-dc`);
+      }
+      if (gKwh) gKwh.textContent = `Énergie stockée : ${eCur.toFixed(2).replace(`.`, `,`)} kWh`;
+      if (gWarn) gWarn.textContent = overDoD ? `Alerte : DoD > ${dodMax} % !` : ``;
+
+      const se = document.getElementById(`spec5-enom`);
+      const sd = document.getElementById(`spec5-dodmax`);
+      const su = document.getElementById(`spec5-euse`);
+      const sc = document.getElementById(`spec5-ecur`);
+      if (se) se.textContent = isLfp ? `6,66 kWh (6656 Wh)` : `2,40 kWh (2400 Wh)`;
+      if (sd) sd.textContent = `${dodMax} %`;
+      if (su) su.textContent = `${eUse.toFixed(2).replace(`.`, `,`)} kWh`;
+      if (sc) sc.textContent = `${eCur.toFixed(2).replace(`.`, `,`)} kWh`;
+    }
+
+    function setBatTech(tech) {
+      appState.batTech = tech;
+      const bL = document.getElementById(`bat-tech-lfp`);
+      const bP = document.getElementById(`bat-tech-pb`);
+      if (bL) bL.className = `btn` + (tech === `lfp` ? ` dc-active` : ``);
+      if (bP) bP.className = `btn` + (tech === `pb` ? ` warn-active` : ``);
+      const t = document.getElementById(`exp5-title`);
+      const b = document.getElementById(`exp5-body`);
+      if (tech === `lfp`) {
+        if (t) t.textContent = `Discover AES 42-48-6650 (51,2 V · 130 Ah)`;
+        if (b) b.innerHTML = `Une batterie LiFePO₄ supporte une profondeur de décharge jusqu’à $\\text{DoD}_{\\max} = 90\\,\\%$ sans dégradation prématurée, offrant 3 000 à 6 000 cycles contre 500–800 pour du plomb-acide limité à 50 % de DoD.`;
+      } else {
+        if (t) t.textContent = `Batterie Plomb-Acide (12 V · 200 Ah)`;
+        if (b) b.innerHTML = `Technologie économique à l’achat ($2400\\,\\text{Wh}$ nominaux), mais limitée à $\\text{DoD}_{\\max} = 50\\,\\%$ ($1{,}20\\,\\text{kWh}$ utiles) sous peine de sulfatation rapide des plaques.`;
+      }
+      renderLatexIn(document.getElementById(`explain-5`));
+      updateBatteryUI();
+    }
+
+    function setBatFlow(flow) {
+      appState.batFlow = flow;
+      const bc = document.getElementById(`bat-act-chg`);
+      const bd = document.getElementById(`bat-act-dis`);
+      const bi = document.getElementById(`bat-act-idle`);
+      if (bc) bc.className = `btn` + (flow === `charge` ? ` dc-active` : ``);
+      if (bd) bd.className = `btn` + (flow === `discharge` ? ` warn-active` : ``);
+      if (bi) bi.className = `btn` + (flow === `idle` ? ` is-active` : ``);
+      const ft = document.getElementById(`bat-svg-flow-txt`);
+      if (ft) {
+        ft.textContent = flow === `charge` ? `Flux : Charge PV (+25 A)` : (flow === `discharge` ? `Flux : Décharge Onduleur (−30 A)` : `Flux : Repos (0 A)`);
+      }
+    }
+
+    function updateSocSlider(val) {
+      appState.soc = Number(val);
+      const sl = document.getElementById(`slider-soc`);
+      if (sl) sl.value = String(appState.soc);
+      updateBatteryUI();
+    }
+
+    function selectBatPart(part) {
+      [`cell`, `gauge`].forEach(k => {
+        const el = document.getElementById(`bat-node-${k}`);
+        if (el) el.classList.toggle(`is-selected`, k === part);
+      });
+    }
+
+    // --- 6. Couplages de batteries ---
+    const couplingPaths = {
+      series: {
+        u: `48 V`, c: `100 Ah`, e: `4,80 kWh`,
+        kicker: `Couplage Série (4S) · Slide 117`,
+        title: `Mise en série : les tensions s’additionnent`,
+        body: `Relier la borne $+$ d’un module à la borne $-$ du suivant additionne les tensions ($U_{\\text{eq}} = 4 \\times 12 = 48\\,\\text{V}$) tout en conservant $100\\,\\text{Ah}$. Réduit les pertes Joule dans les câbles.`,
+        wires: [
+          `M 230 38 L 230 22 L 302 22 L 302 38`,
+          `M 410 38 L 410 128 L 122 128 L 122 150`,
+          `M 230 150 L 230 135 L 302 135 L 302 150`,
+          `M 122 38 L 122 16 L 520 16 L 520 95`,
+          `M 410 150 L 410 236 L 520 236 L 520 175`
+        ]
+      },
+      parallel: {
+        u: `12 V`, c: `400 Ah`, e: `4,80 kWh`,
+        kicker: `Couplage Parallèle (4P) · Slide 117`,
+        title: `Mise en parallèle : les capacités s’additionnent`,
+        body: `Toutes les bornes $+$ sont reliées ensemble et toutes les bornes $-$ ensemble. La tension reste à $12\\,\\text{V}$ mais la capacité atteint $C_{\\text{eq}} = 4 \\times 100 = 400\\,\\text{Ah}$. Attention au courant élevé !`,
+        wires: [
+          `M 122 38 L 122 18 L 520 18 L 520 95`,
+          `M 302 38 L 302 18`,
+          `M 122 150 L 122 130 L 302 130 L 302 150`,
+          `M 230 38 L 230 238 L 520 238 L 520 175`,
+          `M 410 38 L 410 238`
+        ]
+      },
+      mixed: {
+        u: `24 V`, c: `200 Ah`, e: `4,80 kWh`,
+        kicker: `Couplage Mixte (2S2P) · Slide 117`,
+        title: `Association mixte : compromis tension / capacité`,
+        body: `Deux branches série de 2 batteries ($24\\,\\text{V}$) sont reliées en parallèle ($200\\,\\text{Ah}$). L’énergie totale demeure $24 \\times 200 = 4800\\,\\text{Wh} = 4{,}80\\,\\text{kWh}$.`,
+        wires: [
+          `M 230 38 L 230 24 L 302 24 L 302 38`,
+          `M 230 150 L 230 132 L 302 132 L 302 150`,
+          `M 122 38 L 122 16 L 520 16 L 520 95`,
+          `M 122 150 L 122 16`,
+          `M 410 38 L 410 236 L 520 236 L 520 175`,
+          `M 410 150 L 410 236`
+        ]
+      }
+    };
+
+    function setCoupling(mode) {
+      appState.coupling = mode;
+      [`series`, `parallel`, `mixed`].forEach(m => {
+        const b = document.getElementById(`coup-btn-${m}`);
+        if (b) b.className = `btn` + (m === mode ? ` dc-active` : ``);
+      });
+      const cfg = couplingPaths[mode];
+      const wGrp = document.getElementById(`coup-wires`);
+      if (wGrp) {
+        wGrp.innerHTML = cfg.wires.map((d, idx) =>
+          `<path d="${d}" class="${idx % 2 === 0 ? `wire-dc` : `wire-ac`}"/>`
+        ).join(``);
+      }
+      const sum = document.getElementById(`coup-summary`);
+      const su = document.getElementById(`coup-svg-u`);
+      const sc = document.getElementById(`coup-svg-c`);
+      const se = document.getElementById(`coup-svg-e`);
+      if (sum) sum.textContent = `U_eq = ${cfg.u} · C_eq = ${cfg.c} · E = ${cfg.e}`;
+      if (su) su.textContent = `U_eq = ${cfg.u}`;
+      if (sc) sc.textContent = `C_eq = ${cfg.c}`;
+      if (se) se.textContent = `E_tot = ${cfg.e}`;
+
+      const k = document.getElementById(`exp6-kicker`);
+      const t = document.getElementById(`exp6-title`);
+      const bd = document.getElementById(`exp6-body`);
+      if (k) k.textContent = cfg.kicker;
+      if (t) t.textContent = cfg.title;
+      if (bd) bd.innerHTML = cfg.body;
+      renderLatexIn(document.getElementById(`explain-6`));
+    }
+
+    function selectCouplingPart(part) {
+      const ob = document.getElementById(`coup-out-box`);
+      if (ob) ob.classList.toggle(`is-selected`, part === `out`);
+    }
+
+    // --- 7. Onduleur DC->AC & On-grid vs Off-grid ---
+    function setInvMode(mode) {
+      appState.invMode = mode;
+      [`day`, `night`, `offgrid`].forEach(m => {
+        const b = document.getElementById(`inv-mode-${m}`);
+        if (b) b.className = `btn` + (m === mode ? (m === `day` ? ` dc-active` : ` ac-active`) : ``);
+      });
+      const st = document.getElementById(`inv-status-txt`);
+      const pvV = document.getElementById(`inv-pv-val`);
+      const batV = document.getElementById(`inv-bat-val`);
+      const ldV = document.getElementById(`inv-load-val`);
+      const grV = document.getElementById(`inv-grid-val`);
+      const grBox = document.getElementById(`inv-grid-box`);
+      const arrG = document.getElementById(`inv-arrows`);
+
+      if (mode === `day`) {
+        if (st) st.textContent = `Jour (surplus) : Compteur bidirectionnel EXPORT +1,8 kW`;
+        if (pvV) pvV.textContent = `Prod : 4,2 kW`;
+        if (batV) batV.textContent = `Charge : +1,2 kW`;
+        if (ldV) ldV.textContent = `Conso : 1,2 kW`;
+        if (grV) { grV.textContent = `Export : +1,8 kW`; grV.setAttribute(`class`, `svg-mono-dc`); }
+        if (grBox) grBox.style.opacity = `1`;
+        if (arrG) {
+          arrG.innerHTML = `
+            <path d="M175,210 L315,240" class="wire-dc" marker-end="url(#arr7-dc)"/>
+            <path d="M315,270 L175,300" class="wire-dc" marker-end="url(#arr7-dc)"/>
+            <path d="M505,240 L640,210" class="wire-ac" marker-end="url(#arr7-ac)"/>
+            <path d="M505,270 L640,300" class="wire-dc" marker-end="url(#arr7-dc)"/>`;
+        }
+      } else if (mode === `night`) {
+        if (st) st.textContent = `Nuit (déficit) : Compteur bidirectionnel IMPORT −0,9 kW`;
+        if (pvV) pvV.textContent = `Prod : 0,0 kW`;
+        if (batV) batV.textContent = `Décharge : −1,1 kW`;
+        if (ldV) ldV.textContent = `Conso : 2,0 kW`;
+        if (grV) { grV.textContent = `Import : −0,9 kW`; grV.setAttribute(`class`, `svg-mono-warn`); }
+        if (grBox) grBox.style.opacity = `1`;
+        if (arrG) {
+          arrG.innerHTML = `
+            <path d="M175,210 L315,240" class="wire-base"/>
+            <path d="M175,300 L315,270" class="wire-dc" marker-end="url(#arr7-dc)"/>
+            <path d="M505,240 L640,210" class="wire-ac" marker-end="url(#arr7-ac)"/>
+            <path d="M640,300 L505,270" class="wire-warn" marker-end="url(#arr7-warn)"/>`;
+        }
+      } else {
+        if (st) st.textContent = `Off-grid (site isolé) : Aucun réseau — Batterie seule`;
+        if (pvV) pvV.textContent = `Prod : 2,5 kW`;
+        if (batV) batV.textContent = `Tampon : ±0,5 kW`;
+        if (ldV) ldV.textContent = `Conso : 2,0 kW`;
+        if (grV) { grV.textContent = `Réseau absent`; grV.setAttribute(`class`, `svg-sub`); }
+        if (grBox) grBox.style.opacity = `0.38`;
+        if (arrG) {
+          arrG.innerHTML = `
+            <path d="M175,210 L315,240" class="wire-dc" marker-end="url(#arr7-dc)"/>
+            <path d="M175,300 L315,270" class="wire-dc" marker-end="url(#arr7-dc)"/>
+            <path d="M505,240 L640,210" class="wire-ac" marker-end="url(#arr7-ac)"/>
+            <line x1="505" y1="270" x2="640" y2="300" class="wire-base"/>`;
+        }
+      }
+    }
+
+    function selectInvNode(id) {
+      [`bridge`, `pv`, `bat`, `hub`, `load`, `grid`].forEach(k => {
+        const el = document.getElementById(`inv-node-${k}`);
+        if (el) el.classList.toggle(`is-selected`, k === id);
+      });
+      const titles = {
+        bridge: `Onduleur DC→AC (Pont MLI Pur Sinus)`,
+        pv: `Champ PV en architecture hybride`,
+        bat: `Parc Batterie (tampon DC)`,
+        hub: `Onduleur Hybride (aiguillage intelligent)`,
+        load: `Charges AC (230 V / 50 Hz)`,
+        grid: `Compteur Bidirectionnel & Réseau Public`
+      };
+      const t = document.getElementById(`exp7-title`);
+      if (t && titles[id]) t.textContent = titles[id];
+    }
+
+    // --- 9. Évaluation (QCM & Examens Blancs 1 & 2) ---
+    function switchEvalTab(tab) {
+      appState.evalTab = tab;
+      [`qcm`, `exam1`, `exam2`].forEach(k => {
+        const b = document.getElementById(`tab-${k}`);
+        const p = document.getElementById(`panel-${k}`);
+        if (b) {
+          b.className = `btn` + (k === tab ? ` ac-active` : ``);
+          b.setAttribute(`aria-selected`, k === tab ? `true` : `false`);
+        }
+        if (p) p.classList.toggle(`is-open`, k === tab);
+      });
+    }
+
+    function renderQcm() {
+      const container = document.getElementById(`qcm-container`);
+      if (!container) return;
+      container.innerHTML = qcmQuestions.map((item, qi) => {
+        const chosen = appState.qcmAnswers[qi];
+        const answered = chosen !== undefined;
+        const isOk = chosen === item.ans;
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = `opt-btn`;
+          if (answered) {
+            if (oi === item.ans) cls += ` is-correct`;
+            else if (oi === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQcm(${qi}, ${oi})">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+        }).join(``);
+        const fbCls = answered ? `q-feedback is-shown ${isOk ? `ok` : `ko`}` : `q-feedback`;
+        return `
+          <div class="q-card">
+            <div class="q-meta"><span>Question ${qi + 1} / 8</span><span>${answered ? (isOk ? `Correct` : `À revoir`) : `QCM`}</span></div>
+            <p class="q-prompt">${item.q}</p>
+            <div class="opt-list">${optsHtml}</div>
+            <div class="${fbCls}">${answered ? item.exp : ``}</div>
+          </div>`;
+      }).join(``);
+
+      let score = 0, count = 0;
+      qcmQuestions.forEach((item, qi) => {
+        if (appState.qcmAnswers[qi] !== undefined) {
+          count++;
+          if (appState.qcmAnswers[qi] === item.ans) score++;
+        }
+      });
+      const st = document.getElementById(`qcm-score-txt`);
+      if (st) st.textContent = `Score : ${score} / 8 (${count} répondue(s))`;
+      renderLatexIn(container);
+    }
+
+    function answerQcm(qi, oi) {
+      appState.qcmAnswers[qi] = oi;
+      renderQcm();
+      saveAppState();
+    }
+
+    function resetQcm(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer réinitialisation`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Réinitialiser le QCM`;
+      }
+      appState.qcmAnswers = {};
+      renderQcm();
+      saveAppState();
+    }
+
+    function isExamQCorrect(item, val) {
+      if (val === undefined || val === ``) return false;
+      if (item.type === `calc`) {
+        const num = Number(String(val).replace(`,`, `.`).trim());
+        return Number.isFinite(num) && Math.abs(num - item.ans) <= item.tol;
+      }
+      return val === item.ans;
+    }
+
+    function renderExam(num) {
+      const questions = num === 1 ? exam1Questions : exam2Questions;
+      const answers = num === 1 ? appState.exam1Answers : appState.exam2Answers;
+      const submitted = num === 1 ? appState.exam1Submitted : appState.exam2Submitted;
+      const container = document.getElementById(`exam${num}-container`);
+      if (!container) return;
+
+      container.innerHTML = questions.map((item, qi) => {
+        const val = answers[qi];
+        const ok = submitted ? isExamQCorrect(item, val) : false;
+        let inputHtml = ``;
+        if (item.type === `calc`) {
+          const safeVal = val !== undefined ? String(val) : ``;
+          inputHtml = `
+            <div class="calc-input-row">
+              <div class="control-group">
+                <label class="control-label" for="ex${num}-calc-${qi}">Votre réponse (${item.unit})</label>
+                <input id="ex${num}-calc-${qi}" class="text-input" type="text" value="${safeVal}" ${submitted ? `disabled` : ``}
+                  oninput="setExamCalc(${num}, ${qi}, this.value)">
+              </div>
+              <span class="mono-readout">${item.unit}</span>
+            </div>`;
+        } else {
+          inputHtml = `<div class="opt-list">` + item.opts.map((opt, oi) => {
+            let cls = `opt-btn`;
+            if (!submitted && val === oi) cls += ` is-chosen`;
+            if (submitted) {
+              if (oi === item.ans) cls += ` is-correct`;
+              else if (oi === val) cls += ` is-wrong`;
+            }
+            return `<button type="button" class="${cls}" ${submitted ? `disabled` : ``} onclick="setExamOpt(${num}, ${qi}, ${oi})">${opt}</button>`;
+          }).join(``) + `</div>`;
+        }
+        const fbCls = submitted ? `q-feedback is-shown ${ok ? `ok` : `ko`}` : `q-feedback`;
+        return `
+          <div class="q-card">
+            <div class="q-meta">
+              <span>Question ${qi + 1} / 5</span>
+              <span>${item.type === `tf` ? `Vrai / Faux` : (item.type === `calc` ? `Calcul` : `QCM`)}</span>
+            </div>
+            <p class="q-prompt">${item.q}</p>
+            ${inputHtml}
+            <div class="${fbCls}">${submitted ? `<strong>${ok ? `Correct` : `Incorrect`} :</strong> ${item.exp}` : ``}</div>
+          </div>`;
+      }).join(``);
+
+      const st = document.getElementById(`exam${num}-score-txt`);
+      if (st) {
+        if (submitted) {
+          let sc = 0;
+          questions.forEach((it, qi) => { if (isExamQCorrect(it, answers[qi])) sc++; });
+          st.textContent = `Note finale : ${sc} / 5 — Correction détaillée affichée ci-dessous`;
+          st.style.color = sc >= 4 ? `var(--dc-text)` : `var(--warn-text)`;
+        } else {
+          st.textContent = `Correction masquée jusqu’à soumission (5 questions)`;
+          st.style.color = `var(--warn-text)`;
+        }
+      }
+      renderLatexIn(container);
+    }
+
+    function setExamOpt(num, qi, oi) {
+      if (num === 1 ? appState.exam1Submitted : appState.exam2Submitted) return;
+      const ans = num === 1 ? appState.exam1Answers : appState.exam2Answers;
+      ans[qi] = oi;
+      renderExam(num);
+      saveAppState();
+    }
+
+    function setExamCalc(num, qi, val) {
+      const ans = num === 1 ? appState.exam1Answers : appState.exam2Answers;
+      ans[qi] = val;
+      saveAppState();
+    }
+
+    function submitExam(num) {
+      if (num === 1) appState.exam1Submitted = true;
+      else appState.exam2Submitted = true;
+      renderExam(num);
+      saveAppState();
+    }
+
+    function resetExam(num, btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Réinitialiser`;
+      }
+      if (num === 1) {
+        appState.exam1Answers = {};
+        appState.exam1Submitted = false;
+      } else {
+        appState.exam2Answers = {};
+        appState.exam2Submitted = false;
+      }
+      renderExam(num);
+      saveAppState();
+    }
+
+    // --- Boucle d'animation unique (requestAnimationFrame) + Auto-diagnostic ---
+    let animTicks = 0;
+    let lastAnimError = null;
+    let animFrameId = null;
+
+    function createParticleDots(containerId, count, colorVar) {
+      const g = document.getElementById(containerId);
+      if (!g) return [];
+      const dots = [];
+      let html = ``;
+      for (let i = 0; i < count; i++) {
+        html += `<circle r="4" style="fill:var(${colorVar});"/>`;
+      }
+      g.innerHTML = html;
+      for (let i = 0; i < g.children.length; i++) dots.push(g.children[i]);
+      return dots;
+    }
+
+    let chainDots = [], kitDots = [], boostDots = [], coupDots = [], invDots = [];
+
+    function initParticles() {
+      chainDots = createParticleDots(`chain-particles`, 4, `--dc`);
+      kitDots = createParticleDots(`kit-particles`, 4, `--dc`);
+      boostDots = createParticleDots(`boost-particles`, 4, `--dc`);
+      coupDots = createParticleDots(`coup-particles`, 4, `--dc`);
+      invDots = createParticleDots(`inv-particles`, 4, `--ac`);
+    }
+
+    function tickAnimations(ts) {
+      try {
+        const t = ts * 0.001;
+        animTicks++;
+
+        // 1. Particules Chaîne PV (suivi exact des segments orthogonaux)
+        const u1 = (t * 0.45) % 1;
+        if (chainDots.length === 4) {
+          chainDots[0].setAttribute(`cx`, (195 + u1 * 95).toFixed(1)); chainDots[0].setAttribute(`cy`, `140`);
+          chainDots[1].setAttribute(`cx`, (485 + u1 * 115).toFixed(1)); chainDots[1].setAttribute(`cy`, `140`);
+          const seg = u1 * 170;
+          let x2 = 485, y2 = 105, y3 = 175;
+          if (seg < 70) {
+            x2 = 485 + seg;
+          } else if (seg < 120) {
+            x2 = 555;
+            y2 = 105 - (seg - 70);
+            y3 = 175 + (seg - 70);
+          } else {
+            x2 = 555 + (seg - 120);
+            y2 = 55;
+            y3 = 225;
+          }
+          chainDots[2].setAttribute(`cx`, x2.toFixed(1)); chainDots[2].setAttribute(`cy`, y2.toFixed(1));
+          chainDots[2].style.fill = `var(--ac)`;
+          chainDots[3].setAttribute(`cx`, x2.toFixed(1)); chainDots[3].setAttribute(`cy`, y3.toFixed(1));
+          chainDots[3].style.fill = `var(--ac)`;
+        }
+
+        // 2. Particules Kit solaire
+        const u2 = (t * 0.5) % 1;
+        if (kitDots.length === 4) {
+          kitDots[0].setAttribute(`cx`, (185 + u2 * 45).toFixed(1)); kitDots[0].setAttribute(`cy`, `125`);
+          kitDots[1].setAttribute(`cx`, (405 + u2 * 45).toFixed(1)); kitDots[1].setAttribute(`cy`, `125`);
+          kitDots[2].setAttribute(`cx`, (615 + u2 * 45).toFixed(1)); kitDots[2].setAttribute(`cy`, `125`);
+          kitDots[2].style.fill = `var(--ac)`;
+          kitDots[3].setAttribute(`cx`, (185 + ((u2 + 0.5) % 1) * 45).toFixed(1)); kitDots[3].setAttribute(`cy`, `125`);
+        }
+
+        // 3. P&O oscillation autour du MPP + cycle organigramme
+        if (appState.poPlaying && appState._bestMPP) {
+          const osc = Math.sin(t * 2.8) * 1.4;
+          const vOsc = Math.max(2, Math.min(43, appState._bestMPP.V + osc));
+          const pOsc = pvCurrent(vOsc, appState.g, appState.t).P;
+          const xOsc = 55 + vOsc * (400 / 45);
+          const yOsc = 290 - pOsc * (260 / 350);
+          const od = document.getElementById(`po-osc-dot`);
+          if (od && Number.isFinite(xOsc) && Number.isFinite(yOsc)) {
+            od.setAttribute(`cx`, xOsc.toFixed(1));
+            od.setAttribute(`cy`, yOsc.toFixed(1));
+          }
+          const cyc = Math.floor(t * 0.85) % 4;
+          if (cyc !== appState.poStep) {
+            appState.poStep = cyc;
+            [0, 1, 2, 3].forEach(k => {
+              const stEl = document.getElementById(`po-step-${k}`);
+              if (stEl) stEl.classList.toggle(`is-selected`, k === cyc);
+            });
+          }
+        }
+
+        // 4. Hacheur Boost ON / OFF / PWM synchronisé avec le chronogramme
+        const pwmPhase = (t * 0.45) % 1;
+        let isOn = false;
+        if (appState.boostMode === `ON`) isOn = true;
+        else if (appState.boostMode === `OFF`) isOn = false;
+        else isOn = (pwmPhase * 3) % 1 < appState.alpha;
+
+        applyBoostVisualPhase(isOn);
+        const cur = document.getElementById(`boost-cursor`);
+        if (cur) {
+          const cx = appState.boostMode === `PWM` ? 55 + pwmPhase * (785 - 55) : 55;
+          cur.setAttribute(`x1`, cx.toFixed(1)); cur.setAttribute(`x2`, cx.toFixed(1));
+        }
+
+        const u4 = (t * 0.8) % 1;
+        if (boostDots.length === 4) {
+          if (isOn) {
+            boostDots[0].setAttribute(`cx`, (90 + u4 * 250).toFixed(1)); boostDots[0].setAttribute(`cy`, `80`);
+            boostDots[1].setAttribute(`cx`, `340`); boostDots[1].setAttribute(`cy`, (80 + u4 * 125).toFixed(1));
+            boostDots[2].setAttribute(`cx`, (560 + u4 * 160).toFixed(1)); boostDots[2].setAttribute(`cy`, `80`);
+            boostDots[2].style.fill = `var(--ac)`;
+            boostDots[3].setAttribute(`cx`, `720`); boostDots[3].setAttribute(`cy`, (80 + u4 * 125).toFixed(1));
+            boostDots[3].style.fill = `var(--ac)`;
+          } else {
+            boostDots[0].setAttribute(`cx`, (90 + u4 * 340).toFixed(1)); boostDots[0].setAttribute(`cy`, `80`);
+            boostDots[1].setAttribute(`cx`, (430 + u4 * 290).toFixed(1)); boostDots[1].setAttribute(`cy`, `80`);
+            boostDots[2].setAttribute(`cx`, `560`); boostDots[2].setAttribute(`cy`, (80 + u4 * 125).toFixed(1));
+            boostDots[2].style.fill = `var(--ac)`;
+            boostDots[3].setAttribute(`cx`, `720`); boostDots[3].setAttribute(`cy`, (80 + u4 * 125).toFixed(1));
+            boostDots[3].style.fill = `var(--ac)`;
+          }
+        }
+
+        // 5. Flux Batterie Charge / Décharge
+        if (appState.batFlow !== `idle`) {
+          const dir = appState.batFlow === `charge` ? 0.08 : -0.10;
+          appState.soc = Math.max(5, Math.min(100, appState.soc + dir));
+          const sl = document.getElementById(`slider-soc`);
+          if (sl) sl.value = String(Math.round(appState.soc));
+          updateBatteryUI();
+        }
+
+        // 6. Couplage particules
+        const u6 = (t * 0.55) % 1;
+        if (coupDots.length === 4) {
+          coupDots[0].setAttribute(`cx`, (122 + u6 * 390).toFixed(1)); coupDots[0].setAttribute(`cy`, `18`);
+          coupDots[1].setAttribute(`cx`, (520 - u6 * 390).toFixed(1)); coupDots[1].setAttribute(`cy`, `236`);
+          coupDots[1].style.fill = `var(--ac)`;
+          coupDots[2].setAttribute(`cx`, (230 + ((u6 + 0.5) % 1) * 280).toFixed(1)); coupDots[2].setAttribute(`cy`, `18`);
+          coupDots[3].setAttribute(`cx`, (410 - ((u6 + 0.5) % 1) * 280).toFixed(1)); coupDots[3].setAttribute(`cy`, `236`);
+          coupDots[3].style.fill = `var(--ac)`;
+        }
+
+        // 7. Oscilloscope AC 50 Hz + Flux Onduleur
+        const sineEl = document.getElementById(`inv-sine-wave`);
+        if (sineEl) {
+          let sd = ``;
+          for (let i = 0; i <= 60; i++) {
+            const x = 572 + (i / 60) * 236;
+            const y = 84 - Math.sin((i / 60) * Math.PI * 6 - t * 4.5) * 34;
+            sd += (i === 0 ? `M` : `L`) + `${x.toFixed(1)},${y.toFixed(1)} `;
+          }
+          sineEl.setAttribute(`d`, sd);
+        }
+
+        const u7 = (t * 0.6) % 1;
+        if (invDots.length === 4) {
+          const m = appState.invMode;
+          // PV -> Hub
+          invDots[0].style.opacity = m === `night` ? `0` : `1`;
+          invDots[0].setAttribute(`cx`, (175 + u7 * 140).toFixed(1));
+          invDots[0].setAttribute(`cy`, (210 + u7 * 30).toFixed(1));
+          invDots[0].style.fill = `var(--dc)`;
+          // Hub <-> Bat
+          const batDir = m === `day` ? 1 - u7 : u7;
+          invDots[1].setAttribute(`cx`, (175 + batDir * 140).toFixed(1));
+          invDots[1].setAttribute(`cy`, (300 - batDir * 30).toFixed(1));
+          invDots[1].style.fill = `var(--dc)`;
+          // Hub -> Load
+          invDots[2].setAttribute(`cx`, (505 + u7 * 135).toFixed(1));
+          invDots[2].setAttribute(`cy`, (240 - u7 * 30).toFixed(1));
+          invDots[2].style.fill = `var(--ac)`;
+          // Hub <-> Grid
+          invDots[3].style.opacity = m === `offgrid` ? `0` : `1`;
+          const gridDir = m === `day` ? u7 : 1 - u7;
+          invDots[3].setAttribute(`cx`, (505 + gridDir * 135).toFixed(1));
+          invDots[3].setAttribute(`cy`, (270 + gridDir * 30).toFixed(1));
+          invDots[3].style.fill = m === `day` ? `var(--dc)` : `var(--warn)`;
+        }
+      } catch (err) {
+        lastAnimError = err;
+      }
+      animFrameId = requestAnimationFrame(tickAnimations);
+    }
+
+    function verifySystemHealth() {
+      const svgIds = [
+        `svg-1-chain`, `svg-2-kit`, `svg-3-pv-po`, `svg-4-boost`,
+        `svg-5-battery`, `svg-6-coupling`, `svg-7-inverter`
+      ];
+      let present = 0;
+      svgIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.querySelectorAll(`rect,path,circle`).length > 0) present++;
+      });
+
+      const voCheck = 18 / (1 - appState.alpha);
+      const mathOk = Number.isFinite(voCheck) && !Number.isNaN(voCheck);
+      const animOk = animTicks > 0 && lastAnimError === null;
+      const badge = document.getElementById(`diag-badge`);
+      if (badge) {
+        if (present === 7 && mathOk && animOk) {
+          badge.textContent = `7/7 SVG OK`;
+          badge.classList.remove(`is-error`);
+        } else {
+          badge.textContent = `${present}/7 SVG · Err`;
+          badge.classList.add(`is-error`);
+        }
+      }
+    }
+
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      const bar = document.getElementById(`scroll-progress`);
+      if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    // --- Initialisation ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        } catch (e) { /* premier lancement */ }
+      }
+
+      applyTheme(appState.theme);
+      selectChainNode(appState.chainNode);
+      setKitRegMode(appState.kitMode);
+      selectKitNode(appState.kitNode);
+
+      const sg = document.getElementById(`slider-g`);
+      const st = document.getElementById(`slider-t`);
+      if (sg) sg.value = String(appState.g);
+      if (st) st.value = String(appState.t);
+      updatePVFromSliders();
+      selectPOCase(appState.poCase);
+
+      const sa = document.getElementById(`slider-alpha`);
+      if (sa) sa.value = String(appState.alpha);
+      updateAlpha(appState.alpha);
+      setBoostMode(appState.boostMode);
+      selectBoostPart(appState.boostPart);
+
+      setBatTech(appState.batTech);
+      setBatFlow(appState.batFlow);
+      updateSocSlider(appState.soc);
+
+      setCoupling(appState.coupling);
+      setInvMode(appState.invMode);
+
+      renderQcm();
+      renderExam(1);
+      renderExam(2);
+      switchEvalTab(appState.evalTab);
+
+      initParticles();
+      cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(tickAnimations);
+
+      setTimeout(verifySystemHealth, 180);
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      renderLatexIn(document.body);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

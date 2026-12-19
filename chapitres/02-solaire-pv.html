@@ -1,0 +1,3490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Énergie Solaire Photovoltaïque — Cours Interactif &amp; Préparation aux Examens</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e5eff3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f3ec;
+      --warning: #8f5600;
+      --warning-soft: #fdf2d6;
+      --focus: #1f4e5f;
+
+      /* Data series & physics viz tokens */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --uv-band: #6d48a3;
+      --vis-band: #d99000;
+      --ir-band: #b84a39;
+      --silicon-n: #dce9ef;
+      --silicon-p: #f6e7d8;
+      --depletion-zone: #ece7db;
+      --band-valence: #1f4e5f;
+      --band-conduction: #2b6e52;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0 0 var(--space-md) 0; padding-left: var(--space-lg); max-width: 68ch; }
+    li { margin-bottom: var(--space-xs); }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-xs);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.38;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .tabular-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tag-warm {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-muted);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input[type="number"], input[type="text"], select {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+    }
+    select { padding-right: 2rem; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* Hero & Navigation */
+    .hero-block {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-tile .kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .toc-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .toc-link-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-container);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Layout */
+    .course-section {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive Figure Containers */
+    .viz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-cell {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .readout-cell .r-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--background); }
+
+    /* Formulas */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .formula-math {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1.05rem;
+      overflow-x: auto;
+    }
+
+    /* Clickable Cell Parts & Fabrication Steps */
+    .hotspot-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-btn:hover { opacity: 0.85; }
+
+    .step-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .step-pill {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover { border-color: var(--secondary); }
+    .step-pill.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .step-pill.is-active .mono-label { color: var(--primary-container); }
+
+    /* QCM & Exams */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--border-muted);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-option.opt-selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .quiz-option.opt-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option.opt-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.92rem;
+    }
+    .feedback-box.is-ok {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .feedback-box.is-ko {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    .exam-timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .timer-display {
+      font-family: var(--font-label);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animated particles */
+    .pv-pulse {
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .split-2, .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+      .figure-card, .viz-shell { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="top">
+
+    <!-- ================================================================ -->
+    <!-- EN-TÊTE ET SOMMAIRE                                              -->
+    <!-- ================================================================ -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill"><i data-lucide="sun" width="14" height="14"></i> Dossier Universitaire</span>
+          <span class="dossier-meta">Cours Énergie Renouvelable · Pages 17–27 · Slides 33–53</span>
+        </div>
+        <div class="dossier-bar-left">
+          <span class="mono-label" id="revision-progress-label">Progression : 0 / 4 parties révisées</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Énergie solaire photovoltaïque</h1>
+          <p class="standfirst">
+            De la physique du rayonnement solaire à l’architecture des champs photovoltaïques : cours structuré, simulateurs interactifs, formules commentées et 3 examens blancs chronométrés.
+          </p>
+          <div style="margin-top: var(--space-md);">
+            <div class="progress-track" aria-label="Progression de révision">
+              <div class="progress-fill" id="revision-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="mono-label" style="color: var(--secondary); margin-bottom: var(--space-xs);">Note méthodologique sur le support</div>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              Ce site suit fidèlement l’ordre et les notions des pages 17 à 27 (slides 33 à 53) de votre polycopié <em>cours énergie renouvelable .pdf</em>. Les pages du PDF ayant été transmises sous forme de diapositives image sans texte OCR intégré dans cette session, les lois physiques, formules et principes présentés ici s’appuient strictement sur le programme indiqué et la physique photovoltaïque universitaire ; pensez à vérifier les valeurs chiffrées locales spécifiques des cartes projetées sur vos diapositives originales.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="mono-label">Gap du Silicium (300 K)</div>
+            <div class="kpi-val">1,12 eV</div>
+            <div style="font-size: 0.84rem; color: var(--on-surface-variant);">Seuil minimal d’énergie d’un photon ($\lambda \le 1107\text{ nm}$)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="mono-label">Tension d’une cellule Si</div>
+            <div class="kpi-val">~0,5–0,6 V</div>
+            <div style="font-size: 0.84rem; color: var(--on-surface-variant);">Nécessite la mise en série ($N_s$) dans un module</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="mono-label">Conditions STC</div>
+            <div class="kpi-val">1000 W/m²</div>
+            <div style="font-size: 0.84rem; color: var(--on-surface-variant);">Irradiance de référence à $25\,^\circ\text{C}$ et spectre AM 1,5</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="mono-label">Entraînement</div>
+            <div class="kpi-val">3 Examens</div>
+            <div style="font-size: 0.84rem; color: var(--on-surface-variant);">+ 18 QCM gradués avec correction détaillée</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="Plan du cours">
+        <a class="toc-link" href="#partie-1">
+          <span class="index-num">01 · Slides 33–38</span>
+          <span class="toc-link-title">Rayonnement &amp; gisement solaire</span>
+        </a>
+        <a class="toc-link" href="#partie-2">
+          <span class="index-num">02 · Slides 39–43</span>
+          <span class="toc-link-title">Effet photovoltaïque &amp; bandes</span>
+        </a>
+        <a class="toc-link" href="#partie-3">
+          <span class="index-num">03 · Slides 44–48</span>
+          <span class="toc-link-title">Cellule PV &amp; jonction PN</span>
+        </a>
+        <a class="toc-link" href="#partie-4">
+          <span class="index-num">04 · Slides 49–53</span>
+          <span class="toc-link-title">Modules, champ &amp; fabrication</span>
+        </a>
+        <a class="toc-link" href="#formules-tableaux">
+          <span class="index-num">05 · Synthèse</span>
+          <span class="toc-link-title">Formules &amp; tableaux comparatifs</span>
+        </a>
+        <a class="toc-link" href="#entrainement-qcm">
+          <span class="index-num">06 · Quiz &amp; Examens</span>
+          <span class="toc-link-title">QCM gradués &amp; 3 examens blancs</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE 1 : INTRODUCTION ET PRINCIPES PHYSIQUES                   -->
+    <!-- ================================================================ -->
+    <section class="course-section" id="partie-1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Partie 1</span>
+          <span class="dossier-meta">Introduction &amp; principes physiques du rayonnement solaire</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-mark-p1" onclick="togglePartDone('p1')">
+          <i data-lucide="check-circle" width="16" height="16"></i> Marquer comme révisée
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">De la lumière solaire à l’énergie électrique : nature du rayonnement</h2>
+        <p>
+          L’<strong>énergie solaire photovoltaïque</strong> désigne la transformation directe du rayonnement lumineux issu du Soleil en électricité, sans passer par une étape thermique ni mécanique. Cette conversion repose sur des matériaux semi-conducteurs (majoritairement le silicium) qui génèrent un courant continu dès qu’ils sont éclairés.
+        </p>
+      </div>
+
+      <div class="split-2">
+        <div class="figure-card">
+          <div class="mono-label" style="color: var(--secondary); margin-bottom: var(--space-xs);">1.1 · Définition et domaines du spectre solaire</div>
+          <p>
+            Le Soleil émet un rayonnement électromagnétique couvrant une large gamme de longueurs d’onde $\lambda$. On le divise classiquement en trois domaines principaux :
+          </p>
+          <ul>
+            <li><strong>Ultraviolet (UV)</strong> : $\lambda &lt; 0{,}4\,\mu\text{m}$ ($&lt; 400\text{ nm}$). Photons très énergétiques, en grande partie absorbés par la couche d’ozone stratosphérique. Ils représentent une faible fraction de l’énergie reçue au sol (~7 %).</li>
+            <li><strong>Visible</strong> : $0{,}4\,\mu\text{m} \le \lambda \le 0{,}75\,\mu\text{m}$ ($400\text{–}750\text{ nm}$). C’est le cœur énergétique du rayonnement solaire au sol (~45 %) et la bande la mieux exploitée par les cellules photovoltaïques en silicium.</li>
+            <li><strong>Infrarouge (IR)</strong> : $\lambda &gt; 0{,}75\,\mu\text{m}$ ($&gt; 750\text{ nm}$). Rayonnement de nature thermique (~48 %). Seul le proche infrarouge ($\lambda \le 1{,}1\,\mu\text{m}$) possède assez d’énergie pour exciter les électrons du silicium ; le reste chauffe le module.</li>
+          </ul>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="mono-label" style="color: var(--tertiary);">Influence de l’atmosphère et des nuages</div>
+            <p style="font-size: 0.92rem;">
+              En traversant l’atmosphère, le rayonnement subit trois phénomènes : l’<strong>absorption sélective</strong> (ozone $O_3$ pour les UV, vapeur d’eau $H_2O$ et $CO_2$ pour l’IR), la <strong>diffusion</strong> par les molécules d’air et les aérosols (qui rend le ciel bleu et crée le rayonnement diffus), et la <strong>réflexion</strong> par les sommets nuageux qui réduit fortement l’éclairement direct au sol.
+            </p>
+          </div>
+        </div>
+
+        <!-- Schéma interactif 1 : Spectre solaire -->
+        <div class="viz-shell">
+          <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+            <span class="tag-slate">Schéma interactif 1A</span>
+            <span class="mono-label">Spectre solaire AM 1,5</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">Explorez les 3 domaines du spectre solaire</h3>
+          <div class="viz-controls" role="group" aria-label="Sélection du domaine spectral">
+            <button class="btn btn-secondary btn-sm btn-active" id="spec-btn-all" onclick="selectSpectrumBand('all')">Spectre complet</button>
+            <button class="btn btn-secondary btn-sm" id="spec-btn-uv" onclick="selectSpectrumBand('uv')">Ultraviolet (UV)</button>
+            <button class="btn btn-secondary btn-sm" id="spec-btn-vis" onclick="selectSpectrumBand('vis')">Visible</button>
+            <button class="btn btn-secondary btn-sm" id="spec-btn-ir" onclick="selectSpectrumBand('ir')">Infrarouge (IR)</button>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 600 260" aria-label="Courbe du spectre solaire et domaines UV, Visible, Infrarouge">
+              <rect x="0" y="0" width="600" height="260" fill="var(--background)"></rect>
+              <!-- Zones spectrales -->
+              <rect id="band-rect-uv" x="55" y="25" width="75" height="175" fill="var(--uv-band)" opacity="0.16"></rect>
+              <rect id="band-rect-vis" x="130" y="25" width="135" height="175" fill="var(--vis-band)" opacity="0.22"></rect>
+              <rect id="band-rect-ir" x="265" y="25" width="295" height="175" fill="var(--ir-band)" opacity="0.14"></rect>
+
+              <!-- Limite Gap Si 1107 nm -->
+              <line x1="395" y1="25" x2="395" y2="200" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <text x="401" y="42" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">Seuil Si : 1107 nm</text>
+              <text x="401" y="57" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">(Non absorbé à droite)</text>
+
+              <!-- Axes -->
+              <line x1="55" y1="200" x2="565" y2="200" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="55" y1="25" x2="55" y2="200" stroke="var(--on-surface)" stroke-width="1.5"></line>
+
+              <!-- Courbe spectrale simplifiée AM 1.5 -->
+              <path d="M 65 198 Q 95 190 120 125 Q 145 48 185 42 Q 225 46 260 85 Q 290 105 320 122 Q 355 155 375 135 Q 405 150 430 165 Q 470 185 550 194"
+                    fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"></path>
+
+              <!-- Ticks X -->
+              <text x="55" y="218" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">200</text>
+              <text x="130" y="218" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">400</text>
+              <text x="265" y="218" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">750</text>
+              <text x="395" y="218" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)" text-anchor="middle">1107</text>
+              <text x="550" y="218" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">2000 nm</text>
+              <text x="310" y="242" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Longueur d’onde λ (nm)</text>
+
+              <!-- Etiquettes domaines -->
+              <text x="92" y="185" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--uv-band)" text-anchor="middle">UV</text>
+              <text x="197" y="185" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--tertiary)" text-anchor="middle">VISIBLE</text>
+              <text x="415" y="185" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--ir-band)" text-anchor="middle">INFRAROUGE (IR)</text>
+              <text x="18" y="115" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)" transform="rotate(-90 18 115)" text-anchor="middle">Irradiance spectrale</text>
+            </svg>
+          </div>
+          <div class="feedback-box" id="spec-info-box">
+            <strong>Spectre solaire complet :</strong> L’énergie solaire utile au sol se répartit entre l’UV (~7 %), le Visible (~45 %) et l’Infrarouge (~48 %). Au-delà de $\lambda = 1107\text{ nm}$, les photons n’ont plus assez d’énergie ($&lt; 1{,}12\text{ eV}$) pour franchir le gap du silicium.
+          </div>
+        </div>
+      </div>
+
+      <!-- Composantes du rayonnement + Puissance vs Energie -->
+      <div class="split-2">
+        <div class="viz-shell">
+          <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+            <span class="tag-warm">Simulateur 1B</span>
+            <span class="mono-label">Direct · Diffus · Réfléchi · Global</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">1.2 · Composantes du rayonnement et influence météo</h3>
+          <div class="viz-controls">
+            <div class="control-group" style="flex: 1 1 150px;">
+              <label class="control-label" for="cloud-slider">Nébulosité (nuages) : <span id="cloud-val">15</span>%</label>
+              <input type="range" id="cloud-slider" min="0" max="100" value="15" oninput="updateIrradianceSim()">
+            </div>
+            <div class="control-group" style="flex: 1 1 150px;">
+              <label class="control-label" for="albedo-select">Nature du sol (Albédo $\rho$)</label>
+              <select id="albedo-select" onchange="updateIrradianceSim()">
+                <option value="0.15">Asphalte / Terre sombre (ρ = 0,15)</option>
+                <option value="0.25" selected>Sol sableux / Herbe (ρ = 0,25)</option>
+                <option value="0.40">Sable désertique clair (ρ = 0,40)</option>
+                <option value="0.80">Neige fraîche (ρ = 0,80)</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label class="control-label" for="sun-hour-slider">Heure solaire : <span id="sun-hour-val">12</span>h00</label>
+              <input type="range" id="sun-hour-slider" min="7" max="17" value="12" oninput="updateIrradianceSim()">
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg viewBox="0 0 600 250" id="ray-sim-svg" aria-label="Schéma des composantes directe, diffuse et réfléchie du rayonnement solaire">
+              <rect x="0" y="0" width="600" height="205" fill="var(--secondary-soft)"></rect>
+              <rect x="0" y="205" width="600" height="45" fill="var(--surface-container-high)"></rect>
+              <line x1="0" y1="205" x2="600" y2="205" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+
+              <!-- Soleil -->
+              <circle id="sim-sun" cx="120" cy="48" r="22" fill="var(--primary-container)"></circle>
+
+              <!-- Nuage -->
+              <g id="sim-cloud-group" opacity="0.25">
+                <ellipse cx="260" cy="72" rx="58" ry="22" fill="var(--surface-container-low)" stroke="var(--border-muted)" stroke-width="1.5"></ellipse>
+                <ellipse cx="235" cy="64" rx="28" ry="18" fill="var(--surface-container-low)"></ellipse>
+                <ellipse cx="285" cy="66" rx="30" ry="16" fill="var(--surface-container-low)"></ellipse>
+              </g>
+
+              <!-- Panneau incliné -->
+              <g transform="translate(415, 165) rotate(-25)">
+                <rect x="0" y="0" width="85" height="12" rx="2" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+                <line x1="0" y1="0" x2="85" y2="0" stroke="var(--primary-container)" stroke-width="2"></line>
+              </g>
+              <line x1="452" y1="168" x2="452" y2="205" stroke="var(--on-surface)" stroke-width="3"></line>
+
+              <!-- Rayons -->
+              <line id="ray-direct" x1="138" y1="62" x2="438" y2="155" stroke="var(--data-2)" stroke-width="4" stroke-linecap="round"></line>
+              <text x="275" y="102" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11" fill="var(--tertiary)">Direct (I_dir)</text>
+
+              <path id="ray-diffus" d="M 142 54 Q 255 68 330 84 T 445 148" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="5 4"></path>
+              <text x="315" y="62" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11" fill="var(--secondary)">Diffus (I_dif)</text>
+
+              <polyline id="ray-reflect" points="280,205 375,205 445,165" fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="3 3"></polyline>
+              <text x="332" y="226" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11" fill="var(--positive)">Réfléchi / Albédo (I_réf)</text>
+
+              <text x="455" y="232" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Capteur PV</text>
+            </svg>
+          </div>
+
+          <div class="readout-row">
+            <div class="readout-cell">
+              <div class="mono-label">Direct</div>
+              <div class="r-val" id="out-dir">720 W/m²</div>
+            </div>
+            <div class="readout-cell">
+              <div class="mono-label">Diffus</div>
+              <div class="r-val" id="out-dif">155 W/m²</div>
+            </div>
+            <div class="readout-cell">
+              <div class="mono-label">Réfléchi</div>
+              <div class="r-val" id="out-ref">45 W/m²</div>
+            </div>
+            <div class="readout-cell" style="background: var(--tertiary-soft);">
+              <div class="mono-label" style="color: var(--tertiary);">Global (G)</div>
+              <div class="r-val" id="out-glob" style="color: var(--tertiary);">920 W/m²</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="mono-label" style="color: var(--secondary); margin-bottom: var(--space-xs);">1.3 · Puissance vs Énergie &amp; facteurs de disponibilité</div>
+          <h3 class="subhead">Ne pas confondre $\text{W/m}^2$ et $\text{kWh/m}^2$</h3>
+          <p>
+            Dans l’étude du gisement solaire, deux grandeurs fondamentales sont distinguées :
+          </p>
+          <ul>
+            <li><strong>La puissance surfacique (Irradiance ou éclairement $G$)</strong> : c’est un flux instantané reçu par mètre carré, mesuré en <strong>$\text{W/m}^2$</strong> (watt par mètre carré). En plein midi clair, $G \approx 900\text{–}1000\text{ W/m}^2$.</li>
+            <li><strong>L’énergie surfacique (Irradiation ou ensoleillement $H$)</strong> : c’est l’accumulation de la puissance sur une durée $t$, mesurée en <strong>$\text{Wh/m}^2$</strong> ou <strong>$\text{kWh/m}^2$</strong> (par jour ou par an).</li>
+          </ul>
+
+          <div class="aside-box" style="margin: var(--space-md) 0;">
+            <div class="mono-label" style="color: var(--secondary); margin-bottom: var(--space-xs);">Calculateur express : Puissance $\leftrightarrow$ Énergie</div>
+            <div class="viz-controls">
+              <div class="control-group" style="flex: 1 1 120px;">
+                <label class="control-label" for="calc-power">Irradiance moyenne ($\text{W/m}^2$)</label>
+                <input type="number" id="calc-power" value="800" min="0" max="1400" oninput="updatePowerEnergyCalc()">
+              </div>
+              <div class="control-group" style="flex: 1 1 110px;">
+                <label class="control-label" for="calc-hours">Durée (heures)</label>
+                <input type="number" id="calc-hours" value="6" min="0" max="24" step="0.5" oninput="updatePowerEnergyCalc()">
+              </div>
+              <div class="control-group" style="flex: 1 1 110px;">
+                <label class="control-label" for="calc-area">Surface ($\text{m}^2$)</label>
+                <input type="number" id="calc-area" value="10" min="0.5" max="1000" step="0.5" oninput="updatePowerEnergyCalc()">
+              </div>
+            </div>
+            <div class="readout-row" style="margin-top: var(--space-sm);">
+              <div class="readout-cell" style="background: var(--surface-container-low);">
+                <div class="mono-label">Énergie reçue / m²</div>
+                <div class="r-val" id="res-energy-m2">4,80 kWh/m²</div>
+              </div>
+              <div class="readout-cell" style="background: var(--surface-container-low);">
+                <div class="mono-label">Énergie totale sur la surface</div>
+                <div class="r-val" id="res-energy-tot">48,0 kWh</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mono-label" style="color: var(--secondary); margin-bottom: var(--space-xs);">Disponibilité du rayonnement solaire</div>
+          <p style="font-size: 0.94rem;">
+            L’énergie disponible varie selon quatre paramètres principaux : la <strong>latitude</strong> (qui fixe la hauteur maximale du Soleil et la masse d’air traversée), les <strong>saisons</strong> (inclinaison de l’axe terrestre modifiant la durée du jour et la hauteur solaire), l’<strong>heure de la journée</strong> (angle d’incidence nul au lever/coucher, maximal au midi solaire) et les <strong>conditions météorologiques</strong> (nuages, poussières, humidité).
+          </p>
+        </div>
+      </div>
+
+      <!-- Gisement solaire au Maroc -->
+      <div class="viz-shell">
+        <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+          <span class="tag-slate">Carte interactive 1C</span>
+          <span class="mono-label">1.4 · Gisement solaire au Maroc (ordres de grandeur)</span>
+        </div>
+        <div class="split-2">
+          <div>
+            <h3 class="subhead">Un potentiel solaire parmi les plus élevés du bassin méditerranéen</h3>
+            <p>
+              Par sa situation géographique, le Maroc bénéficie d’un ensoleillement exceptionnel : en moyenne nationale autour de <strong>5 kWh/m²/jour</strong> (soit environ 1 800 à 2 200+ kWh/m²/an et de 2 600 à plus de 3 400 heures d’ensoleillement annuel selon la latitude et le relief). Sélectionnez une grande zone géographique sur le schéma pour consulter ses caractéristiques typiques.
+            </p>
+            <div class="viz-controls" style="margin-bottom: var(--space-md);">
+              <button class="btn btn-secondary btn-sm btn-active" id="ma-btn-sud" onclick="selectMoroccoZone('sud')">Sud-Est &amp; Présaharien (Ouarzazate, Errachidia)</button>
+              <button class="btn btn-secondary btn-sm" id="ma-btn-sahara" onclick="selectMoroccoZone('sahara')">Provinces du Sud (Laâyoune, Dakhla)</button>
+              <button class="btn btn-secondary btn-sm" id="ma-btn-centre" onclick="selectMoroccoZone('centre')">Centre &amp; Intérieur (Marrakech, Fès)</button>
+              <button class="btn btn-secondary btn-sm" id="ma-btn-nord" onclick="selectMoroccoZone('nord')">Nord &amp; Littoral (Tanger, Rabat, Casa)</button>
+            </div>
+            <div class="figure-card" id="morocco-detail-card" style="background: var(--background);">
+              <div class="mono-label" id="ma-zone-tag" style="color: var(--tertiary);">Zone Sud-Est &amp; Présaharienne</div>
+              <h4 class="subhead" id="ma-zone-title" style="margin-top: var(--space-xs);">Ouarzazate · Errachidia · Zagora · Tata</h4>
+              <p id="ma-zone-desc" style="font-size: 0.94rem;">
+                Cœur du potentiel solaire marocain (où est notamment implanté le complexe Noor Ouarzazate). Ciel très dégagé la majeure partie de l’année, très forte proportion de rayonnement direct, idéale pour le PV et le solaire thermodynamique.
+              </p>
+              <div class="readout-row">
+                <div class="readout-cell">
+                  <div class="mono-label">Irradiation moyenne</div>
+                  <div class="r-val" id="ma-zone-irr">~5,6–6,2 kWh/m²/j</div>
+                </div>
+                <div class="readout-cell">
+                  <div class="mono-label">Ensoleillement annuel</div>
+                  <div class="r-val" id="ma-zone-hrs">~3 200–3 500 h/an</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-frame" style="padding: var(--space-md);">
+            <svg viewBox="0 0 420 340" aria-label="Schéma zoné du gisement solaire au Maroc">
+              <rect x="0" y="0" width="420" height="340" fill="var(--background)"></rect>
+              <text x="16" y="26" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">CARTE SCHÉMATIQUE PAR ZONES CLIMATIQUES</text>
+
+              <!-- Silhouettes stylisées de zones climatiques du Maroc -->
+              <!-- Nord & Littoral -->
+              <path id="ma-poly-nord" class="hotspot-btn" onclick="selectMoroccoZone('nord')"
+                    d="M 195 45 L 275 55 L 295 85 L 235 105 L 175 110 L 160 80 Z"
+                    fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"></path>
+              <text x="225" y="82" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--secondary)" text-anchor="middle" pointer-events="none">Nord / Littoral</text>
+
+              <!-- Centre & Atlas -->
+              <path id="ma-poly-centre" class="hotspot-btn" onclick="selectMoroccoZone('centre')"
+                    d="M 160 110 L 235 105 L 285 95 L 265 148 L 195 162 L 145 145 Z"
+                    fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2"></path>
+              <text x="215" y="134" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--tertiary)" text-anchor="middle" pointer-events="none">Centre / Intérieur</text>
+
+              <!-- Sud-Est & Présaharien -->
+              <path id="ma-poly-sud" class="hotspot-btn" onclick="selectMoroccoZone('sud')"
+                    d="M 195 162 L 265 148 L 325 125 L 330 185 L 245 215 L 175 198 Z"
+                    fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"></path>
+              <text x="255" y="176" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)" text-anchor="middle" pointer-events="none">Sud-Est</text>
+              <text x="255" y="191" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)" text-anchor="middle" pointer-events="none">(Ouarzazate)</text>
+
+              <!-- Provinces du Sud / Sahara -->
+              <path id="ma-poly-sahara" class="hotspot-btn" onclick="selectMoroccoZone('sahara')"
+                    d="M 145 198 L 245 215 L 235 280 L 140 315 L 95 315 L 118 242 Z"
+                    fill="var(--warning-soft)" stroke="var(--data-4)" stroke-width="2"></path>
+              <text x="172" y="256" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--data-4)" text-anchor="middle" pointer-events="none">Provinces du Sud</text>
+              <text x="172" y="271" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-4)" text-anchor="middle" pointer-events="none">(Laâyoune / Dakhla)</text>
+
+              <!-- Légende -->
+              <rect x="275" y="245" width="128" height="76" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"></rect>
+              <text x="285" y="264" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)">ORDRE D’IRRADIATION</text>
+              <circle cx="292" cy="280" r="5" fill="var(--primary-container)" stroke="var(--on-surface)"></circle>
+              <text x="304" y="284" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Très fort (&gt; 5,6)</text>
+              <circle cx="292" cy="298" r="5" fill="var(--tertiary-soft)" stroke="var(--tertiary)"></circle>
+              <text x="304" y="302" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Fort (~4,8–5,4)</text>
+              <text x="285" y="315" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">(kWh/m²/jour)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE 2 : PRINCIPE DE CONVERSION PHOTOVOLTAÏQUE                 -->
+    <!-- ================================================================ -->
+    <section class="course-section" id="partie-2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Partie 2</span>
+          <span class="dossier-meta">Effet photovoltaïque, photons &amp; théorie des bandes</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-mark-p2" onclick="togglePartDone('p2')">
+          <i data-lucide="check-circle" width="16" height="16"></i> Marquer comme révisée
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">Comment un photon libère un électron dans un semi-conducteur</h2>
+        <p>
+          L’<strong>effet photovoltaïque</strong> (mis en évidence par Edmond Becquerel en 1839) est la création directe d’une tension et d’un courant électrique lorsqu’un matériau semi-conducteur absorbe des photons. Pour comprendre ce mécanisme, il faut relier l’énergie du photon à la structure en bandes d’énergie des électrons dans le solide.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="figure-card">
+          <div class="index-num">Concept A</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Bande de valence ($B_V$)</h3>
+          <p style="font-size: 0.94rem;">
+            Bande d’énergie la plus élevée occupée par les électrons à basse température ($0\text{ K}$). Les électrons y participent aux liaisons covalentes entre atomes et sont <strong>liés</strong> : ils ne peuvent pas conduire le courant.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="index-num">Concept B</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Bande de conduction ($B_C$)</h3>
+          <p style="font-size: 0.94rem;">
+            Bande d’énergie supérieure, vide au zéro absolu. Lorsqu’un électron y accède grâce à un apport d’énergie, il devient <strong>libre</strong> de se déplacer dans le cristal et participe à la conduction électrique.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="index-num">Concept C</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Gap ($E_g$) &amp; Niveau de Fermi ($E_F$)</h3>
+          <p style="font-size: 0.94rem;">
+            La <strong>bande interdite (Gap $E_g$)</strong> est l’écart énergétique entre $B_V$ et $B_C$ ($1{,}12\text{ eV}$ pour Si). Le <strong>niveau de Fermi ($E_F$)</strong> repère le niveau énergétique dont la probabilité d’occupation vaut $50\,\%$ (au milieu du gap pour un semi-conducteur pur).
+          </p>
+        </div>
+      </div>
+
+      <!-- Simulateur interactif 2A : Conducteur vs Isolant vs Semi-conducteur -->
+      <div class="split-2">
+        <div class="viz-shell">
+          <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+            <span class="tag-slate">Schéma interactif 2A</span>
+            <span class="mono-label">Structure de bandes</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">Comparer Conducteur, Semi-conducteur et Isolant</h3>
+          <div class="viz-controls">
+            <button class="btn btn-secondary btn-sm" id="mat-btn-cond" onclick="selectMaterialBand('conducteur')">Conducteur (Métal)</button>
+            <button class="btn btn-secondary btn-sm btn-active" id="mat-btn-semi" onclick="selectMaterialBand('semiconducteur')">Semi-conducteur (Si)</button>
+            <button class="btn btn-secondary btn-sm" id="mat-btn-isol" onclick="selectMaterialBand('isolant')">Isolant</button>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 540 250" aria-label="Diagramme comparatif des bandes d'énergie">
+              <rect x="0" y="0" width="540" height="250" fill="var(--background)"></rect>
+              <!-- Echelle énergie -->
+              <line x1="48" y1="220" x2="48" y2="25" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <polygon points="48,18 43,28 53,28" fill="var(--on-surface)"></polygon>
+              <text x="20" y="130" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" transform="rotate(-90 20 130)" text-anchor="middle">Énergie (eV)</text>
+
+              <!-- Bande de conduction -->
+              <rect id="band-bc-rect" x="115" y="42" width="210" height="62" rx="3" fill="var(--band-conduction)" opacity="0.22" stroke="var(--band-conduction)" stroke-width="1.5"></rect>
+              <text id="band-bc-text" x="220" y="77" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--positive)" text-anchor="middle">Bande de conduction (B_C)</text>
+
+              <!-- Niveau de Fermi -->
+              <line id="band-ef-line" x1="100" y1="132" x2="340" y2="132" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="6 4"></line>
+              <text id="band-ef-text" x="352" y="136" font-family="Geist Mono, monospace" font-size="11" fill="var(--data-4)">Niveau de Fermi (E_F)</text>
+
+              <!-- Bande interdite flèche -->
+              <line id="band-eg-line" x1="365" y1="104" x2="365" y2="160" stroke="var(--secondary)" stroke-width="2"></line>
+              <text id="band-eg-text" x="376" y="118" font-family="Geist Mono, monospace" font-weight="600" font-size="12" fill="var(--secondary)">E_g = 1,12 eV</text>
+
+              <!-- Bande de valence -->
+              <rect id="band-bv-rect" x="115" y="160" width="210" height="60" rx="3" fill="var(--band-valence)" opacity="0.22" stroke="var(--band-valence)" stroke-width="1.5"></rect>
+              <text id="band-bv-text" x="220" y="194" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--secondary)" text-anchor="middle">Bande de valence (B_V)</text>
+            </svg>
+          </div>
+          <div class="feedback-box" id="mat-band-desc">
+            <strong>Semi-conducteur (Silicium) :</strong> Le gap vaut environ $E_g = 1{,}12\text{ eV}$ à $300\text{ K}$. À l’obscurité à froid il est isolant, mais l’énergie des photons solaires suffit à faire sauter les électrons de $B_V$ vers $B_C$, créant des paires électron-trou.
+          </div>
+        </div>
+
+        <!-- Simulateur interactif 2B : Transfert Photon -> Electron -->
+        <div class="viz-shell">
+          <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+            <span class="tag-warm">Animation 2B</span>
+            <span class="mono-label">Transfert photon → électron (Silicium $E_g = 1{,}12\text{ eV}$)</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">Impact de la longueur d’onde $\lambda$ sur la conversion</h3>
+
+          <div class="viz-controls">
+            <div class="control-group" style="flex: 1 1 210px;">
+              <label class="control-label" for="photon-lambda-slider">Longueur d’onde $\lambda$ : <span id="photon-lambda-val">550</span> nm</label>
+              <input type="range" id="photon-lambda-slider" min="280" max="1500" step="10" value="550" oninput="updatePhotonSim()">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="firePhotonAnimation()">
+              <i data-lucide="zap" width="15" height="15"></i> Envoyer un photon
+            </button>
+          </div>
+
+          <div class="viz-controls">
+            <button class="btn btn-secondary btn-sm" onclick="setPhotonPreset(350)">UV (350 nm)</button>
+            <button class="btn btn-secondary btn-sm" onclick="setPhotonPreset(550)">Vert (550 nm)</button>
+            <button class="btn btn-secondary btn-sm" onclick="setPhotonPreset(950)">Proche IR (950 nm)</button>
+            <button class="btn btn-secondary btn-sm" onclick="setPhotonPreset(1350)">IR lointain (1350 nm)</button>
+          </div>
+
+          <div class="svg-frame">
+            <svg viewBox="0 0 540 230" id="photon-anim-svg" aria-label="Animation du transfert d'énergie d'un photon à un électron">
+              <rect x="0" y="0" width="540" height="230" fill="var(--background)"></rect>
+              <!-- Bandes -->
+              <rect x="140" y="28" width="350" height="58" rx="4" fill="var(--band-conduction)" opacity="0.18" stroke="var(--band-conduction)"></rect>
+              <text x="480" y="46" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)" text-anchor="end">Bande de conduction (B_C)</text>
+
+              <rect x="140" y="86" width="350" height="68" fill="var(--surface-container)" opacity="0.55"></rect>
+              <text x="315" y="124" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">Bande interdite (E_g = 1,12 eV)</text>
+
+              <rect x="140" y="154" width="350" height="58" rx="4" fill="var(--band-valence)" opacity="0.18" stroke="var(--band-valence)"></rect>
+              <text x="480" y="202" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)" text-anchor="end">Bande de valence (B_V)</text>
+
+              <!-- Photon entrant -->
+              <g id="anim-photon" transform="translate(45, 180)">
+                <path d="M -22 0 Q -15 -8 -8 0 T 6 0 T 20 0" fill="none" stroke="var(--data-2)" stroke-width="2.5"></path>
+                <circle cx="22" cy="0" r="5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1"></circle>
+                <text x="-12" y="-12" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">hν</text>
+              </g>
+
+              <!-- Electron & Trou -->
+              <circle id="anim-hole" cx="290" cy="182" r="11" fill="none" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="3 2" opacity="0"></circle>
+              <text id="anim-hole-lbl" x="290" y="186" font-family="Geist Mono, monospace" font-weight="700" font-size="11" fill="var(--data-4)" text-anchor="middle" opacity="0">+</text>
+
+              <g id="anim-electron" transform="translate(290, 182)">
+                <circle cx="0" cy="0" r="11" fill="var(--secondary)"></circle>
+                <text x="0" y="4" font-family="Geist Mono, monospace" font-weight="700" font-size="11" fill="var(--on-primary)" text-anchor="middle">e⁻</text>
+              </g>
+
+              <!-- Thermalisation éventuelle -->
+              <g id="anim-heat" opacity="0">
+                <path d="M 325 46 Q 345 36 365 46 T 405 46" fill="none" stroke="var(--data-4)" stroke-width="2"></path>
+                <text x="365" y="64" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11" fill="var(--data-4)" text-anchor="middle">Chaleur (thermalisation)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="readout-row">
+            <div class="readout-cell">
+              <div class="mono-label">Énergie photon</div>
+              <div class="r-val" id="photon-e-ev">2,25 eV</div>
+            </div>
+            <div class="readout-cell">
+              <div class="mono-label">En Joules</div>
+              <div class="r-val" id="photon-e-j">3,61×10⁻¹⁹ J</div>
+            </div>
+            <div class="readout-cell">
+              <div class="mono-label">Perte thermique</div>
+              <div class="r-val" id="photon-e-loss">1,13 eV</div>
+            </div>
+          </div>
+          <div class="feedback-box is-ok" id="photon-status-box">
+            <strong>Paire électron-trou créée :</strong> $E_{\text{ph}} = 2{,}25\text{ eV} \ge 1{,}12\text{ eV}$. L’électron saute dans la bande de conduction, laissant un trou ($+$) dans la bande de valence ; l’excès ($1{,}13\text{ eV}$) est dissipé en chaleur.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE 3 : LA CELLULE PHOTOVOLTAÏQUE                             -->
+    <!-- ================================================================ -->
+    <section class="course-section" id="partie-3">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Partie 3</span>
+          <span class="dossier-meta">Structure de la cellule, dopage N/P &amp; jonction PN</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-mark-p3" onclick="togglePartDone('p3')">
+          <i data-lucide="check-circle" width="16" height="16"></i> Marquer comme révisée
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">Architecture d’une cellule solaire et mécanisme de la jonction PN</h2>
+        <p>
+          Créer une paire électron-trou ne suffit pas à produire un courant utilisable : sans champ électrique pour séparer les charges, l’électron et le trou se recombineraient aussitôt. C’est le rôle de la <strong>jonction PN</strong>, formée en assemblant deux couches de silicium différemment dopées.
+        </p>
+      </div>
+
+      <!-- Dopage N vs Dopage P -->
+      <div class="split-equal">
+        <div class="figure-card">
+          <div class="tag-slate" style="margin-bottom: var(--space-xs);">3.1 · Dopage de type N (Donneur)</div>
+          <h3 class="subhead">Excès d’électrons (Colonne V : Phosphore $P$)</h3>
+          <p style="font-size: 0.94rem;">
+            On introduit dans le silicium pur (tétravalent, 4 électrons de valence) des atomes d’impuretés <strong>pentavalentes</strong> (5 électrons de valence), appelées <strong>impuretés donneuses</strong> (ex. Phosphore $P$, Arsenic $As$). Quatre électrons assurent les liaisons covalentes avec les atomes de Si voisins ; le 5<sup>e</sup> électron reste très faiblement lié et devient libre de conduire le courant.
+          </p>
+          <p style="font-size: 0.92rem; color: var(--secondary); font-weight: 600;">
+            Porteurs majoritaires : Électrons ($e^-$) · Niveau de Fermi $E_F$ déplacé vers $B_C$.
+          </p>
+          <div class="svg-frame" style="margin-top: var(--space-sm); padding: var(--space-sm);">
+            <svg viewBox="0 0 280 130" aria-label="Réseau cristallin du silicium dopé N au phosphore">
+              <rect x="0" y="0" width="280" height="130" fill="var(--background)"></rect>
+              <!-- Liaisons -->
+              <line x1="70" y1="65" x2="210" y2="65" stroke="var(--border-muted)" stroke-width="2"></line>
+              <line x1="140" y1="22" x2="140" y2="108" stroke="var(--border-muted)" stroke-width="2"></line>
+              <!-- Atomes Si -->
+              <circle cx="70" cy="65" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="70" y="69" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <circle cx="210" cy="65" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="210" y="69" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <circle cx="140" cy="24" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="140" y="28" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <circle cx="140" cy="106" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="140" y="110" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <!-- Atome donneur P -->
+              <circle cx="140" cy="65" r="19" fill="var(--silicon-n)" stroke="var(--secondary)" stroke-width="2"></circle>
+              <text x="140" y="69" font-family="Geist Mono, monospace" font-size="12" font-weight="700" fill="var(--secondary)" text-anchor="middle">P (+5)</text>
+              <!-- 5e électron libre -->
+              <circle cx="182" cy="36" r="9" fill="var(--secondary)"></circle>
+              <text x="182" y="40" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary)" text-anchor="middle">e⁻</text>
+              <text x="236" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--secondary)" text-anchor="middle">Électron libre</text>
+            </svg>
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="tag-warm" style="margin-bottom: var(--space-xs);">3.1 · Dopage de type P (Accepteur)</div>
+          <h3 class="subhead">Excès de trous (Colonne III : Bore $B$)</h3>
+          <p style="font-size: 0.94rem;">
+            On introduit des atomes d’impuretés <strong>trivalentes</strong> (3 électrons de valence), appelées <strong>impuretés accepteuses</strong> (ex. Bore $B$, Gallium $Ga$). Il manque un électron pour compléter la 4<sup>e</sup> liaison covalente : ce vide électronique constitue une charge positive mobile appelée <strong>trou ($h^+$)</strong>.
+          </p>
+          <p style="font-size: 0.92rem; color: var(--tertiary); font-weight: 600;">
+            Porteurs majoritaires : Trous ($h^+$) · Niveau de Fermi $E_F$ déplacé vers $B_V$.
+          </p>
+          <div class="svg-frame" style="margin-top: var(--space-sm); padding: var(--space-sm);">
+            <svg viewBox="0 0 280 130" aria-label="Réseau cristallin du silicium dopé P au bore">
+              <rect x="0" y="0" width="280" height="130" fill="var(--background)"></rect>
+              <!-- Liaisons -->
+              <line x1="70" y1="65" x2="210" y2="65" stroke="var(--border-muted)" stroke-width="2"></line>
+              <line x1="140" y1="22" x2="140" y2="108" stroke="var(--border-muted)" stroke-width="2"></line>
+              <!-- Atomes Si -->
+              <circle cx="70" cy="65" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="70" y="69" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <circle cx="210" cy="65" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="210" y="69" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <circle cx="140" cy="24" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="140" y="28" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <circle cx="140" cy="106" r="16" fill="var(--surface-container)" stroke="var(--on-surface-variant)"></circle>
+              <text x="140" y="110" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">Si</text>
+              <!-- Atome accepteur B -->
+              <circle cx="140" cy="65" r="19" fill="var(--silicon-p)" stroke="var(--data-4)" stroke-width="2"></circle>
+              <text x="140" y="69" font-family="Geist Mono, monospace" font-size="12" font-weight="700" fill="var(--data-4)" text-anchor="middle">B (+3)</text>
+              <!-- Trou -->
+              <circle cx="176" cy="65" r="9" fill="var(--background)" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="3 2"></circle>
+              <text x="176" y="69" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--data-4)" text-anchor="middle">+</text>
+              <text x="234" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--data-4)" text-anchor="middle">Trou (lacune)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cellule PV interactive + Animation Jonction PN -->
+      <div class="viz-shell">
+        <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+          <span class="tag-warm">Anatomie &amp; Animation 3A</span>
+          <span class="mono-label">3.2 · Cliquez sur chaque couche · Animez la jonction PN</span>
+        </div>
+        <div class="viz-controls">
+          <button class="btn btn-primary btn-sm" id="pn-mode-light" onclick="setPNMode('light')">
+            <i data-lucide="sun" width="15" height="15"></i> Sous éclairement (Production)
+          </button>
+          <button class="btn btn-secondary btn-sm" id="pn-mode-dark" onclick="setPNMode('dark')">
+            <i data-lucide="moon" width="15" height="15"></i> À l’obscurité (Équilibre ZCE)
+          </button>
+          <div class="control-group" style="min-width: 180px;">
+            <label class="control-label" for="irradiance-cell-slider">Éclairement : <span id="cell-irr-val">1000</span> W/m²</label>
+            <input type="range" id="irradiance-cell-slider" min="0" max="1000" step="100" value="1000" oninput="updateCellIrradiance()">
+          </div>
+        </div>
+        <div class="viz-controls" aria-label="Sélection rapide des couches de la cellule">
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('contacts-avant')">Grille avant (−)</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('antireflet')">Antireflet</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('silicium-n')">Silicium N</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('jonction-pn')">Jonction PN</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('silicium-p')">Silicium P</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('contact-arriere')">Contact arrière (+)</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectCellPart('circuit')">Circuit</button>
+        </div>
+
+        <div class="split-2">
+          <div class="svg-frame">
+            <svg viewBox="0 0 600 330" id="cell-interactive-svg" aria-label="Coupe interactive d'une cellule photovoltaïque et animation de la jonction PN">
+              <rect x="0" y="0" width="600" height="330" fill="var(--background)"></rect>
+
+              <!-- Photons incidents -->
+              <g id="cell-photons-layer"></g>
+
+              <!-- Contacts avant -->
+              <g class="hotspot-btn" onclick="selectCellPart('contacts-avant')">
+                <rect x="85" y="72" width="38" height="12" fill="var(--on-surface)" rx="2"></rect>
+                <rect x="200" y="72" width="38" height="12" fill="var(--on-surface)" rx="2"></rect>
+                <rect x="315" y="72" width="38" height="12" fill="var(--on-surface)" rx="2"></rect>
+                <text x="219" y="64" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)" text-anchor="middle">Grille contact avant (−)</text>
+              </g>
+
+              <!-- Couche antireflet -->
+              <g class="hotspot-btn" onclick="selectCellPart('antireflet')">
+                <rect x="55" y="84" width="330" height="14" fill="var(--secondary)" opacity="0.82"></rect>
+                <text x="220" y="95" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="10" fill="var(--on-primary)" text-anchor="middle">Couche antireflet (ARC)</text>
+              </g>
+
+              <!-- Silicium dopé N -->
+              <g class="hotspot-btn" onclick="selectCellPart('silicium-n')">
+                <rect x="55" y="98" width="330" height="48" fill="var(--silicon-n)" stroke="var(--secondary)" stroke-width="1"></rect>
+                <text x="70" y="126" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--secondary)">Silicium dopé N (donneurs + e⁻)</text>
+              </g>
+
+              <!-- Jonction PN / ZCE -->
+              <g class="hotspot-btn" onclick="selectCellPart('jonction-pn')">
+                <rect x="55" y="146" width="330" height="44" fill="var(--depletion-zone)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+                <text x="70" y="165" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--tertiary)">Jonction PN / Zone de charge d’espace</text>
+                <!-- Champ électrique interne E -->
+                <line x1="340" y1="154" x2="340" y2="184" stroke="var(--tertiary)" stroke-width="2"></line>
+                <polygon points="340,187 336,179 344,179" fill="var(--tertiary)"></polygon>
+                <text x="352" y="173" font-family="Geist Mono, monospace" font-weight="600" font-size="11" fill="var(--tertiary)">E_int (N→P)</text>
+              </g>
+
+              <!-- Silicium dopé P -->
+              <g class="hotspot-btn" onclick="selectCellPart('silicium-p')">
+                <rect x="55" y="190" width="330" height="82" fill="var(--silicon-p)" stroke="var(--data-4)" stroke-width="1"></rect>
+                <text x="70" y="236" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--data-4)">Silicium dopé P (accepteurs + trous)</text>
+              </g>
+
+              <!-- Contact arrière -->
+              <g class="hotspot-btn" onclick="selectCellPart('contact-arriere')">
+                <rect x="55" y="272" width="330" height="16" fill="var(--on-surface-variant)"></rect>
+                <text x="220" y="284" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)" text-anchor="middle">Contact métallique arrière pleine face (+)</text>
+              </g>
+
+              <!-- Circuit extérieur et charge -->
+              <g class="hotspot-btn" onclick="selectCellPart('circuit')">
+                <polyline points="353,78 495,78 495,155" fill="none" stroke="var(--on-surface)" stroke-width="2.5"></polyline>
+                <polyline points="495,205 495,280 385,280" fill="none" stroke="var(--on-surface)" stroke-width="2.5"></polyline>
+                <circle id="load-lamp" cx="495" cy="180" r="24" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></circle>
+                <text x="495" y="184" font-family="Geist Mono, monospace" font-weight="700" font-size="11" fill="var(--on-surface)" text-anchor="middle">Charge</text>
+                <text x="530" y="135" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">e⁻</text>
+                <text x="530" y="230" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-4)">I</text>
+              </g>
+
+              <!-- Porteurs animés -->
+              <g id="cell-carriers-layer"></g>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="figure-card" id="cell-part-detail" style="background: var(--background);">
+              <div class="mono-label" id="cell-part-tag" style="color: var(--secondary);">Élément sélectionné</div>
+              <h4 class="subhead" id="cell-part-title" style="margin-top: var(--space-xs);">Jonction PN (Zone de charge d’espace)</h4>
+              <p id="cell-part-desc" style="font-size: 0.94rem;">
+                Interface entre le silicium N et le silicium P. Lors de la mise en contact, des électrons de N diffusent vers P et se recombinent avec les trous, laissant des ions fixes positifs côté N et négatifs côté P. Ce déséquilibre crée un champ électrique interne permanent dirigé de N vers P qui sépare les paires électron-trou créées par la lumière.
+              </p>
+            </div>
+
+            <div class="aside-box">
+              <div class="mono-label" style="color: var(--secondary); margin-bottom: var(--space-xs);">Fonctionnement étape par étape</div>
+              <ol style="font-size: 0.9rem; margin-bottom: 0;">
+                <li><strong>Absorption :</strong> Les photons traversent la couche antireflet et créent des paires électron-trou dans le silicium.</li>
+                <li><strong>Séparation :</strong> Le champ électrique interne de la jonction PN chasse les électrons vers la couche <strong>N (−)</strong> et les trous vers la couche <strong>P (+)</strong>.</li>
+                <li><strong>Collecte :</strong> Les contacts métalliques recueillent ces charges.</li>
+                <li><strong>Circulation :</strong> Dans le circuit extérieur, les électrons vont de la borne N vers la borne P, alimentant la charge (courant conventionnel $I$ de P vers N).</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE 4 : CELLULES, MODULES ET FABRICATION                      -->
+    <!-- ================================================================ -->
+    <section class="course-section" id="partie-4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Partie 4</span>
+          <span class="dossier-meta">De la cellule au champ PV · Étapes de fabrication</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-mark-p4" onclick="togglePartDone('p4')">
+          <i data-lucide="check-circle" width="16" height="16"></i> Marquer comme révisée
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">Cellules, panneaux, champs photovoltaïques et chaîne de fabrication</h2>
+        <p>
+          Une seule cellule solaire en silicium ne délivre qu’une tension très modeste (environ $0{,}5\text{ à }0{,}6\text{ V}$) et reste mécaniquement fragile. Pour obtenir des tensions exploitables et protéger les cellules des intempéries, on les assemble et on les encapsule en <strong>modules (panneaux)</strong>, eux-mêmes regroupés en <strong>champs photovoltaïques</strong>.
+        </p>
+      </div>
+
+      <!-- 4.1 Association série / parallèle : Cellule -> Module -> Champ -->
+      <div class="viz-shell">
+        <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+          <span class="tag-slate">Simulateur 4A</span>
+          <span class="mono-label">4.1 · Cellule · Panneau (Série) · Champ (Série + Parallèle)</span>
+        </div>
+        <h3 class="subhead" style="margin: 0;">Pourquoi connecter les cellules en série dans un module ?</h3>
+        <p style="font-size: 0.94rem;">
+          Dans un module, les cellules sont câblées <strong>en série</strong> ($N_s$) : leurs tensions s’additionnent ($U_{\text{module}} = N_s \times U_{\text{cell}}$) tandis que le courant reste égal à celui d’une cellule ($I_{\text{module}} = I_{\text{cell}}$). Pour augmenter la puissance globale d’un <strong>champ photovoltaïque</strong>, on connecte ensuite plusieurs chaînes de modules en série et/ou <strong>en parallèle</strong> ($N_p$) afin d’additionner les courants ($I_{\text{champ}} = N_p \times I_{\text{string}}$).
+        </p>
+
+        <div class="viz-controls">
+          <div class="control-group" style="flex: 1 1 170px;">
+            <label class="control-label" for="ns-select">Cellules en série ($N_s$)</label>
+            <select id="ns-select" onchange="updateArraySim()">
+              <option value="1">1 cellule isolée</option>
+              <option value="36">36 cellules (module 12 V)</option>
+              <option value="60" selected>60 cellules (module standard)</option>
+              <option value="72">72 cellules (module grande taille)</option>
+            </select>
+          </div>
+          <div class="control-group" style="flex: 1 1 170px;">
+            <label class="control-label" for="np-slider">Chaînes en parallèle ($N_p$) : <span id="np-val">2</span></label>
+            <input type="range" id="np-slider" min="1" max="6" value="2" oninput="updateArraySim()">
+          </div>
+          <div class="control-group" style="flex: 1 1 170px;">
+            <label class="control-label" for="cell-v-input">Tension par cellule ($U_{\text{cell}}$, V)</label>
+            <input type="number" id="cell-v-input" value="0.55" min="0.4" max="0.7" step="0.01" oninput="updateArraySim()">
+          </div>
+          <div class="control-group" style="flex: 1 1 170px;">
+            <label class="control-label" for="cell-i-input">Courant par cellule ($I_{\text{cell}}$, A)</label>
+            <input type="number" id="cell-i-input" value="9.0" min="1" max="15" step="0.5" oninput="updateArraySim()">
+          </div>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 640 190" id="array-viz-svg" aria-label="Comparaison visuelle entre une cellule, un panneau et un champ photovoltaïque">
+            <rect x="0" y="0" width="640" height="190" fill="var(--background)"></rect>
+            <!-- Bloc 1 : Cellule -->
+            <text x="85" y="24" font-family="Geist Mono, monospace" font-weight="600" font-size="11" fill="var(--secondary)" text-anchor="middle">1. CELLULE</text>
+            <rect x="52" y="55" width="66" height="66" rx="3" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+            <line x1="65" y1="55" x2="65" y2="121" stroke="var(--surface-container-low)" stroke-width="1"></line>
+            <line x1="85" y1="55" x2="85" y2="121" stroke="var(--surface-container-low)" stroke-width="1"></line>
+            <line x1="105" y1="55" x2="105" y2="121" stroke="var(--surface-container-low)" stroke-width="1"></line>
+            <text id="viz-cell-ui" x="85" y="148" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">0,55 V · 9,0 A</text>
+            <text x="85" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">Unité de base</text>
+
+            <!-- Flèche -->
+            <line x1="138" y1="88" x2="178" y2="88" stroke="var(--outline-variant)" stroke-width="2"></line>
+            <polygon points="182,88 174,83 174,93" fill="var(--secondary)"></polygon>
+
+            <!-- Bloc 2 : Module -->
+            <text x="275" y="24" font-family="Geist Mono, monospace" font-weight="600" font-size="11" fill="var(--secondary)" text-anchor="middle">2. MODULE / PANNEAU (N_s série)</text>
+            <g id="viz-module-box">
+              <rect x="200" y="38" width="150" height="96" rx="4" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+              <g id="viz-module-cells"></g>
+            </g>
+            <text id="viz-mod-ui" x="275" y="152" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">33,0 V · 9,0 A</text>
+            <text x="275" y="168" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">Tensions additionnées</text>
+
+            <!-- Flèche -->
+            <line x1="366" y1="88" x2="406" y2="88" stroke="var(--outline-variant)" stroke-width="2"></line>
+            <polygon points="410,88 402,83 402,93" fill="var(--secondary)"></polygon>
+
+            <!-- Bloc 3 : Champ PV -->
+            <text x="520" y="24" font-family="Geist Mono, monospace" font-weight="600" font-size="11" fill="var(--tertiary)" text-anchor="middle">3. CHAMP PV (N_p chaînes)</text>
+            <g id="viz-field-panels"></g>
+            <text id="viz-field-ui" x="520" y="152" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" text-anchor="middle">33,0 V · 18,0 A</text>
+            <text id="viz-field-pw" x="520" y="168" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--tertiary)" text-anchor="middle">Puissance : 594 W</text>
+          </svg>
+        </div>
+
+        <div class="readout-row">
+          <div class="readout-cell">
+            <div class="mono-label">Tension module ($N_s \cdot U_{\text{cell}}$)</div>
+            <div class="r-val" id="arr-u-mod">33,0 V</div>
+          </div>
+          <div class="readout-cell">
+            <div class="mono-label">Courant champ ($N_p \cdot I_{\text{cell}}$)</div>
+            <div class="r-val" id="arr-i-field">18,0 A</div>
+          </div>
+          <div class="readout-cell" style="background: var(--tertiary-soft);">
+            <div class="mono-label" style="color: var(--tertiary);">Puissance totale ($P = U \cdot I$)</div>
+            <div class="r-val" id="arr-p-field" style="color: var(--tertiary);">594 W</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 Étapes de fabrication du panneau -->
+      <div class="viz-shell">
+        <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+          <span class="tag-warm">Processus industriel 4B</span>
+          <span class="mono-label">4.2 · Les 9 étapes de fabrication d’un panneau photovoltaïque</span>
+        </div>
+        <h3 class="subhead" style="margin: 0;">Du sable siliceux au panneau prêt à être installé</h3>
+
+        <div class="step-timeline" id="fab-steps-nav" role="tablist" aria-label="Étapes de fabrication"></div>
+
+        <div class="split-2">
+          <div class="figure-card" style="background: var(--background);">
+            <div class="mono-label" id="fab-step-num" style="color: var(--secondary);">Étape 01 / 09</div>
+            <h4 class="subhead" id="fab-step-title" style="margin-top: var(--space-xs);">Extraction et purification du silicium</h4>
+            <p id="fab-step-desc"></p>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <div class="mono-label" style="color: var(--tertiary);">Point clé d’examen</div>
+              <p id="fab-step-key" style="font-size: 0.9rem; margin: 0;"></p>
+            </div>
+          </div>
+
+          <div class="svg-frame" style="padding: var(--space-md);">
+            <svg viewBox="0 0 460 220" id="fab-step-svg" aria-label="Illustration de l'étape de fabrication sélectionnée"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SYNTHÈSE : FORMULES ET TABLEAUX COMPARATIFS                      -->
+    <!-- ================================================================ -->
+    <section class="course-section" id="formules-tableaux">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Synthèse</span>
+          <span class="dossier-meta">Formulaire complet &amp; 5 tableaux récapitulatifs</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Formules indispensables du cours</h2>
+        <p>Chaque relation physique ci-dessous est accompagnée de la signification exacte de ses symboles, des unités attendues aux examens et de son domaine d’application.</p>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="mono-label" style="color: var(--secondary);">F1 · Rayonnement global</div>
+          <div class="formula-math">$$G = I_{\text{direct}} + I_{\text{diffus}} + I_{\text{réfléchi}}$$</div>
+          <p style="font-size: 0.9rem;">
+            <strong>$G$</strong> : éclairement global ($\text{W/m}^2$). Somme de la composante directe (rayons non déviés), diffuse (ciel/nuages) et réfléchie par le sol (albédo $\rho$).
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="mono-label" style="color: var(--secondary);">F2 · Puissance et énergie solaire</div>
+          <div class="formula-math">$$E = P \times t \qquad \text{et} \qquad H = \int G\,dt$$</div>
+          <p style="font-size: 0.9rem;">
+            <strong>$P$</strong> ou <strong>$G$</strong> : puissance en $\text{W}$ ou $\text{W/m}^2$ ; <strong>$t$</strong> : durée en heures ($\text{h}$) ou secondes ($\text{s}$) ; <strong>$E$</strong> ou <strong>$H$</strong> : énergie en $\text{Wh}$ ($\text{kWh}$) ou $\text{Wh/m}^2$ ($\text{kWh/m}^2$).
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="mono-label" style="color: var(--secondary);">F3 · Énergie d’un photon</div>
+          <div class="formula-math">$$E_{\text{ph}} = h \cdot \nu = \frac{h \cdot c}{\lambda}$$</div>
+          <p style="font-size: 0.9rem;">
+            <strong>$h = 6{,}626 \times 10^{-34}\text{ J}\cdot\text{s}$</strong> (constante de Planck), <strong>$c = 3 \times 10^8\text{ m/s}$</strong> (vitesse de la lumière), <strong>$\nu$</strong> en $\text{Hz}$, <strong>$\lambda$</strong> en $\text{m}$. Rappel : $1\text{ eV} = 1{,}602 \times 10^{-19}\text{ J}$.
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="mono-label" style="color: var(--secondary);">F4 · Seuil d’absorption &amp; thermalisation</div>
+          <div class="formula-math">$$E_{\text{ph}} \ge E_g \qquad \text{et} \qquad E_{\text{th}} = E_{\text{ph}} - E_g$$</div>
+          <p style="font-size: 0.9rem;">
+            <strong>$E_g$</strong> : bande interdite (Gap, $1{,}12\text{ eV}$ pour Si $\Rightarrow \lambda_{\max} \approx 1107\text{ nm}$). Si $E_{\text{ph}} &lt; E_g$, le photon n’est pas absorbé. Si $E_{\text{ph}} &gt; E_g$, l’excès $E_{\text{th}}$ chauffe la cellule.
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="mono-label" style="color: var(--secondary);">F5 · Association série (Module) &amp; parallèle (Champ)</div>
+          <div class="formula-math">$$U_{\text{série}} = N_s \cdot U_{\text{cell}} \quad ; \quad I_{\text{parallèle}} = N_p \cdot I_{\text{chaîne}}$$</div>
+          <p style="font-size: 0.9rem;">
+            <strong>$N_s$</strong> : nombre de cellules en série (le courant reste $I_{\text{cell}}$). <strong>$N_p$</strong> : nombre de chaînes en parallèle (la tension reste $U_{\text{chaîne}}$).
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="mono-label" style="color: var(--secondary);">F6 · Puissance électrique délivrée</div>
+          <div class="formula-math">$$P = U \times I$$</div>
+          <p style="font-size: 0.9rem;">
+            <strong>$P$</strong> en watts ($\text{W}$ ou $\text{Wc}$), <strong>$U$</strong> tension aux bornes en volts ($\text{V}$), <strong>$I$</strong> courant continu en ampères ($\text{A}$).
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Tableaux récapitulatifs -->
+      <div>
+        <h3 class="subhead" style="margin-top: var(--space-md);">Tableaux récapitulatifs de comparaison</h3>
+      </div>
+
+      <!-- Tableau 1 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Composante du rayonnement</th>
+              <th>Origine physique</th>
+              <th>Impact des nuages / atmosphère</th>
+              <th>Contribution au global ($G$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rayonnement direct ($I_{\text{dir}}$)</strong></td>
+              <td>Rayons solaires arrivant en ligne droite du disque solaire sans déviation.</td>
+              <td>Très fortement réduit (voire annulé) par les nuages épais et les aérosols.</td>
+              <td>Majoritaire par ciel clair (~70–85 % à midi).</td>
+            </tr>
+            <tr>
+              <td><strong>Rayonnement diffus ($I_{\text{dif}}$)</strong></td>
+              <td>Lumière dispersée dans toutes les directions par les molécules d’air et nuages.</td>
+              <td>Augmente en proportion relative par temps couvert ou brumeux.</td>
+              <td>~10–25 % par ciel clair, jusqu’à 100 % sous ciel couvert.</td>
+            </tr>
+            <tr>
+              <td><strong>Rayonnement réfléchi ($I_{\text{réf}}$)</strong></td>
+              <td>Rayonnement renvoyé par le sol ou les surfaces environnantes (albédo $\rho$).</td>
+              <td>Dépend du rayonnement incident au sol et de la clarté du sol (neige, sable).</td>
+              <td>Faible sur capteur horizontal ; ~3–15 % sur panneau incliné.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tableau 2 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grandeur</th>
+              <th>Nature physique</th>
+              <th>Unités usuelles</th>
+              <th>Signification pour un système PV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Puissance solaire (Irradiance $G$)</strong></td>
+              <td>Flux instantané d’énergie lumineuse par unité de surface.</td>
+              <td>$\text{W/m}^2$ (ou $\text{kW/m}^2$)</td>
+              <td>Détermine le courant instantané produit par le panneau (référence STC : $1000\text{ W/m}^2$).</td>
+            </tr>
+            <tr>
+              <td><strong>Énergie solaire (Irradiation $H$)</strong></td>
+              <td>Intégrale (cumul) de la puissance sur une durée donnée (jour, mois, an).</td>
+              <td>$\text{Wh/m}^2$, $\text{kWh/m}^2$ (ou $\text{J/m}^2$)</td>
+              <td>Permet d’estimer la production électrique sur une journée ou une année (gisement).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tableau 3 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Matériau</th>
+              <th>Largeur du Gap ($E_g$)</th>
+              <th>Position des bandes ($B_V$, $B_C$) et $E_F$</th>
+              <th>Comportement électrique / optique</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Conducteur (Métal)</strong></td>
+              <td>Nul ($E_g = 0\text{ eV}$)</td>
+              <td>$B_V$ et $B_C$ se recouvrent (ou bande partiellement remplie) ; $E_F$ dans la bande.</td>
+              <td>Électrons toujours libres ; forte conduction mais pas d’effet PV utile.</td>
+            </tr>
+            <tr>
+              <td><strong>Semi-conducteur (Si)</strong></td>
+              <td>Modéré ($E_g \approx 1{,}12\text{ eV}$)</td>
+              <td>$B_V$ et $B_C$ séparées par un faible gap ; $E_F$ près du milieu du gap (intrinsèque).</td>
+              <td>Isolant à $0\text{ K}$, conducteur sous apport thermique ou lumineux ($h\nu \ge E_g$).</td>
+            </tr>
+            <tr>
+              <td><strong>Isolant</strong></td>
+              <td>Élevé ($E_g &gt; 4\text{–}5\text{ eV}$)</td>
+              <td>$B_V$ pleine et $B_C$ vide séparées par un très grand gap ; $E_F$ au milieu.</td>
+              <td>Les photons visibles ($1{,}6\text{–}3{,}1\text{ eV}$) ne peuvent pas libérer d’électrons.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tableau 4 & Tableau 5 -->
+      <div class="split-equal">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Dopage type N</th>
+                <th>Dopage type P</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Impuretés</strong></td>
+                <td>Donneuses (Col. V : $P$, $As$)</td>
+                <td>Accepteuses (Col. III : $B$, $Ga$)</td>
+              </tr>
+              <tr>
+                <td><strong>Électrons valence</strong></td>
+                <td>5 (1 électron en excès)</td>
+                <td>3 (1 électron manquant = trou)</td>
+              </tr>
+              <tr>
+                <td><strong>Porteurs majoritaires</strong></td>
+                <td>Électrons ($e^-$)</td>
+                <td>Trous ($h^+$)</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau de Fermi $E_F$</strong></td>
+                <td>Décalé vers $B_C$</td>
+                <td>Décalé vers $B_V$</td>
+              </tr>
+              <tr>
+                <td><strong>Rôle dans la cellule</strong></td>
+                <td>Couche émettrice (pôle $-$)</td>
+                <td>Couche de base (pôle $+$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Niveau</th>
+                <th>Constitution</th>
+                <th>Tension / Courant typique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cellule PV</strong></td>
+                <td>Plaquette de silicium (jonction PN) + contacts + couche ARC.</td>
+                <td>$U \approx 0{,}5\text{–}0{,}6\text{ V}$ ; $I$ proportionnel à la surface.</td>
+              </tr>
+              <tr>
+                <td><strong>Module / Panneau</strong></td>
+                <td>36, 60 ou 72 cellules câblées en <strong>série</strong> et encapsulées (verre, EVA, cadre).</td>
+                <td>$U \approx 18\text{–}40\text{ V}$ (tensions additionnées), courant conservé.</td>
+              </tr>
+              <tr>
+                <td><strong>Champ PV</strong></td>
+                <td>Ensemble de modules reliés en <strong>série</strong> (chaînes) et en <strong>parallèle</strong>.</td>
+                <td>Haute tension et fort courant selon la puissance de l’installation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ENTRAÎNEMENT QCM ET 3 EXAMENS BLANCS                             -->
+    <!-- ================================================================ -->
+    <section class="course-section" id="entrainement-qcm">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Évaluation</span>
+          <span class="dossier-meta">QCM interactifs gradués &amp; 3 examens blancs complets</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+          <i data-lucide="rotate-ccw" width="15" height="15"></i> Réinitialiser mes scores
+        </button>
+      </div>
+
+      <!-- QCM Interactifs -->
+      <div class="viz-shell">
+        <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+          <span class="tag-slate">Entraînement ciblé</span>
+          <span class="mono-label" id="qcm-score-badge">Score QCM : 0 / 18</span>
+        </div>
+        <h2 class="section-title" style="font-size: var(--headline-size);">QCM interactifs par niveau de difficulté</h2>
+
+        <div class="viz-controls">
+          <div class="control-group" style="min-width: 170px;">
+            <label class="control-label" for="qcm-filter-level">Filtrer par niveau</label>
+            <select id="qcm-filter-level" onchange="renderQcmList()">
+              <option value="all">Tous les niveaux (18 questions)</option>
+              <option value="facile">Facile (6 questions)</option>
+              <option value="intermediaire">Intermédiaire (6 questions)</option>
+              <option value="avance">Avancé (6 questions)</option>
+            </select>
+          </div>
+          <div class="control-group" style="min-width: 190px;">
+            <label class="control-label" for="qcm-filter-part">Filtrer par partie du cours</label>
+            <select id="qcm-filter-part" onchange="renderQcmList()">
+              <option value="all">Toutes les parties</option>
+              <option value="1">Partie 1 · Rayonnement &amp; Maroc</option>
+              <option value="2">Partie 2 · Conversion &amp; Bandes</option>
+              <option value="3">Partie 3 · Cellule &amp; Jonction PN</option>
+              <option value="4">Partie 4 · Modules &amp; Fabrication</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="qcm-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+      </div>
+
+      <!-- 3 Examens Blancs Complets -->
+      <div class="viz-shell">
+        <div class="dossier-bar-left" style="justify-content: space-between; width: 100%;">
+          <span class="tag-warm">Simulation universitaire</span>
+          <span class="mono-label">3 examens blancs complets · Barème / 20 · Chronomètre</span>
+        </div>
+        <h2 class="section-title" style="font-size: var(--headline-size);">Examens blancs chronométrés</h2>
+        <p>
+          Chaque examen blanc combine des questions de définition, une interprétation de schéma ou de courbe, des questions analytiques et une application numérique liée aux formules du cours. Sélectionnez un sujet, lancez le chronomètre, puis validez votre copie pour obtenir la note automatique et la correction détaillée.
+        </p>
+
+        <div class="viz-controls" role="group" aria-label="Choix de l'examen blanc">
+          <button class="btn btn-secondary btn-sm btn-active" id="exam-tab-0" onclick="selectExam(0)">Examen Blanc 1 · Rayonnement &amp; Photons</button>
+          <button class="btn btn-secondary btn-sm" id="exam-tab-1" onclick="selectExam(1)">Examen Blanc 2 · Bandes &amp; Jonction PN</button>
+          <button class="btn btn-secondary btn-sm" id="exam-tab-2" onclick="selectExam(2)">Examen Blanc 3 · Synthèse &amp; Dimensionnement</button>
+        </div>
+
+        <div class="exam-timer-bar">
+          <div>
+            <div class="mono-label" id="exam-active-subtitle">Examen Blanc 1 — Durée conseillée : 45 min</div>
+            <div class="timer-display" id="exam-timer-display">45:00</div>
+          </div>
+          <div class="viz-controls">
+            <button class="btn btn-primary btn-sm" id="btn-timer-toggle" onclick="toggleExamTimer()">
+              <i data-lucide="play" width="15" height="15"></i> Démarrer le chrono
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="resetExamTimer()">
+              <i data-lucide="timer-reset" width="15" height="15"></i> Remettre à 45:00
+            </button>
+            <span class="tag-slate" id="exam-best-score">Meilleure note : — / 20</span>
+          </div>
+        </div>
+
+        <div id="exam-paper-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+
+        <div class="viz-controls" style="justify-content: space-between; border-top: var(--card-border); padding-top: var(--space-md);">
+          <button class="btn btn-gold" id="btn-submit-exam" onclick="gradeActiveExam()">
+            <i data-lucide="award" width="16" height="16"></i> Corriger et noter mon examen (/20)
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="resetActiveExamAnswers()">
+            Effacer mes réponses de cet examen
+          </button>
+        </div>
+
+        <div id="exam-result-banner" style="display: none;"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Cours Énergie Renouvelable · Énergie solaire photovoltaïque (Pages 17–27 / Slides 33–53)</strong><br>
+        Outil interactif de révision universitaire : principes physiques, jonction PN, fabrication des modules, QCM et examens blancs.
+      </div>
+      <div>
+        <a href="#top" class="btn btn-secondary btn-sm" style="text-decoration: none;">
+          <i data-lucide="arrow-up" width="15" height="15"></i> Haut de page
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // ÉTAT GLOBAL & PERSISTANCE
+    // =========================================================================
+    let appState = {
+      completedParts: { p1: false, p2: false, p3: false, p4: false },
+      qcmAnswers: {},
+      activeExamIdx: 0,
+      examAnswers: { 0: {}, 1: {}, 2: {} },
+      examSubmitted: { 0: false, 1: false, 2: false },
+      examScores: { 0: null, 1: null, 2: null }
+    };
+
+    let timerSeconds = 45 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+    let cellAnimFrame = null;
+    let photonAnimFrame = null;
+    let pnMode = 'light';
+    let currentFabStep = 0;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignorer silencieusement hors hôte
+      }
+    }
+
+    function updateProgressUI() {
+      const doneCount = Object.values(appState.completedParts).filter(Boolean).length;
+      const pct = Math.round((doneCount / 4) * 100);
+      const lbl = document.getElementById('revision-progress-label');
+      const bar = document.getElementById('revision-progress-bar');
+      if (lbl) lbl.textContent = `Progression : ${doneCount} / 4 parties révisées`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      ['p1', 'p2', 'p3', 'p4'].forEach((k) => {
+        const btn = document.getElementById(`btn-mark-${k}`);
+        if (!btn) return;
+        if (appState.completedParts[k]) {
+          btn.classList.add('btn-active');
+          btn.innerHTML = `<i data-lucide="check-circle" width="16" height="16"></i> Partie révisée`;
+        } else {
+          btn.classList.remove('btn-active');
+          btn.innerHTML = `<i data-lucide="check-circle" width="16" height="16"></i> Marquer comme révisée`;
+        }
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function togglePartDone(partKey) {
+      appState.completedParts[partKey] = !appState.completedParts[partKey];
+      updateProgressUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // PARTIE 1 : SPECTRE, IRRADIANCE, PUISSANCE/ENERGIE, MAROC
+    // =========================================================================
+    const spectrumDetails = {
+      all: `<strong>Spectre solaire complet :</strong> L’énergie solaire utile au sol se répartit entre l’UV (~7 %), le Visible (~45 %) et l’Infrarouge (~48 %). Au-delà de λ = 1107 nm, les photons n’ont plus assez d’énergie (< 1,12 eV) pour franchir le gap du silicium.`,
+      uv: `<strong>Ultraviolet (UV, λ &lt; 400 nm) :</strong> Photons très énergétiques (> 3,1 eV). La couche d’ozone absorbe les UV les plus courts. Pour le silicium, cet excès d’énergie au-delà de 1,12 eV est largement perdu sous forme de chaleur (thermalisation).`,
+      vis: `<strong>Domaine Visible (400 à 750 nm) :</strong> C’est la plage principale exploitée par l’œil humain et par la conversion photovoltaïque (environ 45 % de l’énergie solaire au sol). Chaque photon y possède une énergie comprise entre ~1,65 eV et 3,10 eV.`,
+      ir: `<strong>Infrarouge (IR, λ &gt; 750 nm) :</strong> Environ 48 % de l’énergie solaire. Seul le proche-IR (750 à 1107 nm) contribue à la production électrique dans le silicium ; les longueurs d’onde supérieures traversent la cellule ou la chauffent.`
+    };
+
+    function selectSpectrumBand(band) {
+      ['all', 'uv', 'vis', 'ir'].forEach((b) => {
+        const btn = document.getElementById(`spec-btn-${b}`);
+        if (btn) btn.classList.toggle('btn-active', b === band);
+      });
+      const rUv = document.getElementById('band-rect-uv');
+      const rVis = document.getElementById('band-rect-vis');
+      const rIr = document.getElementById('band-rect-ir');
+      if (rUv && rVis && rIr) {
+        rUv.setAttribute('opacity', band === 'all' || band === 'uv' ? '0.30' : '0.06');
+        rVis.setAttribute('opacity', band === 'all' || band === 'vis' ? '0.34' : '0.06');
+        rIr.setAttribute('opacity', band === 'all' || band === 'ir' ? '0.28' : '0.06');
+      }
+      const box = document.getElementById('spec-info-box');
+      if (box) box.innerHTML = spectrumDetails[band];
+    }
+
+    function updateIrradianceSim() {
+      const cloudEl = document.getElementById('cloud-slider');
+      const albedoEl = document.getElementById('albedo-select');
+      const hourEl = document.getElementById('sun-hour-slider');
+      if (!cloudEl || !albedoEl || !hourEl) return;
+
+      const clouds = Number(cloudEl.value);
+      const albedo = Number(albedoEl.value);
+      const hour = Number(hourEl.value);
+
+      const cVal = document.getElementById('cloud-val');
+      const hVal = document.getElementById('sun-hour-val');
+      if (cVal) cVal.textContent = String(clouds);
+      if (hVal) hVal.textContent = String(hour);
+
+      // Facteur solaire horaire (pic à 12h)
+      const hourOffset = Math.abs(hour - 12);
+      const sunFactor = Math.max(0.2, Math.cos((hourOffset / 6) * (Math.PI / 2.2)));
+
+      // Calcul physique simplifié mais cohérent des 3 composantes
+      const clearDirect = 850 * sunFactor;
+      const direct = Math.round(clearDirect * Math.pow(1 - clouds / 100, 1.35));
+      const diffus = Math.round((110 + clouds * 2.2) * sunFactor * (1 - 0.35 * (clouds / 100)));
+      const reflected = Math.round((direct + diffus) * albedo * 0.22);
+      const global = direct + diffus + reflected;
+
+      const oDir = document.getElementById('out-dir');
+      const oDif = document.getElementById('out-dif');
+      const oRef = document.getElementById('out-ref');
+      const oGlo = document.getElementById('out-glob');
+      if (oDir) oDir.textContent = `${direct} W/m²`;
+      if (oDif) oDif.textContent = `${diffus} W/m²`;
+      if (oRef) oRef.textContent = `${reflected} W/m²`;
+      if (oGlo) oGlo.textContent = `${global} W/m²`;
+
+      // Mise à jour visuelle SVG
+      const sunX = 70 + ((hour - 7) / 10) * 260;
+      const sunY = 95 - sunFactor * 52;
+      const sun = document.getElementById('sim-sun');
+      const rayDir = document.getElementById('ray-direct');
+      const cloudGrp = document.getElementById('sim-cloud-group');
+      const rayRef = document.getElementById('ray-reflect');
+      if (sun) {
+        sun.setAttribute('cx', String(sunX));
+        sun.setAttribute('cy', String(sunY));
+      }
+      if (rayDir) {
+        rayDir.setAttribute('x1', String(sunX + 16));
+        rayDir.setAttribute('y1', String(sunY + 14));
+        rayDir.setAttribute('stroke-width', String(Math.max(1, 5 * (1 - clouds / 100))));
+        rayDir.setAttribute('opacity', String(Math.max(0.15, 1 - clouds / 110)));
+      }
+      if (cloudGrp) {
+        cloudGrp.setAttribute('opacity', String(0.15 + (clouds / 100) * 0.85));
+      }
+      if (rayRef) {
+        rayRef.setAttribute('stroke-width', String(1.5 + albedo * 3));
+      }
+    }
+
+    function updatePowerEnergyCalc() {
+      const pEl = document.getElementById('calc-power');
+      const hEl = document.getElementById('calc-hours');
+      const aEl = document.getElementById('calc-area');
+      if (!pEl || !hEl || !aEl) return;
+
+      const p = Math.max(0, Number(pEl.value) || 0);
+      const h = Math.max(0, Number(hEl.value) || 0);
+      const a = Math.max(0, Number(aEl.value) || 0);
+
+      const eM2 = (p * h) / 1000;
+      const eTot = eM2 * a;
+
+      const r1 = document.getElementById('res-energy-m2');
+      const r2 = document.getElementById('res-energy-tot');
+      if (r1) r1.textContent = `${eM2.toFixed(2).replace('.', ',')} kWh/m²`;
+      if (r2) r2.textContent = `${eTot.toFixed(1).replace('.', ',')} kWh`;
+    }
+
+    const moroccoZones = {
+      sud: {
+        tag: `Zone Sud-Est & Présaharienne`,
+        title: `Ouarzazate · Errachidia · Zagora · Tata`,
+        desc: `Cœur du potentiel solaire marocain (où est notamment implanté le complexe solaire de Ouarzazate). Ciel très dégagé la majeure partie de l’année et très forte composante directe.`,
+        irr: `~5,6–6,2 kWh/m²/j`,
+        hrs: `~3 200–3 500 h/an`
+      },
+      sahara: {
+        tag: `Provinces du Sud (Sahara atlantique et intérieur)`,
+        title: `Laâyoune · Boujdour · Dakhla · Smara`,
+        desc: `Gisement solaire exceptionnel combiné à un air plus tempéré sur la bande côtière atlantique, ce qui limite la baisse de rendement des cellules PV due aux hautes températures.`,
+        irr: `~5,5–6,1 kWh/m²/j`,
+        hrs: `~3 100–3 400 h/an`
+      },
+      centre: {
+        tag: `Zone Centre & Plaines intérieures`,
+        title: `Marrakech · Béni Mellal · Fès · Meknès · Khouribga`,
+        desc: `Ensoleillement très favorable avec étés très ensoleillés et variations saisonnières plus marquées en hiver à proximité des reliefs de l’Atlas.`,
+        irr: `~5,0–5,5 kWh/m²/j`,
+        hrs: `~2 900–3 100 h/an`
+      },
+      nord: {
+        tag: `Zone Nord & Littoral atlantique / méditerranéen`,
+        title: `Tanger · Tétouan · Rabat · Casablanca · Oujda`,
+        desc: `Ensoleillement qui reste nettement supérieur à la moyenne européenne, avec une part de rayonnement diffus légèrement plus élevée due à la nébulosité côtière.`,
+        irr: `~4,5–5,0 kWh/m²/j`,
+        hrs: `~2 600–2 900 h/an`
+      }
+    };
+
+    function selectMoroccoZone(zone) {
+      ['sud', 'sahara', 'centre', 'nord'].forEach((z) => {
+        const btn = document.getElementById(`ma-btn-${z}`);
+        if (btn) btn.classList.toggle('btn-active', z === zone);
+        const poly = document.getElementById(`ma-poly-${z}`);
+        if (poly) poly.setAttribute('stroke-width', z === zone ? '3' : '1.5');
+      });
+      const data = moroccoZones[zone];
+      if (!data) return;
+      const t1 = document.getElementById('ma-zone-tag');
+      const t2 = document.getElementById('ma-zone-title');
+      const t3 = document.getElementById('ma-zone-desc');
+      const t4 = document.getElementById('ma-zone-irr');
+      const t5 = document.getElementById('ma-zone-hrs');
+      if (t1) t1.textContent = data.tag;
+      if (t2) t2.textContent = data.title;
+      if (t3) t3.textContent = data.desc;
+      if (t4) t4.textContent = data.irr;
+      if (t5) t5.textContent = data.hrs;
+    }
+
+    // =========================================================================
+    // PARTIE 2 : BANDES D'ENERGIE & TRANSFERT PHOTON -> ELECTRON
+    // =========================================================================
+    function selectMaterialBand(mat) {
+      ['cond', 'semi', 'isol'].forEach((m) => {
+        const idMap = { cond: 'conducteur', semi: 'semiconducteur', isol: 'isolant' };
+        const btn = document.getElementById(`mat-btn-${m}`);
+        if (btn) btn.classList.toggle('btn-active', idMap[m] === mat);
+      });
+
+      const bc = document.getElementById('band-bc-rect');
+      const bcTxt = document.getElementById('band-bc-text');
+      const bv = document.getElementById('band-bv-rect');
+      const bvTxt = document.getElementById('band-bv-text');
+      const ef = document.getElementById('band-ef-line');
+      const efTxt = document.getElementById('band-ef-text');
+      const egLine = document.getElementById('band-eg-line');
+      const egTxt = document.getElementById('band-eg-text');
+      const desc = document.getElementById('mat-band-desc');
+
+      if (!bc || !bv || !ef || !egLine || !desc) return;
+
+      if (mat === 'conducteur') {
+        bc.setAttribute('y', '80'); bc.setAttribute('height', '68');
+        bcTxt.setAttribute('y', '106');
+        bv.setAttribute('y', '128'); bv.setAttribute('height', '68');
+        bvTxt.setAttribute('y', '176');
+        ef.setAttribute('y1', '138'); ef.setAttribute('y2', '138');
+        efTxt.setAttribute('y', '142');
+        egLine.setAttribute('opacity', '0');
+        egTxt.textContent = `Recouvrement (E_g = 0)`;
+        egTxt.setAttribute('y', '120');
+        desc.innerHTML = `<strong>Conducteur (Métal) :</strong> Les bandes de valence et de conduction se recouvrent ($E_g = 0$). De nombreux électrons sont déjà libres dans $B_C$ : le matériau conduit très bien le courant mais ne peut pas bloquer les charges pour former une jonction PV.`;
+      } else if (mat === 'semiconducteur') {
+        bc.setAttribute('y', '42'); bc.setAttribute('height', '62');
+        bcTxt.setAttribute('y', '77');
+        bv.setAttribute('y', '160'); bv.setAttribute('height', '60');
+        bvTxt.setAttribute('y', '194');
+        ef.setAttribute('y1', '132'); ef.setAttribute('y2', '132');
+        efTxt.setAttribute('y', '136');
+        egLine.setAttribute('y1', '104'); egLine.setAttribute('y2', '160'); egLine.setAttribute('opacity', '1');
+        egTxt.textContent = `E_g = 1,12 eV`;
+        egTxt.setAttribute('y', '118');
+        desc.innerHTML = `<strong>Semi-conducteur (Silicium) :</strong> Le gap vaut environ $E_g = 1{,}12\\text{ eV}$ à $300\\text{ K}$. À l’obscurité à froid il est isolant, mais l’énergie des photons solaires suffit à faire sauter les électrons de $B_V$ vers $B_C$, créant des paires électron-trou.`;
+      } else {
+        bc.setAttribute('y', '20'); bc.setAttribute('height', '36');
+        bcTxt.setAttribute('y', '42');
+        bv.setAttribute('y', '184'); bv.setAttribute('height', '38');
+        bvTxt.setAttribute('y', '208');
+        ef.setAttribute('y1', '120'); ef.setAttribute('y2', '120');
+        efTxt.setAttribute('y', '124');
+        egLine.setAttribute('y1', '56'); egLine.setAttribute('y2', '184'); egLine.setAttribute('opacity', '1');
+        egTxt.textContent = `E_g > 5 eV (très large)`;
+        egTxt.setAttribute('y', '100');
+        desc.innerHTML = `<strong>Isolant (Verre, Quartz…) :</strong> La bande interdite dépasse $4\\text{ à }5\\text{ eV}$. Aucun photon du spectre solaire visible ($1{,}6\\text{–}3{,}1\\text{ eV}$) n’est assez énergétique pour faire franchir le gap à un électron.`;
+      }
+      if (window.renderMathInElement) {
+        window.renderMathInElement(desc, { delimiters: [{ left: '$', right: '$', display: false }] });
+      }
+    }
+
+    function setPhotonPreset(nm) {
+      const slider = document.getElementById('photon-lambda-slider');
+      if (slider) {
+        slider.value = String(nm);
+        updatePhotonSim();
+        firePhotonAnimation();
+      }
+    }
+
+    function updatePhotonSim() {
+      const slider = document.getElementById('photon-lambda-slider');
+      if (!slider) return;
+      const lambdaNm = Number(slider.value);
+      const valEl = document.getElementById('photon-lambda-val');
+      if (valEl) valEl.textContent = String(lambdaNm);
+
+      const h = 6.626e-34;
+      const c = 3.0e8;
+      const eCharge = 1.602e-19;
+      const eJ = (h * c) / (lambdaNm * 1e-9);
+      const eEv = eJ / eCharge;
+      const eg = 1.12;
+      const loss = eEv >= eg ? eEv - eg : 0;
+
+      const elEv = document.getElementById('photon-e-ev');
+      const elJ = document.getElementById('photon-e-j');
+      const elLoss = document.getElementById('photon-e-loss');
+      const statusBox = document.getElementById('photon-status-box');
+
+      if (elEv) elEv.textContent = `${eEv.toFixed(2).replace('.', ',')} eV`;
+      if (elJ) elJ.textContent = `${(eJ * 1e19).toFixed(2).replace('.', ',')}×10⁻¹⁹ J`;
+      if (elLoss) elLoss.textContent = eEv >= eg ? `${loss.toFixed(2).replace('.', ',')} eV` : `0 eV (non absorbé)`;
+
+      if (statusBox) {
+        if (eEv >= eg) {
+          statusBox.className = 'feedback-box is-ok';
+          statusBox.innerHTML = `<strong>Paire électron-trou créée :</strong> E_ph = ${eEv.toFixed(2).replace('.', ',')} eV ≥ 1,12 eV. L’électron saute dans la bande de conduction, laissant un trou (+) dans la bande de valence ; l’excès (${loss.toFixed(2).replace('.', ',')} eV) est dissipé en chaleur.`;
+        } else {
+          statusBox.className = 'feedback-box is-ko';
+          statusBox.innerHTML = `<strong>Photon transmis (aucune conversion) :</strong> E_ph = ${eEv.toFixed(2).replace('.', ',')} eV &lt; 1,12 eV. L’énergie du photon est insuffisante pour faire franchir la bande interdite à l’électron.`;
+        }
+      }
+    }
+
+    function firePhotonAnimation() {
+      const slider = document.getElementById('photon-lambda-slider');
+      const photonEl = document.getElementById('anim-photon');
+      const electronEl = document.getElementById('anim-electron');
+      const holeEl = document.getElementById('anim-hole');
+      const holeLbl = document.getElementById('anim-hole-lbl');
+      const heatEl = document.getElementById('anim-heat');
+      if (!slider || !photonEl || !electronEl || !holeEl || !holeLbl || !heatEl) return;
+
+      cancelAnimationFrame(photonAnimFrame);
+      const lambdaNm = Number(slider.value);
+      const eEv = 1240 / lambdaNm;
+      const absorbed = eEv >= 1.12;
+      const start = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / 1400);
+        if (!absorbed) {
+          // Le photon traverse de x=45 à x=510 sans interaction
+          const px = 45 + t * 465;
+          photonEl.setAttribute('transform', `translate(${px}, 182)`);
+          photonEl.setAttribute('opacity', '1');
+          electronEl.setAttribute('transform', `translate(290, 182)`);
+          holeEl.setAttribute('opacity', '0');
+          holeLbl.setAttribute('opacity', '0');
+          heatEl.setAttribute('opacity', '0');
+        } else {
+          if (t < 0.45) {
+            const p = t / 0.45;
+            const px = 45 + p * 235;
+            photonEl.setAttribute('transform', `translate(${px}, 182)`);
+            photonEl.setAttribute('opacity', '1');
+            electronEl.setAttribute('transform', `translate(290, 182)`);
+            holeEl.setAttribute('opacity', '0');
+            holeLbl.setAttribute('opacity', '0');
+            heatEl.setAttribute('opacity', '0');
+          } else {
+            const p = (t - 0.45) / 0.55;
+            photonEl.setAttribute('opacity', '0');
+            // Hauteur atteinte proportionnelle à l'excès d'énergie
+            const targetY = Math.max(36, 68 - Math.min(1, (eEv - 1.12) / 2.2) * 30);
+            const ey = 182 - p * (182 - targetY);
+            const ex = 290 + (p > 0.7 ? (p - 0.7) * 140 : 0);
+            electronEl.setAttribute('transform', `translate(${ex}, ${ey})`);
+            holeEl.setAttribute('opacity', '1');
+            holeLbl.setAttribute('opacity', '1');
+            heatEl.setAttribute('opacity', eEv > 1.35 && p > 0.65 ? '1' : '0');
+          }
+        }
+        if (t < 1) {
+          photonAnimFrame = requestAnimationFrame(step);
+        }
+      }
+      photonAnimFrame = requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // PARTIE 3 : CELLULE INTERACTIVE & ANIMATION JONCTION PN
+    // =========================================================================
+    const cellPartsInfo = {
+      'contacts-avant': {
+        tag: `Face avant (pôle négatif −)`,
+        title: `Grille de contacts métalliques avant`,
+        desc: `Peigne de pistes conductrices très fines (argent) chargé de collecter les électrons arrivant en face avant tout en ombrageant le moins possible la surface active de la cellule.`
+      },
+      'antireflet': {
+        tag: `Traitement optique`,
+        title: `Couche antireflet (ARC)`,
+        desc: `Couche mince (ex. nitrure de silicium Si₃N₄, donnant l’aspect bleu foncé caractéristique) déposée sur la face avant pour abaisser les pertes par réflexion de ~30 % à moins de 5 %.`
+      },
+      'silicium-n': {
+        tag: `Couche émettrice (dopée au Phosphore)`,
+        title: `Silicium dopé de type N`,
+        desc: `Couche très mince en surface contenant des atomes donneurs (5 électrons de valence). Les porteurs majoritaires sont les électrons libres (e⁻). Elle collecte les électrons séparés par la jonction.`
+      },
+      'jonction-pn': {
+        tag: `Cœur du dispositif`,
+        title: `Jonction PN (Zone de charge d’espace)`,
+        desc: `Interface entre le silicium N et P où règne un champ électrique interne permanent (dirigé de N vers P). Sous éclairement, il sépare les paires électron-trou en envoyant les électrons vers N et les trous vers P.`
+      },
+      'silicium-p': {
+        tag: `Base absorbante (dopée au Bore)`,
+        title: `Silicium dopé de type P`,
+        desc: `Couche plus épaisse (où la majorité des photons est absorbée) contenant des atomes accepteurs (3 électrons de valence). Les porteurs majoritaires sont les trous (h⁺).`
+      },
+      'contact-arriere': {
+        tag: `Face arrière (pôle positif +)`,
+        title: `Contact métallique arrière pleine face`,
+        desc: `Couche conductrice couvrant toute la face arrière (souvent en aluminium), qui collecte les trous et sert parfois de réflecteur interne pour les photons ayant traversé la base.`
+      },
+      'circuit': {
+        tag: `Circuit utilisateur`,
+        title: `Circuit extérieur et charge`,
+        desc: `Lorsqu’on relie les bornes N (−) et P (+) par une charge, les électrons circulent dans le fil extérieur de N vers P pour se recombiner avec les trous : un courant continu I = P/U alimente la charge.`
+      }
+    };
+
+    function selectCellPart(partId) {
+      const info = cellPartsInfo[partId];
+      if (!info) return;
+      const t1 = document.getElementById('cell-part-tag');
+      const t2 = document.getElementById('cell-part-title');
+      const t3 = document.getElementById('cell-part-desc');
+      if (t1) t1.textContent = info.tag;
+      if (t2) t2.textContent = info.title;
+      if (t3) t3.textContent = info.desc;
+    }
+
+    function setPNMode(mode) {
+      pnMode = mode;
+      const bL = document.getElementById('pn-mode-light');
+      const bD = document.getElementById('pn-mode-dark');
+      const slider = document.getElementById('irradiance-cell-slider');
+      if (bL) bL.className = mode === 'light' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      if (bD) bD.className = mode === 'dark' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      if (slider) {
+        if (mode === 'dark') slider.value = '0';
+        else if (Number(slider.value) === 0) slider.value = '1000';
+      }
+      updateCellIrradiance();
+    }
+
+    function updateCellIrradiance() {
+      const slider = document.getElementById('irradiance-cell-slider');
+      const valEl = document.getElementById('cell-irr-val');
+      const lamp = document.getElementById('load-lamp');
+      if (!slider) return;
+      const irr = Number(slider.value);
+      if (valEl) valEl.textContent = String(irr);
+      pnMode = irr > 0 ? 'light' : 'dark';
+      if (lamp) {
+        lamp.setAttribute('fill', irr > 0 ? 'var(--primary-container)' : 'var(--surface-container-high)');
+        lamp.setAttribute('opacity', irr > 0 ? String(0.45 + 0.55 * (irr / 1000)) : '0.6');
+      }
+    }
+
+    function startCellAnimationLoop() {
+      cancelAnimationFrame(cellAnimFrame);
+      const photonsGrp = document.getElementById('cell-photons-layer');
+      const carriersGrp = document.getElementById('cell-carriers-layer');
+      if (!photonsGrp || !carriersGrp) return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const photonXs = [135, 225, 305];
+      const particles = [
+        { phase: 0.0, x: 145 },
+        { phase: 0.33, x: 245 },
+        { phase: 0.66, x: 315 }
+      ];
+
+      function tick(now) {
+        const slider = document.getElementById('irradiance-cell-slider');
+        const irr = slider ? Number(slider.value) : 1000;
+        const active = irr > 0;
+        const speed = 0.00035 * (0.4 + 0.6 * (irr / 1000));
+
+        photonsGrp.innerHTML = '';
+        carriersGrp.innerHTML = '';
+
+        if (active) {
+          particles.forEach((pt, idx) => {
+            const p = ((now * speed) + pt.phase) % 1;
+
+            // Photon tombant jusqu'à la jonction (y: 15 -> 168)
+            if (p < 0.35) {
+              const py = 15 + (p / 0.35) * 150;
+              const c = document.createElementNS(ns, 'circle');
+              c.setAttribute('cx', String(photonXs[idx]));
+              c.setAttribute('cy', String(py));
+              c.setAttribute('r', '4.5');
+              c.setAttribute('fill', 'var(--primary-container)');
+              c.setAttribute('stroke', 'var(--on-surface)');
+              c.setAttribute('stroke-width', '1');
+              photonsGrp.appendChild(c);
+            } else {
+              // Après création de la paire : électron monte vers N (y:168 -> 112), trou descend vers P (y:168 -> 260)
+              const q = (p - 0.35) / 0.65;
+              const ey = 168 - q * 88;
+              const hy = 168 + q * 102;
+
+              const elCircle = document.createElementNS(ns, 'circle');
+              elCircle.setAttribute('cx', String(pt.x));
+              elCircle.setAttribute('cy', String(ey));
+              elCircle.setAttribute('r', '7');
+              elCircle.setAttribute('fill', 'var(--secondary)');
+              carriersGrp.appendChild(elCircle);
+
+              const elTxt = document.createElementNS(ns, 'text');
+              elTxt.setAttribute('x', String(pt.x));
+              elTxt.setAttribute('y', String(ey + 3));
+              elTxt.setAttribute('font-size', '9');
+              elTxt.setAttribute('font-family', 'Geist Mono, monospace');
+              elTxt.setAttribute('fill', 'var(--on-primary)');
+              elTxt.setAttribute('text-anchor', 'middle');
+              elTxt.textContent = '−';
+              carriersGrp.appendChild(elTxt);
+
+              const hCircle = document.createElementNS(ns, 'circle');
+              hCircle.setAttribute('cx', String(pt.x));
+              hCircle.setAttribute('cy', String(hy));
+              hCircle.setAttribute('r', '7');
+              hCircle.setAttribute('fill', 'var(--data-4)');
+              carriersGrp.appendChild(hCircle);
+
+              const hTxt = document.createElementNS(ns, 'text');
+              hTxt.setAttribute('x', String(pt.x));
+              hTxt.setAttribute('y', String(hy + 3.5));
+              hTxt.setAttribute('font-size', '9');
+              hTxt.setAttribute('font-family', 'Geist Mono, monospace');
+              hTxt.setAttribute('fill', 'var(--on-primary)');
+              hTxt.setAttribute('text-anchor', 'middle');
+              hTxt.textContent = '+';
+              carriersGrp.appendChild(hTxt);
+            }
+          });
+        }
+        cellAnimFrame = requestAnimationFrame(tick);
+      }
+      cellAnimFrame = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // PARTIE 4 : CELLULE / MODULE / CHAMP & ÉTAPES DE FABRICATION
+    // =========================================================================
+    function updateArraySim() {
+      const nsEl = document.getElementById('ns-select');
+      const npEl = document.getElementById('np-slider');
+      const uEl = document.getElementById('cell-v-input');
+      const iEl = document.getElementById('cell-i-input');
+      if (!nsEl || !npEl || !uEl || !iEl) return;
+
+      const nsCount = Number(nsEl.value);
+      const npCount = Number(npEl.value);
+      const uCell = Math.max(0.1, Number(uEl.value) || 0.55);
+      const iCell = Math.max(0.1, Number(iEl.value) || 9.0);
+
+      const npVal = document.getElementById('np-val');
+      if (npVal) npVal.textContent = String(npCount);
+
+      const uMod = nsCount * uCell;
+      const iField = npCount * iCell;
+      const pField = uMod * iField;
+
+      const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
+      const e1 = document.getElementById('arr-u-mod');
+      const e2 = document.getElementById('arr-i-field');
+      const e3 = document.getElementById('arr-p-field');
+      if (e1) e1.textContent = `${fmt(uMod, 1)} V`;
+      if (e2) e2.textContent = `${fmt(iField, 1)} A`;
+      if (e3) e3.textContent = `${Math.round(pField)} W`;
+
+      const vCellTxt = document.getElementById('viz-cell-ui');
+      const vModTxt = document.getElementById('viz-mod-ui');
+      const vFldTxt = document.getElementById('viz-field-ui');
+      const vFldPw = document.getElementById('viz-field-pw');
+      if (vCellTxt) vCellTxt.textContent = `${fmt(uCell, 2)} V · ${fmt(iCell, 1)} A`;
+      if (vModTxt) vModTxt.textContent = `${fmt(uMod, 1)} V · ${fmt(iCell, 1)} A`;
+      if (vFldTxt) vFldTxt.textContent = `${fmt(uMod, 1)} V · ${fmt(iField, 1)} A`;
+      if (vFldPw) vFldPw.textContent = `Puissance : ${Math.round(pField)} W`;
+
+      // Rendu grille du module et du champ
+      const modCells = document.getElementById('viz-module-cells');
+      const fldPanels = document.getElementById('viz-field-panels');
+      const svgNS = 'http://www.w3.org/2000/svg';
+      if (modCells) {
+        modCells.innerHTML = '';
+        const cols = nsCount === 1 ? 1 : (nsCount === 36 ? 6 : 10);
+        const rows = Math.ceil(nsCount / cols);
+        const cw = 134 / cols;
+        const ch = 82 / rows;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const rect = document.createElementNS(svgNS, 'rect');
+            rect.setAttribute('x', String(208 + c * cw + 1));
+            rect.setAttribute('y', String(45 + r * ch + 1));
+            rect.setAttribute('width', String(Math.max(2, cw - 2)));
+            rect.setAttribute('height', String(Math.max(2, ch - 2)));
+            rect.setAttribute('fill', 'var(--secondary)');
+            modCells.appendChild(rect);
+          }
+        }
+      }
+      if (fldPanels) {
+        fldPanels.innerHTML = '';
+        const pw = 180 / Math.min(6, npCount);
+        for (let k = 0; k < npCount; k++) {
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('x', String(430 + k * pw + 2));
+          rect.setAttribute('y', '42');
+          rect.setAttribute('width', String(Math.max(12, pw - 5)));
+          rect.setAttribute('height', '88');
+          rect.setAttribute('rx', '2');
+          rect.setAttribute('fill', 'var(--secondary)');
+          rect.setAttribute('stroke', 'var(--on-surface)');
+          rect.setAttribute('stroke-width', '1.2');
+          fldPanels.appendChild(rect);
+        }
+      }
+    }
+
+    const fabSteps = [
+      {
+        short: `Silicium pur`,
+        title: `1. Extraction et purification du silicium`,
+        desc: `Le silicium est extrait du quartz/silice (SiO₂) par réduction au carbone pour obtenir du silicium métallurgique, puis purifié chimiquement jusqu’à atteindre le « silicium de qualité solaire » (pureté supérieure à 99,9999 %).`,
+        key: `On part de la silice abondante (sable/quartz) ; la purification est l’étape la plus énergivore de la filière.`
+      },
+      {
+        short: `Lingots`,
+        title: `2. Fabrication des lingots`,
+        desc: `Le silicium purifié est fondu à haute température (~1420 °C) puis cristallisé en lingots : soit par tirage monocristallin (procédé Czochralski, un seul cristal régulier), soit par solidification dirigée en lingots polycristallins (multiples grains).`,
+        key: `Le monocristallin offre un rendement légèrement supérieur au polycristallin grâce à l’absence de joints de grains.`
+      },
+      {
+        short: `Wafers`,
+        title: `3. Découpage en plaquettes (Wafers)`,
+        desc: `Les lingots sont sciés à la scie à fil diamanté en tranches très fines d’environ 160 à 200 µm d’épaisseur appelées wafers, puis nettoyés chimiquement pour éliminer les défauts de sciage.`,
+        key: `Les plaquettes obtenues sont généralement déjà dopées P (au Bore) dès le stade du lingot.`
+      },
+      {
+        short: `Dopage`,
+        title: `4. Dopage et formation de la jonction PN`,
+        desc: `Sur les plaquettes de type P, on diffuse à haute température du phosphore (élément donneur) sur une très faible profondeur en face avant pour former la couche N et créer la jonction PN.`,
+        key: `C’est à cette étape qu’apparaît le champ électrique interne indispensable à la séparation des charges.`
+      },
+      {
+        short: `Surface & ARC`,
+        title: `5. Traitement de surface et couche antireflet`,
+        desc: `La face avant subit une texturation chimique (micro-pyramides qui piègent la lumière par réflexions multiples), suivie du dépôt d’une couche antireflet (ARC, ex. nitrure de silicium Si₃N₄).`,
+        key: `Sans ce traitement, le silicium brut réfléchirait plus de 30 % de la lumière incidente.`
+      },
+      {
+        short: `Contacts`,
+        title: `6. Pose des contacts métalliques`,
+        desc: `Une pâte métallique conductrice est sérigraphiée sur les deux faces puis recuite : grille fine en peigne (argent) à l’avant pour laisser passer les photons, et pleine face (aluminium) à l’arrière.`,
+        key: `À ce stade, la cellule photovoltaïque individuelle (~0,55 V) est fonctionnelle.`
+      },
+      {
+        short: `Encapsulation`,
+        title: `7. Soudure en série et encapsulation`,
+        desc: `Les cellules sont interconnectées en série par des rubans de cuivre étamé, puis scellées à chaud sous vide entre un verre trempé haute transparence, deux feuilles d’EVA (polymère encapsulant) et une feuille arrière isolante (backsheet/Tedlar).`,
+        key: `L’encapsulation protège les cellules de l’humidité, de l’oxygène et des chocs pendant plus de 25 ans.`
+      },
+      {
+        short: `Assemblage`,
+        title: `8. Assemblage mécanique et boîte de jonction`,
+        desc: `Le stratifié est inséré dans un cadre rigide en aluminium anodisé muni d’un joint d’étanchéité. Au dos, on fixe la boîte de jonction contenant les câbles de sortie et les diodes de dérivation (bypass).`,
+        key: `Le module devient manipulable et prêt pour la fixation sur structure.`
+      },
+      {
+        short: `Tests STC`,
+        title: `9. Tests électriques et emballage`,
+        desc: `Chaque panneau est contrôlé par un test flash sous simulateur solaire aux conditions normalisées STC (1000 W/m², 25 °C, spectre AM 1,5), vérifié par électroluminescence, étiqueté selon sa puissance crête (Wc) puis emballé.`,
+        key: `Garantit la puissance nominale annoncée avant expédition vers les chantiers.`
+      }
+    ];
+
+    function renderFabNav() {
+      const nav = document.getElementById('fab-steps-nav');
+      if (!nav) return;
+      nav.innerHTML = fabSteps.map((st, idx) => `
+        <button class="step-pill ${idx === currentFabStep ? 'is-active' : ''}" onclick="selectFabStep(${idx})">
+          <span class="mono-label">0${idx + 1}</span>
+          <span style="font-size: 0.82rem; font-weight: 600;">${st.short}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectFabStep(idx) {
+      currentFabStep = idx;
+      renderFabNav();
+      const st = fabSteps[idx];
+      if (!st) return;
+      const eNum = document.getElementById('fab-step-num');
+      const eTitle = document.getElementById('fab-step-title');
+      const eDesc = document.getElementById('fab-step-desc');
+      const eKey = document.getElementById('fab-step-key');
+      const svg = document.getElementById('fab-step-svg');
+      if (eNum) eNum.textContent = `Étape 0${idx + 1} / 09`;
+      if (eTitle) eTitle.textContent = st.title;
+      if (eDesc) eDesc.textContent = st.desc;
+      if (eKey) eKey.textContent = st.key;
+
+      if (svg) {
+        const illustrations = [
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <polygon points="80,155 120,95 165,155" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2"/>
+           <text x="122" y="178" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Silice SiO₂</text>
+           <line x1="185" y1="125" x2="255" y2="125" stroke="var(--secondary)" stroke-width="2"/>
+           <polygon points="260,125 250,120 250,130" fill="var(--secondary)"/>
+           <rect x="275" y="85" width="110" height="80" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"/>
+           <text x="330" y="122" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--secondary)" text-anchor="middle">Si Purifié</text>
+           <text x="330" y="142" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)" text-anchor="middle">99,9999 %</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <rect x="115" y="45" width="75" height="125" rx="30" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/>
+           <text x="152" y="192" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Lingot Mono</text>
+           <rect x="260" y="55" width="90" height="115" rx="4" fill="var(--secondary)" opacity="0.82" stroke="var(--on-surface)" stroke-width="2"/>
+           <polyline points="260,95 305,112 350,88" fill="none" stroke="var(--primary-container)" stroke-width="1.5"/>
+           <polyline points="295,55 305,112 288,170" fill="none" stroke="var(--primary-container)" stroke-width="1.5"/>
+           <text x="305" y="192" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Lingot Poly</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <rect x="90" y="70" width="95" height="80" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/>
+           <line x1="205" y1="110" x2="245" y2="110" stroke="var(--secondary)" stroke-width="2"/>
+           <rect x="265" y="75" width="8" height="75" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+           <rect x="285" y="75" width="8" height="75" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+           <rect x="305" y="75" width="8" height="75" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+           <rect x="325" y="75" width="8" height="75" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+           <text x="300" y="176" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Wafers (~180 µm)</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <rect x="105" y="80" width="250" height="32" fill="var(--silicon-n)" stroke="var(--secondary)"/>
+           <text x="230" y="100" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--secondary)" text-anchor="middle">Diffusion Phosphore → Couche N</text>
+           <rect x="105" y="112" width="250" height="62" fill="var(--silicon-p)" stroke="var(--data-4)"/>
+           <text x="230" y="148" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="var(--data-4)" text-anchor="middle">Wafer dopé P (Bore)</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <polygon points="85,135 125,95 165,135 205,95 245,135 285,95 325,135 365,95 365,175 85,175" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+           <line x1="115" y1="35" x2="145" y2="105" stroke="var(--primary-container)" stroke-width="3"/>
+           <line x1="145" y1="105" x2="175" y2="105" stroke="var(--primary-container)" stroke-width="2" stroke-dasharray="3 2"/>
+           <text x="225" y="198" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Texturation pyramidale + couche antireflet</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <rect x="115" y="55" width="230" height="110" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/>
+           <line x1="155" y1="55" x2="155" y2="165" stroke="var(--surface-container-low)" stroke-width="4"/>
+           <line x1="305" y1="55" x2="305" y2="165" stroke="var(--surface-container-low)" stroke-width="4"/>
+           <line x1="115" y1="80" x2="345" y2="80" stroke="var(--surface-container-low)" stroke-width="1"/>
+           <line x1="115" y1="110" x2="345" y2="110" stroke="var(--surface-container-low)" stroke-width="1"/>
+           <line x1="115" y1="140" x2="345" y2="140" stroke="var(--surface-container-low)" stroke-width="1"/>
+           <text x="230" y="194" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Sérigraphie grille argent (avant) + aluminium (arrière)</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <rect x="95" y="48" width="270" height="18" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+           <text x="230" y="61" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)" text-anchor="middle">Verre trempé</text>
+           <rect x="95" y="72" width="270" height="14" fill="var(--tertiary-soft)" stroke="var(--tertiary)"/>
+           <text x="230" y="83" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)" text-anchor="middle">Film EVA</text>
+           <rect x="95" y="92" width="270" height="22" fill="var(--secondary)"/>
+           <text x="230" y="107" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)" text-anchor="middle">Cellules PV soudées en série</text>
+           <rect x="95" y="120" width="270" height="14" fill="var(--tertiary-soft)" stroke="var(--tertiary)"/>
+           <text x="230" y="131" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)" text-anchor="middle">Film EVA</text>
+           <rect x="95" y="140" width="270" height="18" fill="var(--surface-container-high)" stroke="var(--on-surface)"/>
+           <text x="230" y="153" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)" text-anchor="middle">Backsheet isolant (Tedlar)</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <rect x="105" y="38" width="250" height="140" rx="6" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="5"/>
+           <rect x="115" y="48" width="230" height="120" fill="var(--secondary)"/>
+           <rect x="200" y="135" width="60" height="25" fill="var(--on-surface)" rx="3"/>
+           <text x="230" y="151" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-primary)" text-anchor="middle">Boîte jonction</text>
+           <text x="230" y="202" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" text-anchor="middle">Cadre aluminium anodisé + diodes bypass</text>`,
+          `<rect x="0" y="0" width="460" height="220" fill="var(--background)"/>
+           <circle cx="230" cy="48" r="18" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+           <line x1="215" y1="68" x2="175" y2="120" stroke="var(--primary-container)" stroke-width="2" stroke-dasharray="4 3"/>
+           <line x1="245" y1="68" x2="285" y2="120" stroke="var(--primary-container)" stroke-width="2" stroke-dasharray="4 3"/>
+           <rect x="135" y="122" width="190" height="50" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/>
+           <text x="230" y="151" font-family="Geist Mono, monospace" font-weight="600" font-size="11" fill="var(--on-primary)" text-anchor="middle">FLASH TEST STC : 1000 W/m² · 25 °C</text>
+           <text x="230" y="198" font-family="Geist Mono, monospace" font-size="11" fill="var(--positive)" text-anchor="middle">Tri par puissance crête (Wc) et emballage</text>`
+        ];
+        svg.innerHTML = illustrations[idx] || illustrations[0];
+      }
+    }
+
+    // =========================================================================
+    // QCM INTERACTIFS (18 QUESTIONS, 3 NIVEAUX)
+    // =========================================================================
+    const qcmBank = [
+      // Facile (6)
+      {
+        id: 'q1', level: 'facile', part: '1',
+        q: `Quels sont les trois principaux domaines spectraux du rayonnement solaire ?`,
+        opts: [
+          `Rayons gamma, rayons X et micro-ondes`,
+          `Ultraviolet (UV), Visible et Infrarouge (IR)`,
+          `Direct, diffus et réfléchi`,
+          `Conduction, convection et rayonnement`
+        ],
+        ans: 1,
+        exp: `Le spectre solaire électromagnétique se divise en Ultraviolet (λ < 400 nm), Visible (400–750 nm) et Infrarouge (λ > 750 nm). Direct, diffus et réfléchi sont les composantes géométriques au sol.`
+      },
+      {
+        id: 'q2', level: 'facile', part: '1',
+        q: `Quelle unité mesure la puissance surfacique instantanée (irradiance) du rayonnement solaire ?`,
+        opts: [`kWh/m²`, `W/m²`, `J/s`, `eV`],
+        ans: 1,
+        exp: `L’irradiance (puissance par unité de surface) s’exprime en W/m². Le kWh/m² mesure l’énergie solaire reçue sur une durée.`
+      },
+      {
+        id: 'q3', level: 'facile', part: '2',
+        q: `Quelle grandeur désigne la bande interdite (Gap Eg) d’un semi-conducteur ?`,
+        opts: [
+          `L’énergie maximale d’un électron libre dans la bande de conduction`,
+          `La différence d’énergie entre la bande de valence et la bande de conduction`,
+          `La température maximale tolérée par la cellule`,
+          `La puissance crête d’un module en Wc`
+        ],
+        ans: 1,
+        exp: `La bande interdite (Gap Eg) sépare le sommet de la bande de valence (Bv) du bas de la bande de conduction (Bc). Pour le silicium, Eg ≈ 1,12 eV.`
+      },
+      {
+        id: 'q4', level: 'facile', part: '3',
+        q: `Dans une cellule en silicium, quel élément chimique est typiquement utilisé pour réaliser le dopage de type P ?`,
+        opts: [`Phosphore (5 électrons de valence)`, `Bore (3 électrons de valence)`, `Cuivre`, `Oxygène`],
+        ans: 1,
+        exp: `Le Bore (colonne III, 3 électrons de valence) est une impureté accepteuse qui crée un manque d’électron appelé « trou », donnant le silicium dopé P.`
+      },
+      {
+        id: 'q5', level: 'facile', part: '4',
+        q: `Quelle est l’ordre de grandeur de la tension délivrée par une seule cellule photovoltaïque en silicium ?`,
+        opts: [`~0,5 à 0,6 V`, `~12 V`, `~24 V`, `~230 V`],
+        ans: 0,
+        exp: `Une cellule élémentaire au silicium produit une faible tension continue d’environ 0,5 à 0,6 V ; il faut donc associer plusieurs cellules en série pour former un module.`
+      },
+      {
+        id: 'q6', level: 'facile', part: '4',
+        q: `À quoi sert la couche antireflet (ARC) déposée sur la face avant d’une cellule solaire ?`,
+        opts: [
+          `À bloquer les électrons dans la couche P`,
+          `À réduire les pertes de lumière par réflexion sur le silicium`,
+          `À augmenter l’épaisseur mécanique du verre`,
+          `À refroidir la cellule par convection`
+        ],
+        ans: 1,
+        exp: `Le silicium nu réfléchit environ 30 % de la lumière incidente ; la couche antireflet réduit cette réflexion à moins de 5 % afin d’absorber un maximum de photons.`
+      },
+      // Intermédiaire (6)
+      {
+        id: 'q7', level: 'intermediaire', part: '1',
+        q: `Par temps très nuageux et couvert, comment évoluent les composantes du rayonnement solaire ?`,
+        opts: [
+          `Le rayonnement direct augmente fortement et le diffus s’annule`,
+          `Le rayonnement direct chute fortement tandis que le rayonnement diffus devient majoritaire`,
+          `Le rayonnement réfléchi devient supérieur au rayonnement incident`,
+          `L’atmosphère devient totalement transparente aux UV`
+        ],
+        ans: 1,
+        exp: `Les nuages bloquent et dispersent les rayons directs du Soleil : l’éclairement global diminue et se compose presque exclusivement de rayonnement diffus.`
+      },
+      {
+        id: 'q8', level: 'intermediaire', part: '1',
+        q: `Une surface reçoit une irradiance moyenne constante de 750 W/m² pendant 6 heures. Quelle est l’énergie surfacique reçue ?`,
+        opts: [`125 Wh/m²`, `4,5 kWh/m²`, `45 kWh/m²`, `756 Wh/m²`],
+        ans: 1,
+        exp: `H = G × t = 750 W/m² × 6 h = 4500 Wh/m² = 4,5 kWh/m².`
+      },
+      {
+        id: 'q9', level: 'intermediaire', part: '2',
+        q: `Que se passe-t-il lorsqu’un photon d’énergie E_ph < Eg arrive sur un semi-conducteur ?`,
+        opts: [
+          `Il crée deux paires électron-trou`,
+          `Il traverse le matériau sans être absorbé (aucune paire créée)`,
+          `Il est converti intégralement en tension électrique`,
+          `Il transforme le silicium N en silicium P`
+        ],
+        ans: 1,
+        exp: `Si l’énergie du photon est inférieure au gap Eg, il ne peut pas transférer assez d’énergie à un électron pour lui faire franchir la bande interdite.`
+      },
+      {
+        id: 'q10', level: 'intermediaire', part: '3',
+        q: `Dans quelle direction pointe le champ électrique interne au sein de la jonction PN, et vers où pousse-t-il les électrons photogénérés ?`,
+        opts: [
+          `De P vers N ; il pousse les électrons vers P`,
+          `De N vers P ; il pousse les électrons vers la zone N et les trous vers la zone P`,
+          `De N vers P ; il pousse les électrons vers la zone P`,
+          `Il n’existe aucun champ électrique interne dans une jonction PN`
+        ],
+        ans: 1,
+        exp: `Les ions fixes positifs côté N et négatifs côté P créent un champ électrique interne dirigé de N vers P. Comme l’électron a une charge négative, la force électrique le pousse en sens inverse du champ, donc vers la région N (−).`
+      },
+      {
+        id: 'q11', level: 'intermediaire', part: '4',
+        q: `Pourquoi connecte-t-on 60 cellules identiques (0,55 V ; 9 A) en série dans un module standard ?`,
+        opts: [
+          `Pour obtenir 0,55 V et 540 A`,
+          `Pour obtenir environ 33 V tout en conservant un courant de 9 A`,
+          `Pour doubler la puissance de chaque photon incident`,
+          `Pour supprimer le besoin d’encapsulation EVA`
+        ],
+        ans: 1,
+        exp: `En série, les tensions s’additionnent (60 × 0,55 V = 33 V) et le courant reste identique à celui d’une cellule (9 A).`
+      },
+      {
+        id: 'q12', level: 'intermediaire', part: '4',
+        q: `Quel est le rôle principal de l’EVA (éthylène-acétate de vinyle) lors de la fabrication d’un panneau ?`,
+        opts: [
+          `Doper les wafers au bore`,
+          `Encapsuler et coller hermétiquement les cellules entre le verre avant et le backsheet`,
+          `Convertir le courant continu en courant alternatif`,
+          `Refroidir le lingot lors du tirage Czochralski`
+        ],
+        ans: 1,
+        exp: `Deux feuilles d’EVA fondent sous vide lors du laminage pour enrober les cellules, les protéger de l’humidité et absorber les contraintes mécaniques.`
+      },
+      // Avancé (6)
+      {
+        id: 'q13', level: 'avance', part: '2',
+        q: `Un photon bleu a une longueur d’onde λ = 450 nm. Quelle est son énergie en eV et quelle part est perdue en chaleur dans le silicium (Eg = 1,12 eV) ?`,
+        opts: [
+          `E_ph ≈ 2,76 eV ; perte thermique ≈ 1,64 eV`,
+          `E_ph ≈ 1,12 eV ; perte thermique = 0 eV`,
+          `E_ph ≈ 0,85 eV ; photon non absorbé`,
+          `E_ph ≈ 4,10 eV ; perte thermique ≈ 2,98 eV`
+        ],
+        ans: 0,
+        exp: `E_ph = hc/λ ≈ 1240 / 450 ≈ 2,76 eV. Comme E_ph > Eg, l’excès (2,76 − 1,12 = 1,64 eV) est dissipé en chaleur par thermalisation.`
+      },
+      {
+        id: 'q14', level: 'avance', part: '2',
+        q: `Comment se déplace le niveau de Fermi (E_F) lorsqu’on dope un semi-conducteur intrinsèque avec des atomes donneurs (type N) ?`,
+        opts: [
+          `Il reste exactement au milieu de la bande interdite`,
+          `Il se rapproche de la bande de conduction (B_C)`,
+          `Il se rapproche de la bande de valence (B_V)`,
+          `Il disparaît complètement`
+        ],
+        ans: 1,
+        exp: `L’ajout d’électrons libres augmente la probabilité d’occupation des états proches de B_C : le niveau de Fermi E_F remonte donc vers la bande de conduction.`
+      },
+      {
+        id: 'q15', level: 'avance', part: '1',
+        q: `Parmi les zones suivantes du Maroc, laquelle combine généralement l’irradiation annuelle la plus élevée et une très forte proportion de rayonnement direct ?`,
+        opts: [
+          `La façade nord-atlantique (Tanger – Rabat)`,
+          `Les régions sud-est et présahariennes (Ouarzazate – Errachidia – Zagora)`,
+          `Les zones côtières à brouillard fréquent`,
+          `Les sommets enneigés en hiver uniquement`
+        ],
+        ans: 1,
+        exp: `Les régions présahariennes et du Sud-Est (Ouarzazate, Errachidia, Zagora) présentent un ciel très dégagé (> 3 200 h/an) et une irradiation autour de 5,6 à 6,2 kWh/m²/j.`
+      },
+      {
+        id: 'q16', level: 'avance', part: '3',
+        q: `Dans un circuit extérieur fermé sur une charge, quel est le sens réel de déplacement des électrons et le sens du courant conventionnel I ?`,
+        opts: [
+          `Les électrons vont de P vers N, et I va de N vers P`,
+          `Les électrons circulent de la borne N (−) vers la borne P (+), et le courant conventionnel I va de P (+) vers N (−)`,
+          `Électrons et courant I circulent tous deux de P vers N`,
+          `Aucun électron ne traverse le circuit extérieur`
+        ],
+        ans: 1,
+        exp: `Le champ interne accumule les électrons côté N (−). Dans le fil extérieur, ils migrent de N (−) vers P (+), tandis que le courant conventionnel I est défini en sens opposé, de P (+) vers N (−).`
+      },
+      {
+        id: 'q17', level: 'avance', part: '4',
+        q: `Un champ photovoltaïque associe 3 chaînes en parallèle, chaque chaîne comportant 4 modules en série (chaque module délivre 33 V et 9 A). Quelles sont la tension et le courant totaux du champ ?`,
+        opts: [
+          `U = 33 V et I = 27 A`,
+          `U = 132 V et I = 27 A`,
+          `U = 99 V et I = 36 A`,
+          `U = 132 V et I = 9 A`
+        ],
+        ans: 1,
+        exp: `4 modules en série donnent U = 4 × 33 V = 132 V (pour 9 A par chaîne). 3 chaînes en parallèle donnent I = 3 × 9 A = 27 A (la tension reste 132 V).`
+      },
+      {
+        id: 'q18', level: 'avance', part: '4',
+        q: `Dans quel ordre logique se succèdent ces étapes industrielles de fabrication d’un panneau PV ?`,
+        opts: [
+          `Encapsulation → Tirage du lingot → Dopage → Découpage des wafers`,
+          `Purification du silicium → Lingot → Découpage wafers → Dopage → Couche antireflet → Contacts → Encapsulation → Tests`,
+          `Tests STC → Contacts métalliques → Purification → Découpage wafers`,
+          `Découpage wafers → Purification → Assemblage cadre → Dopage`
+        ],
+        ans: 1,
+        exp: `On purifie d’abord le Si, on forme le lingot, on le découpe en wafers, on réalise le dopage (jonction PN), on traite la surface (ARC), on pose les contacts, on encapsule en module et on termine par les tests STC.`
+      }
+    ];
+
+    function renderQcmList() {
+      const lvlEl = document.getElementById('qcm-filter-level');
+      const partEl = document.getElementById('qcm-filter-part');
+      const container = document.getElementById('qcm-container');
+      if (!lvlEl || !partEl || !container) return;
+
+      const lvl = lvlEl.value;
+      const part = partEl.value;
+      const filtered = qcmBank.filter((q) => (lvl === 'all' || q.level === lvl) && (part === 'all' || q.part === part));
+
+      const levelLabels = { facile: 'Facile', intermediaire: 'Intermédiaire', avance: 'Avancé' };
+      container.innerHTML = filtered.map((q, idx) => {
+        const chosen = appState.qcmAnswers[q.id];
+        const answered = typeof chosen === 'number';
+        const isCorrect = answered && chosen === q.ans;
+
+        const optsHtml = q.opts.map((opt, oi) => {
+          let cls = 'quiz-option';
+          if (answered) {
+            if (oi === q.ans) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+          }
+          return `
+            <button class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQcm('${q.id}', ${oi})">
+              <span class="mono-label">${String.fromCharCode(65 + oi)}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="figure-card" style="background: var(--background);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+              <span class="mono-label" style="color: var(--secondary);">Question ${idx + 1} · Partie ${q.part}</span>
+              <span class="tag-warm">${levelLabels[q.level]}</span>
+            </div>
+            <p style="font-weight: 600; margin-bottom: var(--space-sm);">${q.q}</p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              ${optsHtml}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isCorrect ? 'is-ok' : 'is-ko'}" style="margin-top: var(--space-sm);">
+                <strong>${isCorrect ? 'Bonne réponse !' : 'Réponse incorrecte.'}</strong> ${q.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      updateQcmScoreBadge();
+    }
+
+    function answerQcm(qId, optIdx) {
+      appState.qcmAnswers[qId] = optIdx;
+      renderQcmList();
+      saveState();
+    }
+
+    function updateQcmScoreBadge() {
+      const badge = document.getElementById('qcm-score-badge');
+      if (!badge) return;
+      let correct = 0;
+      qcmBank.forEach((q) => {
+        if (appState.qcmAnswers[q.id] === q.ans) correct++;
+      });
+      badge.textContent = `Score QCM : ${correct} / ${qcmBank.length}`;
+    }
+
+    // =========================================================================
+    // 3 EXAMENS BLANCS COMPLETS (/20)
+    // =========================================================================
+    const examsData = [
+      {
+        title: `Examen Blanc 1 · Rayonnement solaire, spectre et physique du photon`,
+        subtitle: `Examen Blanc 1 — Durée conseillée : 45 min · Barème : 20 points`,
+        questions: [
+          {
+            id: 'e1_q1', type: 'mcq', pts: 3,
+            section: `I. Compréhension & Définitions (3 pts)`,
+            prompt: `Quelle affirmation distingue correctement la puissance solaire de l’énergie solaire ?`,
+            opts: [
+              `La puissance (W/m²) est un flux instantané ; l’énergie (Wh/m² ou kWh/m²) est l’intégrale de cette puissance sur une durée.`,
+              `L’énergie (W/m²) est instantanée ; la puissance (kWh/m²) est cumulée sur l’année.`,
+              `Puissance et énergie sont deux noms identiques pour l’irradiance directe.`,
+              `La puissance se mesure uniquement en joules et l’énergie en ampères.`
+            ],
+            ans: 0,
+            corr: `La puissance surfacique (irradiance G en W/m²) mesure le flux lumineux à un instant t. L’énergie surfacique (irradiation H en Wh/m² ou kWh/m²) correspond à la puissance cumulée pendant une durée t.`
+          },
+          {
+            id: 'e1_q2', type: 'mcq', pts: 3,
+            section: `I. Compréhension & Définitions (3 pts)`,
+            prompt: `Quelles sont les trois composantes physiques dont la somme forme le rayonnement global G reçu par un capteur incliné ?`,
+            opts: [
+              `UV + Visible + Infrarouge`,
+              `Direct + Diffus + Réfléchi (albédo)`,
+              `Conduction + Convection + Radiation`,
+              `Monocristallin + Polycristallin + Amorphe`
+            ],
+            ans: 1,
+            corr: `Par définition géométrique du gisement solaire : G = I_direct + I_diffus + I_réfléchi.`
+          },
+          {
+            id: 'e1_q3', type: 'mcq', pts: 4,
+            section: `II. Interprétation physique : Spectre et atmosphère (4 pts)`,
+            prompt: `Observez la répartition spectrale du cours (UV < 400 nm, Visible 400–750 nm, IR > 750 nm) et le rôle de l’atmosphère. Laquelle de ces propositions est exacte ?`,
+            opts: [
+              `L’ozone absorbe principalement l’infrarouge lointain et laisse passer 100 % des UV courts.`,
+              `Les nuages augmentent le rayonnement direct et suppriment le rayonnement diffus.`,
+              `La vapeur d’eau (H₂O) et le CO₂ absorbent certaines bandes de l’infrarouge, tandis que les molécules d’air et les nuages génèrent du rayonnement diffus.`,
+              `Seuls les rayons UV peuvent libérer des électrons dans le silicium.`
+            ],
+            ans: 2,
+            corr: `L’atmosphère filtre les UV via l’ozone (O₃), absorbe une partie de l’IR via H₂O et CO₂, et diffuse une fraction de la lumière (rayonnement diffus), phénomène accentué par les nuages.`
+          },
+          {
+            id: 'e1_q4', type: 'num', pts: 5, unit: `kWh/m²`,
+            section: `III. Application numérique 1 : Gisement solaire au Maroc (5 pts)`,
+            prompt: `Sur un site présaharien du sud-est marocain, un capteur reçoit en moyenne pendant une journée claire : I_direct = 680 W/m², I_diffus = 120 W/m² et I_réfléchi = 50 W/m² durant une durée équivalente de 7 heures. Calculez l’énergie solaire globale reçue par mètre carré sur cette journée (en kWh/m², réponse à 0,05 près).`,
+            expected: 5.95, tol: 0.1,
+            corr: `1) Éclairement global : G = 680 + 120 + 50 = 850 W/m².\n2) Énergie surfacique : H = G × t = 850 W/m² × 7 h = 5 950 Wh/m² = 5,95 kWh/m².`
+          },
+          {
+            id: 'e1_q5', type: 'num', pts: 5, unit: `eV`,
+            section: `IV. Application numérique 2 : Énergie du photon et seuil du silicium (5 pts)`,
+            prompt: `Calculez l’énergie (en eV) d’un photon vert de longueur d’onde λ = 550 nm (avec h = 6,626×10⁻³⁴ J·s, c = 3×10⁸ m/s, 1 eV = 1,602×10⁻¹⁹ J). Ce photon est-il absorbé par le silicium (Eg = 1,12 eV) ? Donnez la valeur en eV à 0,05 près.`,
+            expected: 2.25, tol: 0.08,
+            corr: `E_ph = (h × c) / λ = (6,626×10⁻³⁴ × 3×10⁸) / (550×10⁻⁹) = 3,614×10⁻¹⁹ J.\nEn eV : E_ph = 3,614×10⁻¹⁹ / 1,602×10⁻¹⁹ ≈ 2,26 eV (≈ 2,25 eV).\nComme 2,25 eV ≥ 1,12 eV, le photon est absorbé et crée une paire électron-trou (l’excès 2,25 − 1,12 = 1,13 eV est perdu en chaleur).`
+          }
+        ]
+      },
+      {
+        id: 'e2',
+        title: `Examen Blanc 2 · Bandes d’énergie, dopage et jonction PN`,
+        subtitle: `Examen Blanc 2 — Durée conseillée : 45 min · Barème : 20 points`,
+        questions: [
+          {
+            id: 'e2_q1', type: 'mcq', pts: 3,
+            section: `I. Théorie des bandes (3 pts)`,
+            prompt: `Comment se comparent les bandes de valence (B_V) et de conduction (B_C) dans un conducteur, un semi-conducteur et un isolant ?`,
+            opts: [
+              `Conducteur : Eg > 5 eV ; Isolant : recouvrement de B_V et B_C.`,
+              `Conducteur : pas de gap (recouvrement ou bande partielle) ; Semi-conducteur : faible gap (~1 eV) ; Isolant : grand gap (> 4–5 eV).`,
+              `Les trois matériaux ont exactement le même gap mais des couleurs différentes.`,
+              `Dans un semi-conducteur, B_C est toujours pleine à 0 K.`
+            ],
+            ans: 1,
+            corr: `La classification électrique des solides dépend de Eg : nul dans un conducteur, modéré dans un semi-conducteur (1,12 eV pour le Si) et élevé dans un isolant.`
+          },
+          {
+            id: 'e2_q2', type: 'mcq', pts: 3,
+            section: `I. Théorie des bandes (3 pts)`,
+            prompt: `Que représente le niveau de Fermi (E_F) et où se situe-t-il dans un semi-conducteur intrinsèque (pur) ?`,
+            opts: [
+              `Le niveau énergétique où la probabilité d’occupation par un électron vaut 50 % ; il est situé au milieu du gap.`,
+              `Le bas de la bande de valence ; il se situe en dessous de B_V.`,
+              `La tension de court-circuit d’un panneau ; il vaut 0,6 V.`,
+              `L’énergie maximale d’un photon infrarouge.`
+            ],
+            ans: 0,
+            corr: `Le niveau de Fermi E_F correspond à une probabilité d’occupation de 1/2. Dans un semi-conducteur pur, il se trouve sensiblement au centre de la bande interdite.`
+          },
+          {
+            id: 'e2_q3', type: 'mcq', pts: 4,
+            section: `II. Interprétation de schéma : Dopage N et P (4 pts)`,
+            prompt: `On introduit des atomes de Phosphore (5 électrons de valence) dans un cristal de silicium (4 électrons de valence). Quelle affirmation est juste ?`,
+            opts: [
+              `Le phosphore est une impureté accepteuse, le silicium devient de type P et les trous sont majoritaires.`,
+              `Le phosphore est une impureté donneuse, le silicium devient de type N, les électrons sont majoritaires et E_F se rapproche de B_C.`,
+              `Le cristal devient un isolant parfait.`,
+              `Cinq liaisons covalentes se forment avec quatre voisins sans aucun électron libre.`
+            ],
+            ans: 1,
+            corr: `Un atome pentavalent (P) apporte un 5e électron libre après avoir formé ses 4 liaisons covalentes : c’est un donneur donnant un semi-conducteur de type N.`
+          },
+          {
+            id: 'e2_q4', type: 'mcq', pts: 5,
+            section: `III. Fonctionnement de la jonction PN sous lumière (5 pts)`,
+            prompt: `Remettez dans l’ordre chronologique exact les 4 phases du fonctionnement d’une jonction PN éclairée : (a) Séparation des porteurs par le champ électrique interne ; (b) Absorption d’un photon (E_ph ≥ Eg) créant une paire électron-trou ; (c) Circulation du courant dans le circuit extérieur de P vers N ; (d) Accumulation des électrons côté N et des trous côté P.`,
+            opts: [
+              `(b) → (a) → (d) → (c)`,
+              `(a) → (b) → (c) → (d)`,
+              `(c) → (d) → (a) → (b)`,
+              `(d) → (b) → (a) → (c)`
+            ],
+            ans: 0,
+            corr: `Le photon crée d’abord la paire électron-trou (b), le champ interne de la ZCE sépare immédiatement les deux charges (a), les électrons rejoignent la zone N et les trous la zone P (d), ce qui permet au courant de circuler dans le circuit fermé (c).`
+          },
+          {
+            id: 'e2_q5', type: 'num', pts: 5, unit: `nm`,
+            section: `IV. Application numérique : Longueur d’onde limite d’absorption (5 pts)`,
+            prompt: `Pour le silicium cristallin de bande interdite Eg = 1,12 eV, calculez la longueur d’onde maximale λ_max (en nm) qu’un photon peut avoir pour réussir à créer une paire électron-trou (on prend h = 6,626×10⁻³⁴ J·s, c = 3×10⁸ m/s, 1 eV = 1,602×10⁻¹⁹ J). Réponse attendue en nm à ±15 nm.`,
+            expected: 1107, tol: 18,
+            corr: `Condition limite : E_ph = Eg ⇒ (h × c) / λ_max = Eg(J).\nEg(J) = 1,12 × 1,602×10⁻¹⁹ = 1,794×10⁻¹⁹ J.\nλ_max = (6,626×10⁻³⁴ × 3×10⁸) / 1,794×10⁻¹⁹ = 1,108×10⁻⁶ m ≈ 1107 nm (proche infrarouge).`
+          }
+        ]
+      },
+      {
+        id: 'e3',
+        title: `Examen Blanc 3 · Synthèse générale, fabrication et champ PV`,
+        subtitle: `Examen Blanc 3 — Durée conseillée : 45 min · Barème : 20 points`,
+        questions: [
+          {
+            id: 'e3_q1', type: 'mcq', pts: 3,
+            section: `I. Architecture d’une cellule et fabrication (3 pts)`,
+            prompt: `À quel moment précis de la chaîne de fabrication d’un panneau la jonction PN est-elle créée ?`,
+            opts: [
+              `Lors de la pose du cadre en aluminium`,
+              `Lors de l’étape de dopage (diffusion de phosphore sur le wafer de type P)`,
+              `Pendant le test flash STC`,
+              `Lors de l’extraction du quartz`
+            ],
+            ans: 1,
+            corr: `Les wafers issus du lingot sont généralement dopés P (au Bore) ; c’est en diffusant du Phosphore (dopage N) en face avant qu’on forme la jonction PN.`
+          },
+          {
+            id: 'e3_q2', type: 'mcq', pts: 3,
+            section: `I. Architecture d’une cellule et fabrication (3 pts)`,
+            prompt: `Pourquoi les cellules d’un panneau photovoltaïque doivent-elles être encapsulées entre du verre trempé et du Tedlar/backsheet avec de l’EVA ?`,
+            opts: [
+              `Pour augmenter la bande interdite du silicium`,
+              `Pour assurer l’étanchéité à l’humidité, l’isolation électrique et la tenue mécanique des wafers très fins`,
+              `Pour transformer les photons infrarouges en rayons UV`,
+              `Pour empêcher la séparation des paires électron-trou`
+            ],
+            ans: 1,
+            corr: `Les wafers (~180 µm) sont très fragiles et les contacts métalliques sensibles à la corrosion : l’encapsulation garantit la longévité et la sécurité électrique du module.`
+          },
+          {
+            id: 'e3_q3', type: 'mcq', pts: 4,
+            section: `II. Association série et parallèle (4 pts)`,
+            prompt: `Quelle est la différence fondamentale entre l’association en série et l’association en parallèle d’éléments photovoltaïques ?`,
+            opts: [
+              `En série, les tensions s’additionnent et le courant reste constant ; en parallèle, les courants s’additionnent et la tension reste constante.`,
+              `En série, les courants s’additionnent ; en parallèle, les tensions s’additionnent.`,
+              `Les deux associations multiplient uniquement la tension.`,
+              `L’association en série sert à diminuer la tension d’un module.`
+            ],
+            ans: 0,
+            corr: `La mise en série permet de monter en tension (U_tot = N_s × U_cell) pour passer de ~0,55 V à ~30–40 V par module. La mise en parallèle additionne les courants (I_tot = N_p × I_chaîne).`
+          },
+          {
+            id: 'e3_q4', type: 'num', pts: 5, unit: `W`,
+            section: `III. Application numérique 1 : Du module au champ photovoltaïque (5 pts)`,
+            prompt: `Un module est constitué de 60 cellules identiques en série, chaque cellule délivrant sous STC une tension nominale de 0,55 V et un courant de 9,0 A. On réalise un champ photovoltaïque composé de 5 chaînes identiques en parallèle, chaque chaîne contenant 2 modules en série. Calculez la puissance électrique totale du champ (en W).`,
+            expected: 2970, tol: 10,
+            corr: `1) Un module : U_mod = 60 × 0,55 V = 33 V ; I_mod = 9,0 A ; P_mod = 33 × 9,0 = 297 W.\n2) Chaque chaîne (2 modules en série) : U_chaîne = 2 × 33 = 66 V ; I_chaîne = 9,0 A.\n3) Champ (5 chaînes en parallèle) : U_champ = 66 V ; I_champ = 5 × 9,0 = 45 A.\n4) Puissance totale : P_champ = 66 × 45 = 2 970 W (soit 10 modules × 297 W).`
+          },
+          {
+            id: 'e3_q5', type: 'num', pts: 5, unit: `kWh`,
+            section: `IV. Application numérique 2 : Énergie solaire incidente sur le champ (5 pts)`,
+            prompt: `Le champ de 10 modules ci-dessus occupe une surface totale de 16 m². Sur un site marocain recevant une irradiation journalière moyenne de 5,8 kWh/m²/jour, quelle est l’énergie solaire totale incidente (lumineuse) reçue par la surface du champ en une journée (en kWh) ?`,
+            expected: 92.8, tol: 0.5,
+            corr: `E_incidente = H × S = 5,8 kWh/m²/jour × 16 m² = 92,8 kWh/jour.\n(Rappel : l’énergie électrique produite sera ensuite égale à E_incidente multipliée par le rendement global du système.)`
+          }
+        ]
+      }
+    ];
+
+    function selectExam(idx) {
+      appState.activeExamIdx = idx;
+      [0, 1, 2].forEach((i) => {
+        const tab = document.getElementById(`exam-tab-${i}`);
+        if (tab) tab.classList.toggle('btn-active', i === idx);
+      });
+      renderActiveExam();
+      saveState();
+    }
+
+    function renderActiveExam() {
+      const idx = appState.activeExamIdx || 0;
+      const exam = examsData[idx];
+      const container = document.getElementById('exam-paper-container');
+      const sub = document.getElementById('exam-active-subtitle');
+      const best = document.getElementById('exam-best-score');
+      const resBanner = document.getElementById('exam-result-banner');
+      if (!exam || !container) return;
+
+      if (sub) sub.textContent = exam.subtitle;
+      const sc = appState.examScores[idx];
+      if (best) best.textContent = sc !== null && sc !== undefined ? `Note obtenue : ${sc} / 20` : `Meilleure note : — / 20`;
+
+      const ansMap = appState.examAnswers[idx] || {};
+      const submitted = Boolean(appState.examSubmitted[idx]);
+
+      container.innerHTML = exam.questions.map((q, qi) => {
+        const val = ansMap[q.id];
+        let bodyHtml = '';
+        let ok = false;
+
+        if (q.type === 'mcq') {
+          ok = submitted && val === q.ans;
+          bodyHtml = q.opts.map((opt, oi) => {
+            let cls = 'quiz-option';
+            if (submitted) {
+              if (oi === q.ans) cls += ' opt-correct';
+              else if (oi === val) cls += ' opt-wrong';
+            } else if (val === oi) {
+              cls += ' opt-selected';
+            }
+            return `
+              <button class="${cls}" ${submitted ? 'disabled' : ''} onclick="setExamAnswer('${q.id}', ${oi})">
+                <span class="mono-label">${String.fromCharCode(65 + oi)}.</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('');
+        } else {
+          const numVal = val !== undefined && val !== '' ? Number(String(val).replace(',', '.')) : NaN;
+          ok = submitted && !Number.isNaN(numVal) && Math.abs(numVal - q.expected) <= q.tol;
+          bodyHtml = `
+            <div class="control-group" style="max-width: 280px;">
+              <label class="control-label" for="input-${q.id}">Votre résultat numérique (${q.unit})</label>
+              <input type="text" id="input-${q.id}" value="${val !== undefined ? val : ''}"
+                     ${submitted ? 'disabled' : ''}
+                     oninput="setExamAnswer('${q.id}', this.value)"
+                     placeholder="Ex. 5,95">
+            </div>
+          `;
+        }
+
+        const corrHtml = submitted ? `
+          <div class="feedback-box ${ok ? 'is-ok' : 'is-ko'}" style="margin-top: var(--space-sm); white-space: pre-line;">
+            <strong>${ok ? `Correct (+${q.pts} pts)` : `À revoir (0 / ${q.pts} pts)`} :</strong> ${q.corr}
+          </div>
+        ` : '';
+
+        return `
+          <div class="figure-card" style="background: var(--background);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+              <span class="mono-label" style="color: var(--secondary);">${q.section}</span>
+              <span class="tag-slate">${q.pts} points</span>
+            </div>
+            <p style="font-weight: 600; margin-bottom: var(--space-sm);">Q${qi + 1}. ${q.prompt}</p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              ${bodyHtml}
+            </div>
+            ${corrHtml}
+          </div>
+        `;
+      }).join('');
+
+      if (resBanner) {
+        if (submitted && sc !== null && sc !== undefined) {
+          resBanner.style.display = 'block';
+          const mention = sc >= 16 ? 'Très bien' : (sc >= 12 ? 'Assez bien / Bien' : (sc >= 10 ? 'Passable' : 'À consolider'));
+          resBanner.className = `feedback-box ${sc >= 10 ? 'is-ok' : 'is-ko'}`;
+          resBanner.innerHTML = `<strong>Résultat de l’${exam.title.split('·')[0].trim()} : ${sc} / 20 (${mention}).</strong> Consultez les corrections détaillées sous chaque question ci-dessus.`;
+        } else {
+          resBanner.style.display = 'none';
+        }
+      }
+    }
+
+    function setExamAnswer(qId, value) {
+      const idx = appState.activeExamIdx || 0;
+      if (!appState.examAnswers[idx]) appState.examAnswers[idx] = {};
+      appState.examAnswers[idx][qId] = value;
+      // Pour QCM on re-rend pour montrer la sélection, pour input texte on évite de perdre le focus
+      const exam = examsData[idx];
+      const q = exam.questions.find((item) => item.id === qId);
+      if (q && q.type === 'mcq') renderActiveExam();
+      saveState();
+    }
+
+    function gradeActiveExam() {
+      const idx = appState.activeExamIdx || 0;
+      const exam = examsData[idx];
+      const ansMap = appState.examAnswers[idx] || {};
+      let score = 0;
+
+      exam.questions.forEach((q) => {
+        const val = ansMap[q.id];
+        if (q.type === 'mcq') {
+          if (val === q.ans) score += q.pts;
+        } else {
+          const numVal = val !== undefined && val !== '' ? Number(String(val).replace(',', '.')) : NaN;
+          if (!Number.isNaN(numVal) && Math.abs(numVal - q.expected) <= q.tol) score += q.pts;
+        }
+      });
+
+      appState.examSubmitted[idx] = true;
+      appState.examScores[idx] = score;
+      if (timerRunning) toggleExamTimer();
+      renderActiveExam();
+      saveState();
+    }
+
+    function resetActiveExamAnswers() {
+      const idx = appState.activeExamIdx || 0;
+      appState.examAnswers[idx] = {};
+      appState.examSubmitted[idx] = false;
+      appState.examScores[idx] = null;
+      renderActiveExam();
+      saveState();
+    }
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleExamTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      const disp = document.getElementById('exam-timer-display');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        if (btn) btn.innerHTML = `<i data-lucide="play" width="15" height="15"></i> Reprendre`;
+      } else {
+        timerRunning = true;
+        if (btn) btn.innerHTML = `<i data-lucide="pause" width="15" height="15"></i> Pause`;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            if (disp) disp.textContent = formatTimer(timerSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            gradeActiveExam();
+          }
+        }, 1000);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function resetExamTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 45 * 60;
+      const disp = document.getElementById('exam-timer-display');
+      const btn = document.getElementById('btn-timer-toggle');
+      if (disp) disp.textContent = formatTimer(timerSeconds);
+      if (btn) btn.innerHTML = `<i data-lucide="play" width="15" height="15"></i> Démarrer le chrono`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Cliquer encore pour confirmer`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15"></i> Réinitialiser mes scores`;
+      appState = {
+        completedParts: { p1: false, p2: false, p3: false, p4: false },
+        qcmAnswers: {},
+        activeExamIdx: 0,
+        examAnswers: { 0: {}, 1: {}, 2: {} },
+        examSubmitted: { 0: false, 1: false, 2: false },
+        examScores: { 0: null, 1: null, 2: null }
+      };
+      updateProgressUI();
+      renderQcmList();
+      selectExam(0);
+      saveState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // INITIALISATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback état initial
+      }
+
+      updateProgressUI();
+      updateIrradianceSim();
+      updatePowerEnergyCalc();
+      selectMoroccoZone('sud');
+      selectMaterialBand('semiconducteur');
+      updatePhotonSim();
+      updateCellIrradiance();
+      startCellAnimationLoop();
+      updateArraySim();
+      renderFabNav();
+      selectFabStep(0);
+      renderQcmList();
+      selectExam(appState.activeExamIdx || 0);
+
+      if (window.lucide) window.lucide.createIcons();
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

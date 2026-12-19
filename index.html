@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révision Énergies Renouvelables — EEIA S5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barre du haut -->
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Ouvrir le menu">☰</button>
+    <a href="#accueil" class="brand">⚡ Révision Énergies Renouvelables</a>
+    <div class="topbar-actions">
+      <button id="fullBtn" class="btn btn-light" title="Plein écran (touche F)">⛶ Plein écran</button>
+      <a id="newTabBtn" class="btn btn-light" target="_blank" rel="noopener" hidden>↗ Nouvel onglet</a>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- Menu latéral -->
+    <aside id="sidebar" class="sidebar">
+      <input id="search" class="search" type="search" placeholder="Rechercher une partie…" aria-label="Rechercher">
+
+      <nav>
+        <a href="#accueil" class="nav-item" data-id="accueil">
+          <span class="num">⌂</span>
+          <span class="label">Accueil</span>
+        </a>
+        <ul id="navList" class="nav-list"></ul>
+      </nav>
+
+      <div class="progress-box">
+        <div class="progress-text"><span id="progressText">0 / 6</span> chapitres vus</div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <button id="resetBtn" class="link-btn">Réinitialiser</button>
+      </div>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Contenu -->
+    <main class="content">
+
+      <!-- Page d'accueil -->
+      <section id="home" class="home">
+        <h1>Révision — Énergie éolienne &amp; photovoltaïque</h1>
+        <p class="lead">Choisissez une partie du cours pour commencer. Chaque chapitre contient le cours, les formules, des QCM et des examens blancs.</p>
+        <div id="cards" class="cards"></div>
+        <p class="hint">💡 Raccourcis : touches <kbd>←</kbd> <kbd>→</kbd> pour changer de chapitre, <kbd>F</kbd> pour le plein écran, <kbd>H</kbd> pour l'accueil.</p>
+      </section>
+
+      <!-- Lecteur de chapitre -->
+      <section id="viewer" class="viewer" hidden>
+        <div class="viewer-head">
+          <div>
+            <div id="viewerNum" class="viewer-num"></div>
+            <h2 id="viewerTitle"></h2>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="doneCheck"> Marquer comme vu
+          </label>
+        </div>
+
+        <div class="frame-wrap">
+          <div id="loader" class="loader">Chargement du chapitre…</div>
+          <iframe id="frame" title="Chapitre" loading="eager"></iframe>
+        </div>
+
+        <div class="pager">
+          <button id="prevBtn" class="btn">← Précédent</button>
+          <button id="nextBtn" class="btn">Suivant →</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,3393 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Installation d'un panneau PV — Slides 84 à 99 | EEIA S5</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Palette Solar Observatory (Nocturne adaptée aux spécifications) */
+      --background: #0B1120;
+      --surface-container-low: #0E1629;
+      --surface-container: #111827;
+      --surface-container-high: #1E293B;
+      --surface-glass: rgba(17, 24, 39, 0.84);
+
+      /* Textes */
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #94A3B8;
+
+      /* Bordures */
+      --outline: #334155;
+      --outline-variant: #1E293B;
+
+      /* Accents */
+      --primary: #F59E0B;
+      --on-primary: #0B1120;
+      --primary-container: #291D09;
+      --on-primary-container: #FDE68A;
+      --secondary: #64748B;
+      --tertiary: #38BDF8;
+      --on-tertiary: #0B1120;
+      --error: #F87171;
+      --on-error: #240909;
+
+      /* Sémantique */
+      --positive: #10B981;
+      --on-positive: #042419;
+      --warning: #F59E0B;
+      --focus: #F59E0B;
+
+      /* Séries de données */
+      --data-1: #F59E0B;
+      --data-2: #38BDF8;
+      --data-3: #10B981;
+      --data-4: #FB7185;
+      --data-context: #475569;
+
+      /* Polices */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Rayons & bordures */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(241, 245, 249, 0.06);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(245, 158, 11, 0.12), transparent 48%),
+                    radial-gradient(circle at 12% 72%, rgba(56, 189, 248, 0.08), transparent 44%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --emerald-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+
+      /* Échelle typographique (Narrative) */
+      --display-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Échelle d'espacement */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Mouvement */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #F6F2E9;
+      --surface-container-low: #EFE9DC;
+      --surface-container: #FFFDF8;
+      --surface-container-high: #E5DECB;
+      --surface-glass: rgba(255, 253, 248, 0.90);
+
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+
+      --outline: #8C826D;
+      --outline-variant: #D5CCB8;
+
+      --primary: #B45309;
+      --on-primary: #FFFBEB;
+      --primary-container: #FEF3C7;
+      --on-primary-container: #78350F;
+      --secondary: #64748B;
+      --tertiary: #0369A1;
+      --on-tertiary: #F0F9FF;
+      --error: #B91C1C;
+      --on-error: #FEF2F2;
+
+      --positive: #047857;
+      --on-positive: #ECFDF5;
+      --warning: #B45309;
+      --focus: #B45309;
+
+      --data-1: #D97706;
+      --data-2: #0284C7;
+      --data-3: #059669;
+      --data-4: #E11D48;
+      --data-context: #94A3B8;
+
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(180, 83, 9, 0.09), transparent 48%),
+                    radial-gradient(circle at 12% 72%, rgba(3, 105, 161, 0.07), transparent 44%);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 4.5rem 0 var(--space-3xl) 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navigation fixe + barre de progression */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: var(--hairline);
+    }
+    .top-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: var(--space-xs) 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+    .nav-link.active {
+      color: var(--primary);
+      background-color: var(--brass-tint);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+    .progress-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 32%, transparent);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--outline-variant);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--tertiary), var(--primary));
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Conteneur principal */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-lede {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* KPI / Repères rapides */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.55rem, 1.2rem + 1vw, 2rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Sections de cours */
+    .course-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Panneaux & cartes verre dépoli */
+    .panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Puits d'observation (SVG + formules) */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .formula-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+    }
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Encadrés pédagogiques */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .callout {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .callout-phys { border-left: 3px solid var(--tertiary); }
+    .callout-tip { border-left: 3px solid var(--primary); }
+    .callout-trap { border-left: 3px solid var(--error); }
+    .callout-exam { border-left: 3px solid var(--positive); background: var(--emerald-tint); }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .callout-phys .callout-title { color: var(--tertiary); }
+    .callout-tip .callout-title { color: var(--primary); }
+    .callout-trap .callout-title { color: var(--error); }
+    .callout-exam .callout-title { color: var(--positive); }
+    .callout p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Boutons & contrôles */
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Contrôles formulaires */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"], input[type="text"], select {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    select { padding-right: var(--space-lg); }
+
+    /* Panneau explicatif SVG */
+    .inspector-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-meta {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* SVG interactifs */
+    .sim-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .svg-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible {
+      opacity: 0.88;
+      outline: none;
+    }
+
+    /* Readouts numériques */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .readout-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .readout-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .readout-val.amber { color: var(--primary); }
+    .readout-val.cyan { color: var(--tertiary); }
+    .readout-val.green { color: var(--positive); }
+
+    /* Bouton Afficher / Masquer */
+    .reveal-box {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .reveal-content {
+      display: none;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .reveal-content.open {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Tableaux */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Évaluation (QCM + Examens Blancs) */
+    .eval-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .eval-panel { display: none; gap: var(--space-lg); }
+    .eval-panel.active { display: grid; }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .question-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-btn.selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .option-btn.correct {
+      background: var(--emerald-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.incorrect {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.93rem;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok {
+      background: var(--emerald-tint);
+      border: 1px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .feedback-box.ko {
+      background: var(--error-tint);
+      border: 1px solid var(--error);
+      color: var(--on-surface);
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .score-banner {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding-top: 4rem; }
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .hero-header { padding: var(--space-lg) var(--space-md); }
+      .panel { padding: var(--space-md); }
+      .top-nav-inner { padding: var(--space-xs) var(--space-md); }
+      .progress-pill { display: none; }
+      .match-grid { grid-template-columns: 1fr; }
+      .control-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation fixe + barre de progression -->
+  <nav class="top-nav" aria-label="Navigation du cours">
+    <div class="top-nav-inner">
+      <div class="nav-brand">
+        <i data-lucide="sun" width="16" height="16" aria-hidden="true"></i>
+        <span>EEIA S5 · 84–99</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="#sec-84">84 · Modes</a>
+        <a class="nav-link" href="#sec-85-86">85–86 · Cooper</a>
+        <a class="nav-link" href="#sec-87-89">87–89 · Inclinaison</a>
+        <a class="nav-link" href="#sec-90-91">90–91 · Agadir</a>
+        <a class="nav-link" href="#sec-92">92 · Azimut</a>
+        <a class="nav-link" href="#sec-93-97">93–97 · Diagramme</a>
+        <a class="nav-link" href="#sec-98-99">98–99 · Ombrage</a>
+        <a class="nav-link" href="#sec-synthese">Synthèse</a>
+        <a class="nav-link" href="#sec-evaluation">Évaluation</a>
+      </div>
+      <div class="nav-actions">
+        <span class="progress-pill" id="study-progress-pill">0 / 7 vus</span>
+        <button type="button" class="btn btn-sm" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Basculer le thème clair ou sombre">
+          <i data-lucide="moon" width="15" height="15" aria-hidden="true"></i>
+          <span id="theme-label">Clair</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="scroll-progress-fill"></div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header" id="top">
+      <div>
+        <p class="coord-label">Chapitre VI · Section V · Énergies Renouvelables (EEIA S5)</p>
+        <h1 class="hero-title">Comment installer un panneau <em>photovoltaïque</em></h1>
+        <p class="deck-brass">Observatoire de révision active · Slides 84 à 99</p>
+      </div>
+      <p class="hero-lede">
+        Maîtrisez l’ensemble des notions géométriques et solaires du cours : modes de fixation et suiveurs, déclinaison solaire $\delta$ par la formule de Cooper, inclinaison optimale $\beta$, azimut, lecture du diagramme solaire d’Agadir / Ben Sargaou et calcul de l’espacement minimal $P$ entre rangées.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Déclinaison $\delta$</span>
+          <span class="kpi-value">$\pm 23{,}45^\circ$</span>
+          <span class="kpi-note">21 déc. $\leftrightarrow$ 21 juin</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Latitude Agadir $\phi$</span>
+          <span class="kpi-value">$30{,}3833^\circ\,\text{N}$</span>
+          <span class="kpi-note">Long. $-9{,}5887^\circ\,\text{W}$</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Référence Azimut</span>
+          <span class="kpi-value">$0^\circ$ Plein Sud</span>
+          <span class="kpi-note">Est $-90^\circ$ · Ouest $+90^\circ$</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Pas entre rangées $P$</span>
+          <span class="kpi-value">$\approx 5{,}22\,\text{m}$</span>
+          <span class="kpi-note">$l=2\,\text{m},\ \beta=30^\circ,\ \alpha=16^\circ$</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SLIDE 84 -->
+    <section class="course-section" id="sec-84" data-track-section="s84">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slide 84</span>
+          <h2 class="section-title">Modes d’installation d’un panneau <em>PV</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s84" onclick="toggleSectionDone('s84')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p class="prose">
+            Selon l’objectif de captation du rayonnement solaire, un panneau photovoltaïque peut être monté selon trois configurations principales :
+          </p>
+          <ul>
+            <li><strong>Installation fixe</strong> : le panneau conserve une inclinaison $\beta$ et une orientation (azimut) constantes toute l’année.</li>
+            <li><strong>Suiveur mono-axial</strong> : un axe motorisé permet de suivre la course journalière du Soleil d’<strong>est $\to$ ouest</strong>.</li>
+            <li><strong>Suiveur bi-axial</strong> : équipé de <strong>2 moteurs</strong>, il ajuste simultanément l’<strong>orientation</strong> (est $\to$ ouest) et l’<strong>inclinaison</strong> (hauteur saisonnière du Soleil).</li>
+          </ul>
+
+          <div class="callout-grid">
+            <div class="callout callout-phys">
+              <div class="callout-title"><i data-lucide="compass" width="15" height="15" aria-hidden="true"></i> Sens physique</div>
+              <p>Plus la surface du module reste perpendiculaire aux rayons solaires au fil de la journée et des saisons, plus l’énergie interceptée augmente.</p>
+            </div>
+            <div class="callout callout-tip">
+              <div class="callout-title"><i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i> Astuce d’examen</div>
+              <p>Retenez l’association exacte du slide 84 : mono-axial = suivi <strong>est $\to$ ouest</strong> ; bi-axial = <strong>orientation + inclinaison</strong> grâce à <strong>2 moteurs</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="btn-row" role="group" aria-label="Sélecteur du mode d’installation">
+            <button type="button" class="btn btn-sm btn-active" id="mode-btn-fixe" onclick="selectMountMode('fixe')">Fixe</button>
+            <button type="button" class="btn btn-sm" id="mode-btn-mono" onclick="selectMountMode('mono')">Mono-axial</button>
+            <button type="button" class="btn btn-sm" id="mode-btn-bi" onclick="selectMountMode('bi')">Bi-axial (2 moteurs)</button>
+          </div>
+
+          <div class="observation-well">
+            <svg id="svg-mount" class="sim-svg" viewBox="0 0 460 250" role="img" aria-label="Schéma interactif des modes d’installation PV">
+              <!-- Sol -->
+              <line x1="20" y1="215" x2="440" y2="215" stroke="var(--outline)" stroke-width="2" />
+              <!-- Arc solaire -->
+              <path d="M 55 185 Q 230 20 405 185" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+              <!-- Soleil animé / positionné -->
+              <g id="mount-sun-group">
+                <circle cx="230" cy="70" r="14" fill="var(--primary)" opacity="0.22" />
+                <circle cx="230" cy="70" r="8" fill="var(--primary)" />
+                <line id="mount-sun-ray" x1="230" y1="78" x2="230" y2="145" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 4" />
+              </g>
+
+              <!-- 1. Fixe -->
+              <g class="svg-interactive" tabindex="0" onclick="selectMountMode('fixe')" onmouseover="selectMountMode('fixe')">
+                <rect x="35" y="130" width="110" height="90" fill="transparent" />
+                <line x1="90" y1="215" x2="90" y2="165" stroke="var(--secondary)" stroke-width="4" />
+                <g transform="translate(90, 165) rotate(-30)">
+                  <rect x="-32" y="-5" width="64" height="10" rx="2" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2" />
+                </g>
+                <text x="90" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">1. FIXE</text>
+              </g>
+
+              <!-- 2. Mono-axial -->
+              <g class="svg-interactive" tabindex="0" onclick="selectMountMode('mono')" onmouseover="selectMountMode('mono')">
+                <rect x="175" y="130" width="110" height="90" fill="transparent" />
+                <line x1="230" y1="215" x2="230" y2="165" stroke="var(--secondary)" stroke-width="4" />
+                <circle cx="230" cy="165" r="5" fill="var(--tertiary)" />
+                <path d="M 205 148 A 28 28 0 0 1 255 148" fill="none" stroke="var(--primary)" stroke-width="1.5" />
+                <g id="mono-panel" transform="translate(230, 165) rotate(0)">
+                  <rect x="-32" y="-5" width="64" height="10" rx="2" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2" />
+                </g>
+                <text x="230" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">2. MONO-AXIAL</text>
+              </g>
+
+              <!-- 3. Bi-axial -->
+              <g class="svg-interactive" tabindex="0" onclick="selectMountMode('bi')" onmouseover="selectMountMode('bi')">
+                <rect x="315" y="130" width="110" height="90" fill="transparent" />
+                <line x1="370" y1="215" x2="370" y2="165" stroke="var(--secondary)" stroke-width="4" />
+                <circle cx="370" cy="188" r="5" fill="var(--positive)" />
+                <circle cx="370" cy="165" r="5" fill="var(--primary)" />
+                <path d="M 352 188 A 18 10 0 1 0 388 188" fill="none" stroke="var(--positive)" stroke-width="1.5" />
+                <g id="bi-panel" transform="translate(370, 165) rotate(-22)">
+                  <rect x="-32" y="-5" width="64" height="10" rx="2" fill="var(--surface-container-high)" stroke="var(--positive)" stroke-width="2" />
+                </g>
+                <text x="370" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">3. BI-AXIAL (2M)</text>
+              </g>
+
+              <text x="55" y="202" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">EST</text>
+              <text x="385" y="202" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">OUEST</text>
+            </svg>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="mount-sun-slider">Simulation de la course horaire (Est $\to$ Ouest)</label>
+                <span id="mount-sun-readout">Midi solaire (0°)</span>
+              </div>
+              <input type="range" id="mount-sun-slider" min="-60" max="60" value="0" oninput="updateMountSun(this.value)">
+            </div>
+          </div>
+
+          <div class="inspector-box" id="mount-inspector">
+            <span class="inspector-kicker">Élément sélectionné · Slide 84</span>
+            <h3 class="inspector-title" id="mount-insp-name">Installation fixe</h3>
+            <p class="inspector-meta" id="mount-insp-role"><strong>Rôle :</strong> Maintien d’une orientation et d’une inclinaison invariables.</p>
+            <p class="inspector-meta" id="mount-insp-desc"><strong>Explication simple :</strong> Le panneau ne possède aucun moteur ; sa position est fixée à l’installation selon la latitude et l’orientation choisie.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-box">
+        <div class="btn-row" style="justify-content: space-between;">
+          <span class="coord-label">À retenir pour l’examen · Slide 84</span>
+          <button type="button" class="btn btn-sm" onclick="toggleReveal('rev-84', this)">Afficher / Masquer</button>
+        </div>
+        <div class="reveal-content" id="rev-84">
+          <div class="callout callout-exam">
+            <div class="callout-title">Synthèse Slide 84</div>
+            <p>Trois modes existent : <strong>fixe</strong>, <strong>suiveur mono-axial</strong> (suivi est $\to$ ouest) et <strong>suiveur bi-axial</strong> (orientation + inclinaison via <strong>2 moteurs</strong>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 85-86 -->
+    <section class="course-section" id="sec-85-86" data-track-section="s85">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slides 85–86</span>
+          <h2 class="section-title">Déclinaison solaire $\delta$ et <em>formule de Cooper</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s85" onclick="toggleSectionDone('s85')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p class="prose">
+            La Terre décrit son orbite dans le <strong>plan écliptique</strong> tandis que son axe de rotation est incliné : l’angle entre le plan de l’<strong>équateur</strong> et le plan écliptique est l’<strong>obliquité</strong>, égale à $23{,}45^\circ$. En conséquence, la direction des rayons solaires par rapport au plan équatorial varie au cours de l’année : c’est la <strong>déclinaison solaire $\delta$</strong>.
+          </p>
+
+          <div class="formula-well">
+            <div class="formula-caption">Formule de Cooper · Slide 86</div>
+            <div>
+              $$\delta = 23{,}45^\circ \times \sin\!\left(\frac{360}{365}\times(n - 81)\right)$$
+            </div>
+            <p class="prose-muted" style="margin-top: var(--space-sm); font-size: 0.92rem;">
+              $n$ désigne le numéro du jour dans l’année ($n = 1$ le 1er janvier, $n = 172$ vers le 21 juin). La déclinaison oscille entre $-23{,}45^\circ$ (21 décembre) et $+23{,}45^\circ$ (21 juin).
+            </p>
+          </div>
+
+          <div class="reveal-box">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="coord-label">Exemple du cours · 11 novembre ($n = 315$)</span>
+              <button type="button" class="btn btn-sm" onclick="toggleReveal('rev-86', this)">Afficher / Masquer le calcul</button>
+            </div>
+            <div class="reveal-content" id="rev-86">
+              <p class="prose" style="font-size: 0.95rem;">
+                Pour le 11 novembre, on remplace $n = 315$ dans la formule de Cooper :
+              </p>
+              <div>
+                $$\delta = 23{,}45^\circ \times \sin\!\left(\frac{360}{365}\times(315 - 81)\right) = 23{,}45^\circ \times \sin(230{,}79^\circ) = -18{,}17^\circ$$
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout callout-phys">
+              <div class="callout-title"><i data-lucide="globe" width="15" height="15" aria-hidden="true"></i> Sens physique</div>
+              <p>$\delta &gt; 0$ signifie que le Soleil éclaire davantage l’hémisphère Nord (été boréal) ; $\delta &lt; 0$ correspond à l’hiver boréal ; $\delta = 0^\circ$ aux équinoxes.</p>
+            </div>
+            <div class="callout callout-trap">
+              <div class="callout-title"><i data-lucide="alert-triangle" width="15" height="15" aria-hidden="true"></i> Piège classique</div>
+              <p>L’argument $\frac{360}{365}(n - 81)$ est exprimé en <strong>degrés</strong> ! Pensez à vérifier que la calculatrice est en mode <strong>DEG</strong> (et non RAD).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="observation-well">
+            <!-- Schéma Terre / Équateur / Plan écliptique / Obliquité -->
+            <svg id="svg-declination" class="sim-svg" viewBox="0 0 460 220" role="img" aria-label="Schéma Terre, équateur, plan écliptique et déclinaison solaire">
+              <!-- Plan écliptique -->
+              <line x1="20" y1="115" x2="440" y2="115" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 4" class="svg-interactive" onclick="inspectDecl('ecliptic')" onmouseover="inspectDecl('ecliptic')" />
+              <text x="28" y="106" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PLAN ÉCLIPTIQUE</text>
+
+              <!-- Rayons solaires venant de la droite -->
+              <g id="decl-sun-rays" class="svg-interactive" onclick="inspectDecl('rays')" onmouseover="inspectDecl('rays')">
+                <line x1="435" y1="115" x2="275" y2="115" stroke="var(--primary)" stroke-width="2" />
+                <polygon points="275,115 285,110 285,120" fill="var(--primary)" />
+                <line x1="435" y1="78" x2="265" y2="78" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <line x1="435" y1="152" x2="265" y2="152" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <circle cx="432" cy="115" r="14" fill="var(--primary)" opacity="0.25" />
+                <circle cx="432" cy="115" r="8" fill="var(--primary)" />
+                <text x="385" y="64" fill="var(--primary)" font-family="var(--font-label)" font-size="10">RAYONS SOLAIRES</text>
+              </g>
+
+              <!-- Terre inclinée selon delta dynamique -->
+              <g id="decl-earth-group" transform="translate(185, 115)">
+                <circle cx="0" cy="0" r="56" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2" class="svg-interactive" onclick="inspectDecl('earth')" onmouseover="inspectDecl('earth')" />
+                <!-- Axe de rotation et Équateur qui pivotent -->
+                <g id="decl-earth-tilt" transform="rotate(18.17)">
+                  <!-- Axe des pôles -->
+                  <line x1="0" y1="-76" x2="0" y2="76" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <!-- Équateur -->
+                  <line x1="-66" y1="0" x2="66" y2="0" stroke="var(--positive)" stroke-width="2.2" class="svg-interactive" onclick="inspectDecl('equator')" onmouseover="inspectDecl('equator')" />
+                  <text x="-66" y="-8" fill="var(--positive)" font-family="var(--font-label)" font-size="10">ÉQUATEUR</text>
+                </g>
+                <!-- Arc angle delta entre Équateur et rayon -->
+                <path id="decl-arc" d="M 45 0 A 45 45 0 0 1 42.7 14" fill="none" stroke="var(--primary)" stroke-width="2.5" class="svg-interactive" onclick="inspectDecl('obliquity')" onmouseover="inspectDecl('obliquity')" />
+                <text id="decl-arc-label" x="72" y="138" fill="var(--primary)" font-family="var(--font-label)" font-size="11"></text>
+              </g>
+              <text id="decl-svg-badge" x="24" y="198" fill="var(--primary)" font-family="var(--font-label)" font-size="12">n = 315 · δ = -18,17°</text>
+            </svg>
+
+            <!-- Courbe annuelle Cooper -->
+            <svg id="svg-cooper-curve" class="sim-svg" viewBox="0 0 460 135" role="img" aria-label="Courbe annuelle de la déclinaison solaire selon Cooper">
+              <line x1="40" y1="68" x2="440" y2="68" stroke="var(--outline)" stroke-width="1" />
+              <line x1="40" y1="20" x2="440" y2="20" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="40" y1="116" x2="440" y2="116" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="6" y="24" fill="var(--primary)" font-family="var(--font-label)" font-size="10">+23,45°</text>
+              <text x="16" y="72" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">0°</text>
+              <text x="6" y="120" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">-23,45°</text>
+              <path id="cooper-path" d="" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+              <!-- Exemple n=315 fixé en repère -->
+              <circle id="cooper-ex-dot" cx="385" cy="105" r="4" fill="var(--positive)" />
+              <text x="342" y="130" fill="var(--positive)" font-family="var(--font-label)" font-size="9">Ex: n=315 (-18,17°)</text>
+              <!-- Point dynamique -->
+              <line id="cooper-cursor-line" x1="385" y1="16" x2="385" y2="120" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 3" />
+              <circle id="cooper-cursor-dot" cx="385" cy="105" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+            </svg>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="cooper-n-slider">Numéro du jour $n \in [1, 365]$</label>
+                <span id="cooper-date-hint">11 novembre (exemple du cours)</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="cooper-n-slider" min="1" max="365" value="315" oninput="onCooperSlider(this.value)">
+                <input type="number" id="cooper-n-number" min="1" max="365" value="315" oninput="onCooperNumber(this.value)" aria-label="Numéro du jour n">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" onclick="setCooperDay(1)">1er jan. (n=1)</button>
+              <button type="button" class="btn btn-sm" onclick="setCooperDay(81)">21 mars (n=81)</button>
+              <button type="button" class="btn btn-sm" onclick="setCooperDay(172)">21 juin (n=172)</button>
+              <button type="button" class="btn btn-sm btn-active" onclick="setCooperDay(315)">11 nov. (n=315)</button>
+              <button type="button" class="btn btn-sm" onclick="setCooperDay(355)">21 déc. (n=355)</button>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout">
+                <span class="readout-name">Jour $n$</span>
+                <span class="readout-val cyan" id="cooper-out-n">315</span>
+              </div>
+              <div class="readout">
+                <span class="readout-name">Déclinaison $\delta$</span>
+                <span class="readout-val amber" id="cooper-out-delta">-18,17°</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-box" id="decl-inspector">
+            <span class="inspector-kicker">Anatomie du schéma · Slides 85–86</span>
+            <h3 class="inspector-title" id="decl-insp-name">Obliquité &amp; Déclinaison $\delta$</h3>
+            <p class="inspector-meta" id="decl-insp-role"><strong>Rôle :</strong> Mesure l’angle entre les rayons solaires et le plan de l’équateur.</p>
+            <p class="inspector-meta" id="decl-insp-desc"><strong>Explication simple :</strong> La Terre étant inclinée de $23{,}45^\circ$ sur le plan écliptique, la déclinaison $\delta$ varie continuellement entre $-23{,}45^\circ$ et $+23{,}45^\circ$.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 87-89 -->
+    <section class="course-section" id="sec-87-89" data-track-section="s87">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slides 87–89</span>
+          <h2 class="section-title">Inclinaison $\beta$, angles $\alpha, \beta, i$ et <em>hauteur maximale</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s87" onclick="toggleSectionDone('s87')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p class="prose">
+            Pour capter un maximum d’énergie, on règle l’<strong>inclinaison $\beta$</strong> du panneau par rapport à l’horizontale (le sol) en tenant compte de la <strong>hauteur solaire $\alpha$</strong> et de l’<strong>angle d’incidence $i$</strong> (angle entre le rayon solaire et la normale au panneau).
+          </p>
+          <ul>
+            <li><strong>En hiver</strong> : le Soleil est bas, il faut fortement redresser le panneau ($\beta \approx 60^\circ$).</li>
+            <li><strong>En été</strong> : le Soleil est haut, le panneau est peu incliné ($\beta$ entre $10^\circ$ et $20^\circ$).</li>
+            <li><strong>Compromis annuel</strong> : pour une installation fixe toute l’année, on choisit une inclinaison intermédiaire.</li>
+          </ul>
+
+          <div class="formula-well">
+            <div class="formula-caption">Hauteur maximale du Soleil à midi solaire · Slide 89</div>
+            <div>
+              $$\alpha = 90^\circ - \phi + \delta$$
+            </div>
+            <p class="prose-muted" style="margin-top: var(--space-sm); font-size: 0.92rem;">
+              À midi solaire, lorsque le rayonnement est perpendiculaire au panneau ($i = 0^\circ$), on a $\alpha + \beta = 90^\circ$, donc $\beta = 90^\circ - \alpha = \phi - \delta$.
+            </p>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout callout-phys">
+              <div class="callout-title"><i data-lucide="sun-medium" width="15" height="15" aria-hidden="true"></i> Sens physique</div>
+              <p>Quand $\alpha$ diminue (Soleil bas en hiver), $\beta = 90^\circ - \alpha$ augmente pour garder les rayons perpendiculaires à la face du panneau.</p>
+            </div>
+            <div class="callout callout-tip">
+              <div class="callout-title"><i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i> Astuce d’examen</div>
+              <p>Vérifiez toujours votre résultat d’inclinaison optimale à midi solaire par la somme $\alpha + \beta = 90^\circ$.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="btn-row" role="group" aria-label="Modes saisonniers d’inclinaison">
+            <button type="button" class="btn btn-sm" id="tilt-btn-winter" onclick="setTiltPreset('winter')">Hiver ($\approx 60^\circ$)</button>
+            <button type="button" class="btn btn-sm" id="tilt-btn-annual" onclick="setTiltPreset('annual')">Compromis annuel</button>
+            <button type="button" class="btn btn-sm" id="tilt-btn-summer" onclick="setTiltPreset('summer')">Été ($10^\circ\text{--}20^\circ$)</button>
+          </div>
+
+          <div class="observation-well">
+            <svg id="svg-tilt" class="sim-svg" viewBox="0 0 460 250" role="img" aria-label="Schéma interactif Soleil-Panneau-Sol avec angles alpha, beta et i">
+              <!-- Sol horizontal -->
+              <line x1="30" y1="210" x2="430" y2="210" stroke="var(--outline)" stroke-width="2.5" class="svg-interactive" onclick="inspectTilt('ground')" onmouseover="inspectTilt('ground')" />
+              <text x="45" y="228" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">SOL HORIZONTAL</text>
+
+              <!-- Panneau incliné d'un angle beta autour du pivot (160, 210) -->
+              <g id="tilt-panel-group" transform="translate(160, 210)">
+                <!-- Arc beta -->
+                <path id="tilt-beta-arc" d="M 48 0 A 48 48 0 0 0 38 -29" fill="none" stroke="var(--tertiary)" stroke-width="2.2" class="svg-interactive" onclick="inspectTilt('beta')" onmouseover="inspectTilt('beta')" />
+                <text id="tilt-beta-label" x="56" y="-14" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">β</text>
+
+                <!-- Structure panneau -->
+                <g id="tilt-panel-rot" transform="rotate(-30)">
+                  <line x1="0" y1="0" x2="140" y2="0" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" class="svg-interactive" onclick="inspectTilt('panel')" onmouseover="inspectTilt('panel')" />
+                  <!-- Normale au panneau au point milieu (70, 0) -->
+                  <line x1="70" y1="0" x2="70" y2="-95" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="4 4" class="svg-interactive" onclick="inspectTilt('normal')" onmouseover="inspectTilt('normal')" />
+                  <text x="76" y="-82" fill="var(--positive)" font-family="var(--font-label)" font-size="10">NORMALE</text>
+                </g>
+              </g>
+
+              <!-- Rayon solaire & Soleil -->
+              <g id="tilt-sun-group">
+                <line id="tilt-sun-ray" x1="395" y1="55" x2="220" y2="175" stroke="var(--primary)" stroke-width="2.2" class="svg-interactive" onclick="inspectTilt('alpha')" onmouseover="inspectTilt('alpha')" />
+                <line id="tilt-sun-ground-ref" x1="220" y1="210" x2="395" y2="210" stroke="var(--outline-variant)" stroke-width="1" />
+                <path id="tilt-alpha-arc" d="" fill="none" stroke="var(--primary)" stroke-width="2.2" class="svg-interactive" onclick="inspectTilt('alpha')" onmouseover="inspectTilt('alpha')" />
+                <text id="tilt-alpha-label" x="280" y="198" fill="var(--primary)" font-family="var(--font-label)" font-size="11">α</text>
+                <path id="tilt-i-arc" d="" fill="none" stroke="var(--data-4)" stroke-width="2.2" class="svg-interactive" onclick="inspectTilt('incidence')" onmouseover="inspectTilt('incidence')" />
+                <text id="tilt-i-label" x="235" y="120" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">i</text>
+                <circle id="tilt-sun-glow" cx="395" cy="55" r="16" fill="var(--primary)" opacity="0.24" />
+                <circle id="tilt-sun-core" cx="395" cy="55" r="9" fill="var(--primary)" class="svg-interactive" onclick="inspectTilt('alpha')" onmouseover="inspectTilt('alpha')" />
+              </g>
+            </svg>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="tilt-beta-slider">Inclinaison du panneau $\beta$</label>
+                <span id="tilt-beta-val">30°</span>
+              </div>
+              <input type="range" id="tilt-beta-slider" min="5" max="75" value="30" oninput="onTiltBetaSlider(this.value)">
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <label for="tilt-alpha-slider">Hauteur solaire $\alpha$</label>
+                <span id="tilt-alpha-val">60°</span>
+              </div>
+              <input type="range" id="tilt-alpha-slider" min="15" max="85" value="60" oninput="onTiltAlphaSlider(this.value)">
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout">
+                <span class="readout-name">Inclinaison $\beta$</span>
+                <span class="readout-val cyan" id="tilt-out-beta">30°</span>
+              </div>
+              <div class="readout">
+                <span class="readout-name">Hauteur $\alpha$</span>
+                <span class="readout-val amber" id="tilt-out-alpha">60°</span>
+              </div>
+              <div class="readout">
+                <span class="readout-name">Incidence $i$</span>
+                <span class="readout-val green" id="tilt-out-i">0°</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-box" id="tilt-inspector">
+            <span class="inspector-kicker">Angle sélectionné · Slides 87–89</span>
+            <h3 class="inspector-title" id="tilt-insp-name">Angle d’inclinaison $\beta$</h3>
+            <p class="inspector-meta" id="tilt-insp-role"><strong>Rôle :</strong> Angle formé entre le plan du panneau PV et le sol horizontal.</p>
+            <p class="inspector-meta" id="tilt-insp-desc"><strong>Explication simple :</strong> On l’adapte à la saison : $\approx 60^\circ$ en hiver, $10^\circ\text{--}20^\circ$ en été, ou un compromis annuel pour un système fixe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 90-91 -->
+    <section class="course-section" id="sec-90-91" data-track-section="s90">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slides 90–91</span>
+          <h2 class="section-title">Latitude, Longitude et application à <em>Agadir</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s90" onclick="toggleSectionDone('s90')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p class="prose">
+            Sur le globe terrestre, tout site est repéré par deux coordonnées angulaires (slide 90) : la <strong>latitude $\phi$</strong> (mesurée le long des <strong>parallèles</strong> par rapport à l’équateur) et la <strong>longitude</strong> (mesurée le long des <strong>méridiens</strong>). Pour la ville d’<strong>Agadir</strong> :
+          </p>
+          <p class="coord-label">Agadir : $\phi = 30{,}3833^\circ\,\text{N}$ · Longitude $= -9{,}5887^\circ\,\text{W}$</p>
+
+          <div class="formula-well">
+            <div class="formula-caption">Application à Agadir ($\phi = 30{,}3833^\circ\,\text{N}$, $\delta = \pm 23{,}45^\circ$) · Slide 91</div>
+            <div>
+              $$\alpha_{\text{été}} = 90^\circ - 30{,}3833^\circ + 23{,}45^\circ = 83{,}0667^\circ \implies \beta_{\text{été}} = 6{,}93^\circ$$
+              $$\alpha_{\text{hiver}} = 90^\circ - 30{,}3833^\circ - 23{,}45^\circ = 36{,}1667^\circ \implies \beta_{\text{hiver}} = 53{,}83^\circ$$
+            </div>
+          </div>
+
+          <div class="reveal-box">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="coord-label">Interprétation physique · Été vs Hiver à Agadir</span>
+              <button type="button" class="btn btn-sm" onclick="toggleReveal('rev-91', this)">Afficher / Masquer l’analyse</button>
+            </div>
+            <div class="reveal-content" id="rev-91">
+              <p class="prose" style="font-size: 0.95rem;">
+                • <strong>Solstice d’été (juin, $\delta = +23{,}45^\circ$)</strong> : le Soleil monte jusqu’à $\alpha_{\text{été}} = 83{,}0667^\circ$ (presque au zénith). Le panneau doit être <strong>presque à plat</strong> ($\beta_{\text{été}} = 90^\circ - 83{,}0667^\circ = 6{,}93^\circ$).<br>
+                • <strong>Solstice d’hiver (décembre, $\delta = -23{,}45^\circ$)</strong> : le Soleil culmine à $\alpha_{\text{hiver}} = 36{,}1667^\circ$. Le panneau doit être <strong>fortement redressé</strong> ($\beta_{\text{hiver}} = 90^\circ - 36{,}1667^\circ = 53{,}83^\circ$).
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Saison (Agadir)</th>
+                  <th class="num">$\delta$</th>
+                  <th class="num">$\alpha$ midi solaire</th>
+                  <th class="num">$\beta$ optimal</th>
+                  <th>Position</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Solstice d’été (juin)</td>
+                  <td class="num">$+23{,}45^\circ$</td>
+                  <td class="num">$83{,}0667^\circ$</td>
+                  <td class="num">$6{,}93^\circ$</td>
+                  <td>Presque à plat</td>
+                </tr>
+                <tr>
+                  <td>Solstice d’hiver (décembre)</td>
+                  <td class="num">$-23{,}45^\circ$</td>
+                  <td class="num">$36{,}1667^\circ$</td>
+                  <td class="num">$53{,}83^\circ$</td>
+                  <td>Fortement redressé</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="observation-well">
+            <svg id="svg-globe" class="sim-svg" viewBox="0 0 360 320" role="img" aria-label="Repère géographique parallèles et méridiens avec Agadir">
+              <defs>
+                <clipPath id="globe-clip">
+                  <circle cx="180" cy="160" r="122" />
+                </clipPath>
+              </defs>
+              <!-- Disque globe -->
+              <circle cx="180" cy="160" r="122" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+              <g clip-path="url(#globe-clip)">
+                <!-- Parallèles -->
+                <line x1="50" y1="160" x2="310" y2="160" stroke="var(--positive)" stroke-width="2" class="svg-interactive" onclick="inspectGlobe('equator')" onmouseover="inspectGlobe('equator')" />
+                <line x1="50" y1="100" x2="310" y2="100" stroke="var(--tertiary)" stroke-width="1.3" stroke-dasharray="4 4" class="svg-interactive" onclick="inspectGlobe('parallel')" onmouseover="inspectGlobe('parallel')" />
+                <line x1="50" y1="62" x2="310" y2="62" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="50" y1="220" x2="310" y2="220" stroke="var(--outline-variant)" stroke-width="1" />
+                <!-- Méridiens -->
+                <line x1="180" y1="35" x2="180" y2="285" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="5 3" class="svg-interactive" onclick="inspectGlobe('greenwich')" onmouseover="inspectGlobe('greenwich')" />
+                <ellipse cx="180" cy="160" rx="62" ry="122" fill="none" stroke="var(--outline-variant)" stroke-width="1.2" class="svg-interactive" onclick="inspectGlobe('meridian')" onmouseover="inspectGlobe('meridian')" />
+                <ellipse cx="180" cy="160" rx="100" ry="122" fill="none" stroke="var(--outline-variant)" stroke-width="1.2" class="svg-interactive" onclick="inspectGlobe('meridian')" onmouseover="inspectGlobe('meridian')" />
+                <!-- Parallèle 30.38° N -->
+                <line x1="50" y1="98" x2="310" y2="98" stroke="var(--tertiary)" stroke-width="1.5" />
+              </g>
+              <!-- Étiquettes -->
+              <text x="200" y="153" fill="var(--positive)" font-family="var(--font-label)" font-size="10">ÉQUATEUR (0°)</text>
+              <text x="186" y="54" fill="var(--primary)" font-family="var(--font-label)" font-size="10">GREENWICH (0°)</text>
+              <text x="64" y="92" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">φ = 30,3833° N</text>
+
+              <!-- Point d'Agadir (30.3833°N, -9.5887°W -> légèrement à gauche de Greenwich) -->
+              <g class="svg-interactive" tabindex="0" onclick="inspectGlobe('agadir')" onmouseover="inspectGlobe('agadir')">
+                <circle cx="158" cy="98" r="14" fill="var(--primary)" opacity="0.25" />
+                <circle cx="158" cy="98" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+                <line x1="158" y1="98" x2="215" y2="76" stroke="var(--primary)" stroke-width="1.2" />
+                <text x="218" y="79" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">AGADIR</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="inspector-box" id="globe-inspector">
+            <span class="inspector-kicker">Repère géographique · Slide 90</span>
+            <h3 class="inspector-title" id="globe-insp-name">Point d’Agadir</h3>
+            <p class="inspector-meta" id="globe-insp-role"><strong>Coordonnées :</strong> Latitude $\phi = 30{,}3833^\circ\,\text{N}$, Longitude $= -9{,}5887^\circ\,\text{W}$.</p>
+            <p class="inspector-meta" id="globe-insp-desc"><strong>Explication simple :</strong> La latitude $\phi$ entre directement dans la formule $\alpha = 90^\circ - \phi + \delta$ pour déterminer l’inclinaison optimale été/hiver du site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 92 -->
+    <section class="course-section" id="sec-92" data-track-section="s92">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slide 92</span>
+          <h2 class="section-title">Azimut : <em>orientation</em> horizontale du panneau</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s92" onclick="toggleSectionDone('s92')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p class="prose">
+            L’<strong>azimut</strong> définit l’orientation horizontale du panneau (ou du Soleil) par rapport à la direction de référence <strong>Plein Sud ($0^\circ$)</strong> :
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Orientation</th>
+                  <th class="num">Azimut</th>
+                  <th>Convention de signe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Est</td><td class="num">$-90^\circ$</td><td>Négatif vers l’Est</td></tr>
+                <tr><td>Sud-Est</td><td class="num">$-45^\circ$</td><td>Négatif vers l’Est</td></tr>
+                <tr><td><strong>Plein Sud</strong></td><td class="num"><strong>$0^\circ$</strong></td><td>Référence optimale (hémisphère Nord)</td></tr>
+                <tr><td>Sud-Ouest</td><td class="num">$+45^\circ$</td><td>Positif vers l’Ouest</td></tr>
+                <tr><td>Ouest</td><td class="num">$+90^\circ$</td><td>Positif vers l’Ouest</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout callout-trap">
+              <div class="callout-title"><i data-lucide="alert-triangle" width="15" height="15" aria-hidden="true"></i> Piège classique</div>
+              <p>Ne confondez pas les signes : l’<strong>Est est négatif</strong> ($-90^\circ$, Sud-Est $-45^\circ$) et l’<strong>Ouest est positif</strong> ($+90^\circ$, Sud-Ouest $+45^\circ$).</p>
+            </div>
+            <div class="callout callout-phys">
+              <div class="callout-title"><i data-lucide="compass" width="15" height="15" aria-hidden="true"></i> Sens physique</div>
+              <p>À midi solaire, le Soleil passe au Plein Sud ($0^\circ$) : un panneau fixe orienté plein Sud reçoit un ensoleillement symétrique matin/après-midi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="observation-well">
+            <svg id="svg-azimuth" class="sim-svg" viewBox="0 0 360 300" role="img" aria-label="Boussole interactive d’azimut PV">
+              <!-- Cercle boussole -->
+              <circle cx="180" cy="150" r="106" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="180" cy="150" r="76" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+              <!-- Axes N-S et E-O -->
+              <line x1="180" y1="36" x2="180" y2="264" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="66" y1="150" x2="294" y2="150" stroke="var(--outline-variant)" stroke-width="1.2" />
+
+              <!-- Repères cardinaux cliquables -->
+              <text x="180" y="28" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">NORD</text>
+
+              <g class="svg-interactive" tabindex="0" onclick="setAzimuth(-90)" onmouseover="setAzimuth(-90)">
+                <circle cx="286" cy="150" r="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="318" y="154" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">E (-90°)</text>
+              </g>
+              <g class="svg-interactive" tabindex="0" onclick="setAzimuth(-45)" onmouseover="setAzimuth(-45)">
+                <circle cx="255" cy="225" r="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="292" y="242" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">SE (-45°)</text>
+              </g>
+              <g class="svg-interactive" tabindex="0" onclick="setAzimuth(0)" onmouseover="setAzimuth(0)">
+                <circle cx="180" cy="256" r="15" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2" />
+                <text x="180" y="286" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="600">SUD (0°)</text>
+              </g>
+              <g class="svg-interactive" tabindex="0" onclick="setAzimuth(45)" onmouseover="setAzimuth(45)">
+                <circle cx="105" cy="225" r="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="68" y="242" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">SO (+45°)</text>
+              </g>
+              <g class="svg-interactive" tabindex="0" onclick="setAzimuth(90)" onmouseover="setAzimuth(90)">
+                <circle cx="74" cy="150" r="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="40" y="154" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">O (+90°)</text>
+              </g>
+
+              <!-- Vecteur panneau orientable (0° = vers le bas / Sud ; -90° = droite / Est ; +90° = gauche / Ouest) -->
+              <g id="az-needle" transform="translate(180, 150) rotate(0)">
+                <line x1="0" y1="0" x2="0" y2="88" stroke="var(--primary)" stroke-width="3" />
+                <polygon points="0,95 -7,80 7,80" fill="var(--primary)" />
+                <rect x="-28" y="-6" width="56" height="12" rx="2" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2" />
+              </g>
+              <circle cx="180" cy="150" r="5" fill="var(--on-surface)" />
+            </svg>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="az-slider">Azimut du panneau ($-90^\circ \text{ à } +90^\circ$)</label>
+                <span id="az-readout">0° · Plein Sud</span>
+              </div>
+              <input type="range" id="az-slider" min="-90" max="90" step="5" value="0" oninput="setAzimuth(this.value)">
+            </div>
+          </div>
+
+          <div class="inspector-box" id="az-inspector">
+            <span class="inspector-kicker">Orientation sélectionnée · Slide 92</span>
+            <h3 class="inspector-title" id="az-insp-name">Plein Sud ($0^\circ$)</h3>
+            <p class="inspector-meta" id="az-insp-role"><strong>Rôle :</strong> Direction de référence pour les installations PV dans l’hémisphère Nord.</p>
+            <p class="inspector-meta" id="az-insp-desc"><strong>Explication simple :</strong> Un azimut nul ($0^\circ$) signifie que la face active du panneau regarde droit vers le Sud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 93-97 -->
+    <section class="course-section" id="sec-93-97" data-track-section="s93">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slides 93–97</span>
+          <h2 class="section-title">Diagramme de la course du soleil : <em>Agadir / Ben Sargaou</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s93" onclick="toggleSectionDone('s93')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="panel">
+        <div class="split-grid">
+          <div>
+            <p class="prose">
+              Le diagramme solaire cartographie la <strong>hauteur $\alpha$</strong> (en ordonnée, de $0^\circ$ à $90^\circ$) en fonction de l’<strong>azimut</strong> (en abscisse, du côté Est négatif au côté Ouest positif) pour le site exact d’<strong>Agadir / Ben Sargaou</strong> :
+            </p>
+            <p class="coord-label" style="margin: var(--space-sm) 0;">Lat. $30{,}38^\circ\,\text{N}$ · Long. $-9{,}57^\circ\,\text{W}$ · Alt. $21\,\text{m}$</p>
+            <ul>
+              <li><strong>Courbe 1</strong> : 22 juin (solstice d’été — course la plus haute).</li>
+              <li><strong>Courbe 4</strong> : 20 mars / 23 septembre (équinoxes).</li>
+              <li><strong>Courbe 7</strong> : 22 décembre (solstice d’hiver — course la plus basse).</li>
+            </ul>
+
+            <div class="reveal-box" style="margin-top: var(--space-md);">
+              <div class="btn-row" style="justify-content: space-between;">
+                <span class="coord-label">Lecture directe · Exemple du cours (20 mars à 9h)</span>
+                <button type="button" class="btn btn-sm" onclick="toggleReveal('rev-97', this)">Afficher / Masquer la méthode</button>
+              </div>
+              <div class="reveal-content" id="rev-97">
+                <p class="prose" style="font-size: 0.94rem;">
+                  1. Repérer la <strong>courbe 4</strong> (20 mars / 23 sept.).<br>
+                  2. Suivre cette courbe jusqu’à l’intersection avec la ligne horaire de <strong>9h</strong>.<br>
+                  3. Projeter sur l’axe vertical : <strong>hauteur $\alpha \approx 37^\circ$</strong>.<br>
+                  4. Projeter sur l’axe horizontal : <strong>azimut $\approx -62^\circ$</strong> (côté Est).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="btn-row" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="btn btn-sm btn-primary" onclick="highlightSolarPoint(4, 9)">Afficher l’exemple : 20 mars à 9h</button>
+              <button type="button" class="btn btn-sm" onclick="highlightSolarPoint(1, 12)">22 juin à 12h</button>
+              <button type="button" class="btn btn-sm" onclick="highlightSolarPoint(7, 12)">22 déc. à 12h</button>
+            </div>
+            <div class="observation-well">
+              <svg id="svg-sunpath" class="sim-svg" viewBox="0 0 540 310" role="img" aria-label="Diagramme interactif de la course du soleil pour Agadir Ben Sargaou">
+                <g id="sunpath-layers"></g>
+                <line id="sp-cross-x" x1="45" y1="168" x2="510" y2="168" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <line id="sp-cross-y" x1="165" y1="30" x2="165" y2="265" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <circle id="sp-active-dot" cx="165" cy="168" r="7" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+              </svg>
+              <div class="readout-grid">
+                <div class="readout">
+                  <span class="readout-name">Courbe sélectionnée</span>
+                  <span class="readout-val cyan" id="sunpath-out-curve">4 · 20 mars / 23 sept.</span>
+                </div>
+                <div class="readout">
+                  <span class="readout-name">Heure solaire</span>
+                  <span class="readout-val" id="sunpath-out-hour">9 h</span>
+                </div>
+                <div class="readout">
+                  <span class="readout-name">Hauteur $\alpha$</span>
+                  <span class="readout-val amber" id="sunpath-out-alt">~ 37°</span>
+                </div>
+                <div class="readout">
+                  <span class="readout-name">Azimut</span>
+                  <span class="readout-val green" id="sunpath-out-az">~ -62°</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector-box" id="sunpath-inspector" style="margin-top: var(--space-sm);">
+              <span class="inspector-kicker">Lecture du graphe · Slides 93–97</span>
+              <h3 class="inspector-title" id="sunpath-insp-name">Point de référence : 20 mars à 9h</h3>
+              <p class="inspector-meta" id="sunpath-insp-role"><strong>Rôle :</strong> Permet de lire instantanément la hauteur et l’azimut du Soleil à toute heure.</p>
+              <p class="inspector-meta" id="sunpath-insp-desc"><strong>Explication simple :</strong> Cliquez sur n’importe quel nœud horaire (points sur les courbes 1, 4 ou 7) pour lire la hauteur $\alpha$ et l’azimut à Agadir / Ben Sargaou.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 98-99 -->
+    <section class="course-section" id="sec-98-99" data-track-section="s98">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slides 98–99</span>
+          <h2 class="section-title">Ombrage et espacement minimal <em>entre rangées</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-s98" onclick="toggleSectionDone('s98')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <p class="prose">
+            Lorsque plusieurs rangées de panneaux de longueur $l$ inclinés d’un angle $\beta$ sont installées les unes derrière les autres, la rangée avant projette une ombre sur le sol. Pour éviter tout ombrage sur la rangée arrière à une hauteur solaire critique $\alpha$, la distance minimale $P$ entre deux rangées vaut :
+          </p>
+
+          <div class="formula-well">
+            <div class="formula-caption">Géométrie d’espacement minimal · Slides 98–99</div>
+            <div>
+              $$a = l\cos\beta, \quad h = l\sin\beta, \quad b = \frac{h}{\tan\alpha} = \frac{l\sin\beta}{\tan\alpha}$$
+              $$P = a + b = l\cos\beta + \frac{l\sin\beta}{\tan\alpha}$$
+            </div>
+          </div>
+
+          <div class="reveal-box">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="coord-label">Exemple du cours ($l=2\,\text{m},\ \beta=30^\circ,\ \alpha=16^\circ$ le 21 déc.)</span>
+              <button type="button" class="btn btn-sm" onclick="toggleReveal('rev-99', this)">Afficher / Masquer la résolution</button>
+            </div>
+            <div class="reveal-content" id="rev-99">
+              <div>
+                $$a = 2\cos(30^\circ) = 1{,}73\,\text{m}$$
+                $$h = 2\sin(30^\circ) = 1{,}00\,\text{m}$$
+                $$b = \frac{1{,}00}{\tan(16^\circ)} = 3{,}49\,\text{m}$$
+                $$P = 1{,}73 + 3{,}49 \approx 5{,}22\,\text{m}$$
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout callout-phys">
+              <div class="callout-title"><i data-lucide="layers" width="15" height="15" aria-hidden="true"></i> Sens physique</div>
+              <p>$a$ est l’emprise au sol du panneau, $h$ sa hauteur verticale et $b$ la longueur de l’ombre portée. Plus $\alpha$ est petit, plus $\tan\alpha$ diminue et plus $b$ s’allonge.</p>
+            </div>
+            <div class="callout callout-trap">
+              <div class="callout-title"><i data-lucide="alert-triangle" width="15" height="15" aria-hidden="true"></i> Piège classique</div>
+              <p>Le calcul se fait avec la hauteur solaire la plus défavorable (ex. le <strong>21 décembre</strong>), et avec $\beta$ et $\alpha$ en <strong>degrés</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="observation-well">
+            <svg id="svg-shadow" class="sim-svg" viewBox="0 0 500 265" role="img" aria-label="Schéma géométrique interactif de l’espacement minimal entre deux rangées de panneaux"></svg>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="sh-l-slider">Longueur du panneau $l$ ($\text{m}$)</label>
+                <span>Défaut : $2{,}0\,\text{m}$</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="sh-l-slider" min="0.5" max="4" step="0.1" value="2" oninput="onShLSlider(this.value)">
+                <input type="number" id="sh-l-number" min="0.5" max="4" step="0.1" value="2" oninput="onShLNumber(this.value)" aria-label="Longueur l en mètres">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="sh-beta-slider">Inclinaison $\beta$ ($^\circ$)</label>
+                <span>Défaut : $30^\circ$</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="sh-beta-slider" min="5" max="65" step="1" value="30" oninput="onShBetaSlider(this.value)">
+                <input type="number" id="sh-beta-number" min="5" max="65" step="1" value="30" oninput="onShBetaNumber(this.value)" aria-label="Inclinaison beta en degrés">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="sh-alpha-slider">Hauteur solaire $\alpha$ ($^\circ$)</label>
+                <span>Défaut : $16^\circ$ (21 déc.)</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="sh-alpha-slider" min="8" max="65" step="1" value="16" oninput="onShAlphaSlider(this.value)">
+                <input type="number" id="sh-alpha-number" min="8" max="65" step="1" value="16" oninput="onShAlphaNumber(this.value)" aria-label="Hauteur solaire alpha en degrés">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-primary" onclick="resetShadowExample()">Exemple du cours ($l=2,\ \beta=30^\circ,\ \alpha=16^\circ$)</button>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout">
+                <span class="readout-name">$a = l\cos\beta$</span>
+                <span class="readout-val cyan" id="sh-out-a">1,73 m</span>
+              </div>
+              <div class="readout">
+                <span class="readout-name">$h = l\sin\beta$</span>
+                <span class="readout-val" id="sh-out-h">1,00 m</span>
+              </div>
+              <div class="readout">
+                <span class="readout-name">$b = h/\tan\alpha$</span>
+                <span class="readout-val amber" id="sh-out-b">3,49 m</span>
+              </div>
+              <div class="readout">
+                <span class="readout-name">$P = a + b$</span>
+                <span class="readout-val green" id="sh-out-p">5,22 m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-box" id="shadow-inspector">
+            <span class="inspector-kicker">Paramètre géométrique · Slides 98–99</span>
+            <h3 class="inspector-title" id="sh-insp-name">Distance minimale $P = a + b$</h3>
+            <p class="inspector-meta" id="sh-insp-role"><strong>Rôle :</strong> Évite que l’ombre de la rangée avant n’atteigne la rangée arrière.</p>
+            <p class="inspector-meta" id="sh-insp-desc"><strong>Explication simple :</strong> Cliquez sur $l$, $\beta$, $\alpha$, $h$, $a$, $b$ ou $P$ directement sur le schéma pour inspecter leur rôle géométrique.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNTHÈSE & TABLEAUX RÉCAPITULATIFS -->
+    <section class="course-section" id="sec-synthese" data-track-section="syn">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Slides 84–99</span>
+          <h2 class="section-title">Synthèse structurée et <em>tableaux de référence</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-syn" onclick="toggleSectionDone('syn')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Slides</th>
+                <th>Notion du cours</th>
+                <th>Formule / Valeurs exactes</th>
+                <th>Point clé d’examen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">84</td>
+                <td>Modes d’installation</td>
+                <td>Fixe · Suiveur mono-axial (est $\to$ ouest) · Bi-axial (orientation + inclinaison)</td>
+                <td>Le suiveur bi-axial possède 2 moteurs.</td>
+              </tr>
+              <tr>
+                <td class="num">85–86</td>
+                <td>Déclinaison solaire $\delta$ (Cooper)</td>
+                <td>$\delta = 23{,}45^\circ \times \sin\!\left(\frac{360}{365}\times(n - 81)\right)$</td>
+                <td>$\delta \in [-23{,}45^\circ; +23{,}45^\circ]$ ; $n=315 \implies \delta = -18{,}17^\circ$.</td>
+              </tr>
+              <tr>
+                <td class="num">87–89</td>
+                <td>Inclinaison $\beta$ &amp; hauteur $\alpha$</td>
+                <td>$\alpha = 90^\circ - \phi + \delta$</td>
+                <td>Hiver $\approx 60^\circ$, été $10^\circ\text{--}20^\circ$, compromis annuel.</td>
+              </tr>
+              <tr>
+                <td class="num">90–91</td>
+                <td>Agadir ($\phi = 30{,}3833^\circ\,\text{N}$)</td>
+                <td>Été : $\alpha = 83{,}0667^\circ \implies \beta = 6{,}93^\circ$<br>Hiver : $\alpha = 36{,}1667^\circ \implies \beta = 53{,}83^\circ$</td>
+                <td>Presque à plat en été ; fortement redressé en hiver.</td>
+              </tr>
+              <tr>
+                <td class="num">92</td>
+                <td>Azimut</td>
+                <td>Sud $= 0^\circ$ · SE $= -45^\circ$ · SO $= +45^\circ$ · E $= -90^\circ$ · O $= +90^\circ$</td>
+                <td>Est négatif ($-$), Ouest positif ($+$).</td>
+              </tr>
+              <tr>
+                <td class="num">93–97</td>
+                <td>Diagramme solaire (Ben Sargaou)</td>
+                <td>Lat. $30{,}38^\circ\,\text{N}$, Long. $-9{,}57^\circ\,\text{W}$, Alt. $21\,\text{m}$</td>
+                <td>20 mars à 9h (courbe 4) : $\alpha \approx 37^\circ$, azimut $\approx -62^\circ$.</td>
+              </tr>
+              <tr>
+                <td class="num">98–99</td>
+                <td>Espacement entre rangées</td>
+                <td>$P = l\cos\beta + \frac{l\sin\beta}{\tan\alpha}$</td>
+                <td>$l=2\,\text{m},\ \beta=30^\circ,\ \alpha=16^\circ \implies P \approx 5{,}22\,\text{m}$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-exam">
+          <div class="callout-title"><i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i> À retenir pour l’examen</div>
+          <p>
+            Maîtrisez les 3 formules fondamentales ($\delta$ de Cooper, $\alpha = 90^\circ - \phi + \delta$, et $P = a + b$), les signes de l’azimut ($-$ Est / $+$ Ouest), la lecture du diagramme solaire (courbes 1, 4, 7), et le jeu complet des valeurs d’Agadir et de l’exemple $P \approx 5{,}22\,\text{m}$.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉVALUATION INTERACTIVE -->
+    <section class="course-section" id="sec-evaluation" data-track-section="eval">
+      <div class="section-header">
+        <div>
+          <span class="slide-badge">Évaluation active</span>
+          <h2 class="section-title">QCM de révision et <em>examens blancs</em></h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="mark-eval" onclick="toggleSectionDone('eval')">Marquer comme maîtrisé</button>
+      </div>
+
+      <div class="panel">
+        <div class="eval-tabs" role="tablist" aria-label="Modes d’évaluation">
+          <button type="button" class="btn btn-active" id="tab-btn-qcm" onclick="switchEvalTab('qcm')">QCM rapide (8 questions)</button>
+          <button type="button" class="btn" id="tab-btn-ex1" onclick="switchEvalTab('ex1')">Examen Blanc 1 · Progressif (/20)</button>
+          <button type="button" class="btn" id="tab-btn-ex2" onclick="switchEvalTab('ex2')">Examen Blanc 2 · Avancé (/20)</button>
+        </div>
+
+        <!-- PANEL 1 : QCM RAPIDE -->
+        <div class="eval-panel active" id="eval-panel-qcm">
+          <div class="score-banner">
+            <div>
+              <span class="coord-label">Score en temps réel · Correction immédiate</span>
+              <div style="font-size: 1.2rem; font-weight: 600;" id="qcm-score-text">0 / 8 bonnes réponses</div>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="resetQcm()">Recommencer le QCM</button>
+          </div>
+          <div id="qcm-container" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- PANEL 2 : EXAMEN BLANC 1 (PROGRESSIF) -->
+        <div class="eval-panel" id="eval-panel-ex1">
+          <div class="score-banner">
+            <div>
+              <span class="coord-label">Examen Blanc 1 · QCM, Vrai/Faux, Associations &amp; Applications</span>
+              <div style="font-size: 1.2rem; font-weight: 600;" id="ex1-score-text">Non corrigé — Barème sur 20 points</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="gradeExam1()">Corriger l’Examen 1</button>
+              <button type="button" class="btn btn-sm" onclick="resetExam1()">Réinitialiser</button>
+            </div>
+          </div>
+          <div id="ex1-container" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- PANEL 3 : EXAMEN BLANC 2 (AVANCÉ) -->
+        <div class="eval-panel" id="eval-panel-ex2">
+          <div class="score-banner">
+            <div>
+              <span class="coord-label">Examen Blanc 2 · Exercices chiffrés &amp; Interprétation de schémas</span>
+              <div style="font-size: 1.2rem; font-weight: 600;" id="ex2-score-text">Non corrigé — Barème sur 20 points</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="gradeExam2()">Corriger l’Examen 2</button>
+              <button type="button" class="btn btn-sm" onclick="resetExam2()">Réinitialiser</button>
+            </div>
+          </div>
+          <div id="ex2-container" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Source : Cours Énergies Renouvelables (EEIA S5) — Chapitre VI, section V : « Comment installer un panneau PV » (Slides 84 à 99).</span>
+      <button type="button" class="btn btn-sm" id="reset-all-btn" onclick="resetAllProgress(this)">Réinitialiser ma progression</button>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       ÉTAT GLOBAL & PERSISTANCE
+       ========================================================================= */
+    const SECTION_IDS = ['s84', 's85', 's87', 's90', 's92', 's93', 's98'];
+    let appState = {
+      theme: 'dark',
+      doneSections: [],
+      qcmAnswers: {},
+      ex1Answers: { qcm: {}, tf: {}, match: {} },
+      ex2Answers: {},
+      ex1Graded: false,
+      ex2Graded: false,
+      cooperDay: 315,
+      shadow: { l: 2, beta: 30, alpha: 16 }
+    };
+
+    async function loadPersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === 'object') {
+          appState = Object.assign({}, appState, saved);
+          if (!Array.isArray(appState.doneSections)) appState.doneSections = [];
+          if (!appState.qcmAnswers) appState.qcmAnswers = {};
+          if (!appState.ex1Answers) appState.ex1Answers = { qcm: {}, tf: {}, match: {} };
+          if (!appState.ex2Answers) appState.ex2Answers = {};
+          if (!appState.shadow) appState.shadow = { l: 2, beta: 30, alpha: 16 };
+        }
+      } catch (err) {
+        /* Fallback silencieux */
+      }
+    }
+
+    async function savePersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        /* Fallback silencieux */
+      }
+    }
+
+    /* =========================================================================
+       THÈME CLAIR / SOMBRE & PROGRESSION
+       ========================================================================= */
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      const label = document.getElementById('theme-label');
+      if (label) label.textContent = theme === 'dark' ? 'Clair' : 'Sombre';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      savePersistedState();
+    }
+
+    function toggleSectionDone(id) {
+      const idx = appState.doneSections.indexOf(id);
+      if (idx >= 0) {
+        appState.doneSections.splice(idx, 1);
+      } else {
+        appState.doneSections.push(id);
+      }
+      renderSectionButtons();
+      savePersistedState();
+    }
+
+    function renderSectionButtons() {
+      const allIds = ['s84', 's85', 's87', 's90', 's92', 's93', 's98', 'syn', 'eval'];
+      allIds.forEach(function (id) {
+        const btn = document.getElementById('mark-' + id);
+        if (!btn) return;
+        const done = appState.doneSections.indexOf(id) >= 0;
+        btn.classList.toggle('btn-active', done);
+        btn.textContent = done ? 'Maîtrisé' : 'Marquer comme maîtrisé';
+      });
+      const count = SECTION_IDS.filter(function (id) {
+        return appState.doneSections.indexOf(id) >= 0;
+      }).length;
+      const pill = document.getElementById('study-progress-pill');
+      if (pill) pill.textContent = `${count} / 7 vus`;
+    }
+
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+      const fill = document.getElementById('scroll-progress-fill');
+      if (fill) fill.style.width = `${pct}%`;
+
+      const sections = document.querySelectorAll('.course-section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      let currentId = '';
+      sections.forEach(function (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 140) currentId = sec.id;
+      });
+      navLinks.forEach(function (link) {
+        const href = link.getAttribute('href') || '';
+        link.classList.toggle('active', href === '#' + currentId);
+      });
+    }
+
+    function toggleReveal(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isOpen = el.classList.toggle('open');
+      if (btn) btn.classList.toggle('btn-active', isOpen);
+      renderMathIn(el);
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour confirmer';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Réinitialiser ma progression';
+      appState = {
+        theme: appState.theme,
+        doneSections: [],
+        qcmAnswers: {},
+        ex1Answers: { qcm: {}, tf: {}, match: {} },
+        ex2Answers: {},
+        ex1Graded: false,
+        ex2Graded: false,
+        cooperDay: 315,
+        shadow: { l: 2, beta: 30, alpha: 16 }
+      };
+      renderSectionButtons();
+      setCooperDay(315);
+      resetShadowExample();
+      renderQcm();
+      renderExam1();
+      renderExam2();
+      savePersistedState();
+    }
+
+    /* =========================================================================
+       SIMULATEUR 1 : MODES D'INSTALLATION (SLIDE 84)
+       ========================================================================= */
+    const MOUNT_INFO = {
+      fixe: {
+        name: `Installation fixe`,
+        role: `Maintien d’une orientation et d’une inclinaison invariables.`,
+        desc: `Aucun moteur : la structure est figée selon un angle d’inclinaison β et un azimut choisis pour le site.`
+      },
+      mono: {
+        name: `Suiveur mono-axial (est → ouest)`,
+        role: `Suit la rotation journalière du Soleil d’est en ouest.`,
+        desc: `Un seul axe motorisé fait pivoter le panneau au cours de la journée afin de capter davantage de rayonnement le matin et l’après-midi.`
+      },
+      bi: {
+        name: `Suiveur bi-axial (2 moteurs)`,
+        role: `Ajuste à la fois l’orientation et l’inclinaison grâce à 2 moteurs.`,
+        desc: `Combine le suivi est → ouest et l’ajustement de l’inclinaison pour rester perpendiculaire aux rayons solaires toute l’année.`
+      }
+    };
+
+    function selectMountMode(mode) {
+      ['fixe', 'mono', 'bi'].forEach(function (m) {
+        const b = document.getElementById('mode-btn-' + m);
+        if (b) b.classList.toggle('btn-active', m === mode);
+      });
+      const info = MOUNT_INFO[mode] || MOUNT_INFO.fixe;
+      const n = document.getElementById('mount-insp-name');
+      const r = document.getElementById('mount-insp-role');
+      const d = document.getElementById('mount-insp-desc');
+      if (n) n.textContent = info.name;
+      if (r) r.innerHTML = `<strong>Rôle :</strong> ${info.role}`;
+      if (d) d.innerHTML = `<strong>Explication simple :</strong> ${info.desc}`;
+    }
+
+    function updateMountSun(val) {
+      const angle = Number(val);
+      const t = (angle + 60) / 120;
+      const sx = (1 - t) * (1 - t) * 55 + 2 * (1 - t) * t * 230 + t * t * 405;
+      const sy = (1 - t) * (1 - t) * 185 + 2 * (1 - t) * t * 20 + t * t * 185;
+      const sunGroup = document.getElementById('mount-sun-group');
+      if (sunGroup) {
+        const circles = sunGroup.querySelectorAll('circle');
+        circles.forEach(function (c) {
+          c.setAttribute('cx', sx.toFixed(1));
+          c.setAttribute('cy', sy.toFixed(1));
+        });
+        const ray = document.getElementById('mount-sun-ray');
+        if (ray) {
+          ray.setAttribute('x1', sx.toFixed(1));
+          ray.setAttribute('y1', (sy + 10).toFixed(1));
+          ray.setAttribute('x2', '230');
+          ray.setAttribute('y2', '155');
+        }
+      }
+      const mono = document.getElementById('mono-panel');
+      if (mono) mono.setAttribute('transform', `translate(230, 165) rotate(${(angle * 0.65).toFixed(1)})`);
+      const bi = document.getElementById('bi-panel');
+      if (bi) bi.setAttribute('transform', `translate(370, 165) rotate(${(angle * 0.55 - 15).toFixed(1)})`);
+      const out = document.getElementById('mount-sun-readout');
+      if (out) {
+        if (angle < -15) out.textContent = `Matin · côté Est (${angle}°)`;
+        else if (angle > 15) out.textContent = `Après-midi · côté Ouest (+${angle}°)`;
+        else out.textContent = `Proche de midi solaire (${angle}°)`;
+      }
+    }
+
+    /* =========================================================================
+       SIMULATEUR 2 : DÉCLINAISON SOLAIRE & COOPER (SLIDES 85-86)
+       ========================================================================= */
+    const DECL_INFO = {
+      earth: {
+        name: `Terre`,
+        role: `Supporte le repère équatorial incliné dans le plan écliptique.`,
+        desc: `En tournant autour du Soleil, son axe garde une orientation fixe, ce qui fait varier l’éclairement des hémisphères.`
+      },
+      equator: {
+        name: `Plan de l’Équateur`,
+        role: `Plan de référence pour mesurer la déclinaison solaire δ.`,
+        desc: `C’est l’angle entre ce plan et les rayons solaires qui définit la déclinaison δ.`
+      },
+      ecliptic: {
+        name: `Plan écliptique`,
+        role: `Plan de l’orbite terrestre autour du Soleil.`,
+        desc: `Les rayons solaires arrivent parallèlement au plan écliptique au niveau de l’axe Terre–Soleil.`
+      },
+      obliquity: {
+        name: `Obliquité (23,45°)`,
+        role: `Inclinaison constante entre l’équateur et le plan écliptique.`,
+        desc: `Explique pourquoi la déclinaison δ est bornée entre -23,45° (21 décembre) et +23,45° (21 juin).`
+      },
+      rays: {
+        name: `Rayons solaires`,
+        role: `Arrivent parallèles entre eux sur la Terre.`,
+        desc: `Selon la date n, ils frappent le plan équatorial avec un angle δ calculé par la formule de Cooper.`
+      }
+    };
+
+    function inspectDecl(key) {
+      const info = DECL_INFO[key];
+      if (!info) return;
+      const n = document.getElementById('decl-insp-name');
+      const r = document.getElementById('decl-insp-role');
+      const d = document.getElementById('decl-insp-desc');
+      if (n) n.textContent = info.name;
+      if (r) r.innerHTML = `<strong>Rôle :</strong> ${info.role}`;
+      if (d) d.innerHTML = `<strong>Explication simple :</strong> ${info.desc}`;
+    }
+
+    function cooperDelta(n) {
+      return 23.45 * Math.sin(((360 / 365) * (n - 81) * Math.PI) / 180);
+    }
+
+    function drawCooperCurve() {
+      const pathEl = document.getElementById('cooper-path');
+      if (!pathEl) return;
+      let d = '';
+      for (let day = 1; day <= 365; day += 2) {
+        const delta = cooperDelta(day);
+        const x = 40 + ((day - 1) / 364) * 400;
+        const y = 68 - (delta / 23.45) * 48;
+        d += (day === 1 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      pathEl.setAttribute('d', d);
+
+      const exDelta = cooperDelta(315);
+      const exX = 40 + ((315 - 1) / 364) * 400;
+      const exY = 68 - (exDelta / 23.45) * 48;
+      const exDot = document.getElementById('cooper-ex-dot');
+      if (exDot) {
+        exDot.setAttribute('cx', exX.toFixed(1));
+        exDot.setAttribute('cy', exY.toFixed(1));
+      }
+    }
+
+    function updateCooperDisplay(nVal) {
+      let n = Math.round(Number(nVal));
+      if (isNaN(n)) n = 315;
+      n = Math.min(365, Math.max(1, n));
+      appState.cooperDay = n;
+
+      const delta = cooperDelta(n);
+      const deltaTxt = delta.toFixed(2).replace('.', ',') + '°';
+      const outN = document.getElementById('cooper-out-n');
+      const outD = document.getElementById('cooper-out-delta');
+      const badge = document.getElementById('decl-svg-badge');
+      const hint = document.getElementById('cooper-date-hint');
+
+      if (outN) outN.textContent = String(n);
+      if (outD) outD.textContent = (delta > 0 ? '+' : '') + deltaTxt;
+      if (badge) badge.textContent = `n = ${n} · δ = ${delta > 0 ? '+' : ''}${deltaTxt}`;
+
+      if (hint) {
+        if (n === 1) hint.textContent = `1er janvier (repère du cours)`;
+        else if (n === 81) hint.textContent = `Équinoxe de printemps (δ ≈ 0°)`;
+        else if (n === 172) hint.textContent = `Vers le 21 juin (solstice d’été)`;
+        else if (n === 315) hint.textContent = `11 novembre (exemple du cours : -18,17°)`;
+        else if (n === 355) hint.textContent = `21 décembre (solstice d’hiver)`;
+        else hint.textContent = `Jour n = ${n} de l’année`;
+      }
+
+      const tilt = document.getElementById('decl-earth-tilt');
+      if (tilt) tilt.setAttribute('transform', `rotate(${(-delta).toFixed(2)})`);
+
+      const arcEl = document.getElementById('decl-arc');
+      if (arcEl) {
+        const rad = (-delta * Math.PI) / 180;
+        const ax = 45 * Math.cos(rad);
+        const ay = 45 * Math.sin(rad);
+        const sweep = (-delta >= 0) ? 1 : 0;
+        if (Math.abs(delta) < 0.3) {
+          arcEl.setAttribute('d', `M 45 0 L 45 0`);
+        } else {
+          arcEl.setAttribute('d', `M 45 0 A 45 45 0 0 ${sweep} ${ax.toFixed(1)} ${ay.toFixed(1)}`);
+        }
+      }
+
+      const x = 40 + ((n - 1) / 364) * 400;
+      const y = 68 - (delta / 23.45) * 48;
+      const cLine = document.getElementById('cooper-cursor-line');
+      const cDot = document.getElementById('cooper-cursor-dot');
+      if (cLine) { cLine.setAttribute('x1', x.toFixed(1)); cLine.setAttribute('x2', x.toFixed(1)); }
+      if (cDot) { cDot.setAttribute('cx', x.toFixed(1)); cDot.setAttribute('cy', y.toFixed(1)); }
+    }
+
+    function onCooperSlider(val) {
+      const num = document.getElementById('cooper-n-number');
+      if (num) num.value = val;
+      updateCooperDisplay(val);
+    }
+
+    function onCooperNumber(val) {
+      const sl = document.getElementById('cooper-n-slider');
+      const clamped = Math.min(365, Math.max(1, Number(val) || 1));
+      if (sl) sl.value = clamped;
+      updateCooperDisplay(clamped);
+    }
+
+    function setCooperDay(n) {
+      const sl = document.getElementById('cooper-n-slider');
+      const num = document.getElementById('cooper-n-number');
+      if (sl) sl.value = n;
+      if (num) num.value = n;
+      updateCooperDisplay(n);
+      savePersistedState();
+    }
+
+    /* =========================================================================
+       SIMULATEUR 3 : INCLINAISON BETA & ANGLES ALPHA, BETA, I (SLIDES 87-89)
+       ========================================================================= */
+    const TILT_INFO = {
+      beta: {
+        name: `Inclinaison du panneau (β)`,
+        role: `Angle entre le panneau PV et le sol horizontal.`,
+        desc: `En hiver ≈ 60°, en été 10°–20°, ou un compromis annuel pour un panneau fixe.`
+      },
+      alpha: {
+        name: `Hauteur solaire (α)`,
+        role: `Angle entre les rayons du Soleil et le plan horizontal.`,
+        desc: `À midi solaire : α = 90° - φ + δ. Plus α est grand, plus le Soleil est haut dans le ciel.`
+      },
+      incidence: {
+        name: `Angle d’incidence (i)`,
+        role: `Angle entre le rayon solaire et la normale au panneau.`,
+        desc: `Lorsque i = 0° (α + β = 90°), le rayonnement frappe le panneau perpendiculairement.`
+      },
+      panel: {
+        name: `Panneau photovoltaïque`,
+        role: `Surface de captation solaire inclinée d’un angle β.`,
+        desc: `Doit être redressé en hiver et abaissé vers l’horizontale en été.`
+      },
+      normal: {
+        name: `Normale au panneau`,
+        role: `Droite perpendiculaire à la surface du module PV.`,
+        desc: `Sert de référence pour mesurer l’angle d’incidence i du rayonnement.`
+      },
+      ground: {
+        name: `Sol horizontal`,
+        role: `Plan de référence pour α et β.`,
+        desc: `Sert de base à l’inclinaison β du panneau et à l’élévation α du Soleil.`
+      }
+    };
+
+    let tiltState = { beta: 30, alpha: 60 };
+
+    function inspectTilt(key) {
+      const info = TILT_INFO[key];
+      if (!info) return;
+      const n = document.getElementById('tilt-insp-name');
+      const r = document.getElementById('tilt-insp-role');
+      const d = document.getElementById('tilt-insp-desc');
+      if (n) n.textContent = info.name;
+      if (r) r.innerHTML = `<strong>Rôle :</strong> ${info.role}`;
+      if (d) d.innerHTML = `<strong>Explication simple :</strong> ${info.desc}`;
+    }
+
+    function updateTiltSvg() {
+      const beta = tiltState.beta;
+      const alpha = tiltState.alpha;
+      const inc = Math.abs(90 - (alpha + beta));
+
+      const bVal = document.getElementById('tilt-beta-val');
+      const aVal = document.getElementById('tilt-alpha-val');
+      const oB = document.getElementById('tilt-out-beta');
+      const oA = document.getElementById('tilt-out-alpha');
+      const oI = document.getElementById('tilt-out-i');
+      if (bVal) bVal.textContent = `${beta}°`;
+      if (aVal) aVal.textContent = `${alpha}°`;
+      if (oB) oB.textContent = `${beta}°`;
+      if (oA) oA.textContent = `${alpha}°`;
+      if (oI) oI.textContent = `${inc}°`;
+
+      const rot = document.getElementById('tilt-panel-rot');
+      if (rot) rot.setAttribute('transform', `rotate(${-beta})`);
+
+      const bRad = (beta * Math.PI) / 180;
+      const bx = 48 * Math.cos(bRad);
+      const by = -48 * Math.sin(bRad);
+      const bArc = document.getElementById('tilt-beta-arc');
+      if (bArc) bArc.setAttribute('d', `M 48 0 A 48 48 0 0 0 ${bx.toFixed(1)} ${by.toFixed(1)}`);
+
+      const midX = 160 + 70 * Math.cos(bRad);
+      const midY = 210 - 70 * Math.sin(bRad);
+      const aRad = (alpha * Math.PI) / 180;
+      const sunX = midX + 185 * Math.cos(aRad);
+      const sunY = midY - 185 * Math.sin(aRad);
+
+      const ray = document.getElementById('tilt-sun-ray');
+      const core = document.getElementById('tilt-sun-core');
+      const glow = document.getElementById('tilt-sun-glow');
+      if (ray) {
+        ray.setAttribute('x1', sunX.toFixed(1));
+        ray.setAttribute('y1', sunY.toFixed(1));
+        ray.setAttribute('x2', midX.toFixed(1));
+        ray.setAttribute('y2', midY.toFixed(1));
+      }
+      if (core) { core.setAttribute('cx', sunX.toFixed(1)); core.setAttribute('cy', sunY.toFixed(1)); }
+      if (glow) { glow.setAttribute('cx', sunX.toFixed(1)); glow.setAttribute('cy', sunY.toFixed(1)); }
+
+      const gX = midX + 60;
+      const gRef = document.getElementById('tilt-sun-ground-ref');
+      if (gRef) {
+        gRef.setAttribute('x1', midX.toFixed(1));
+        gRef.setAttribute('y1', midY.toFixed(1));
+        gRef.setAttribute('x2', (midX + 90).toFixed(1));
+        gRef.setAttribute('y2', midY.toFixed(1));
+      }
+      const ax = midX + 46 * Math.cos(aRad);
+      const ay = midY - 46 * Math.sin(aRad);
+      const aArc = document.getElementById('tilt-alpha-arc');
+      if (aArc) aArc.setAttribute('d', `M ${(midX + 46).toFixed(1)} ${midY.toFixed(1)} A 46 46 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`);
+      const aLbl = document.getElementById('tilt-alpha-label');
+      if (aLbl) {
+        aLbl.setAttribute('x', (midX + 52).toFixed(1));
+        aLbl.setAttribute('y', (midY - 8).toFixed(1));
+        aLbl.textContent = `α=${alpha}°`;
+      }
+
+      const normAng = Math.PI / 2 + bRad;
+      const nX = midX + 55 * Math.cos(normAng);
+      const nY = midY - 55 * Math.sin(normAng);
+      const sX2 = midX + 55 * Math.cos(aRad);
+      const sY2 = midY - 55 * Math.sin(aRad);
+      const iArc = document.getElementById('tilt-i-arc');
+      if (iArc) {
+        const sweep = (alpha + beta > 90) ? 1 : 0;
+        iArc.setAttribute('d', `M ${nX.toFixed(1)} ${nY.toFixed(1)} A 55 55 0 0 ${sweep} ${sX2.toFixed(1)} ${sY2.toFixed(1)}`);
+      }
+      const iLbl = document.getElementById('tilt-i-label');
+      if (iLbl) {
+        iLbl.setAttribute('x', (midX + 26).toFixed(1));
+        iLbl.setAttribute('y', (midY - 66).toFixed(1));
+        iLbl.textContent = `i=${inc}°`;
+      }
+    }
+
+    function onTiltBetaSlider(val) {
+      tiltState.beta = Number(val);
+      updateTiltSvg();
+    }
+
+    function onTiltAlphaSlider(val) {
+      tiltState.alpha = Number(val);
+      updateTiltSvg();
+    }
+
+    function setTiltPreset(preset) {
+      ['winter', 'annual', 'summer'].forEach(function (p) {
+        const b = document.getElementById('tilt-btn-' + p);
+        if (b) b.classList.toggle('btn-active', p === preset);
+      });
+      if (preset === 'winter') { tiltState.beta = 60; tiltState.alpha = 30; }
+      else if (preset === 'summer') { tiltState.beta = 15; tiltState.alpha = 75; }
+      else { tiltState.beta = 30; tiltState.alpha = 60; }
+
+      const sb = document.getElementById('tilt-beta-slider');
+      const sa = document.getElementById('tilt-alpha-slider');
+      if (sb) sb.value = tiltState.beta;
+      if (sa) sa.value = tiltState.alpha;
+      updateTiltSvg();
+    }
+
+    /* =========================================================================
+       SIMULATEUR 4 : LATITUDE & LONGITUDE (SLIDE 90)
+       ========================================================================= */
+    const GLOBE_INFO = {
+      agadir: {
+        name: `Point d’Agadir (Slide 90–91)`,
+        role: `Latitude φ = 30,3833° N · Longitude = -9,5887° W.`,
+        desc: `Située dans l’hémisphère Nord et légèrement à l’Ouest du méridien de Greenwich. À Agadir, α_été = 83,0667° (β = 6,93°) et α_hiver = 36,1667° (β = 53,83°).`
+      },
+      equator: {
+        name: `Équateur (Latitude 0°)`,
+        role: `Parallèle d’origine séparant l’hémisphère Nord et l’hémisphère Sud.`,
+        desc: `Les latitudes φ se mesurent vers le Nord (+) ou vers le Sud (-) à partir de ce cercle.`
+      },
+      parallel: {
+        name: `Parallèles (Latitude φ)`,
+        role: `Cercles horizontaux parallèles à l’Équateur.`,
+        desc: `Indiquent la latitude φ du site (30,3833° N pour Agadir), paramètre essentiel de la hauteur maximale α = 90° - φ + δ.`
+      },
+      greenwich: {
+        name: `Méridien d’origine (0°)`,
+        role: `Référence des longitudes Est et Ouest.`,
+        desc: `Agadir se trouve à -9,5887° W, donc à l’Ouest de ce méridien.`
+      },
+      meridian: {
+        name: `Méridiens (Longitude)`,
+        role: `Demi-cercles reliant les deux pôles.`,
+        desc: `Permettent de repérer la position Est/Ouest d’un site solaire.`
+      }
+    };
+
+    function inspectGlobe(key) {
+      const info = GLOBE_INFO[key];
+      if (!info) return;
+      const n = document.getElementById('globe-insp-name');
+      const r = document.getElementById('globe-insp-role');
+      const d = document.getElementById('globe-insp-desc');
+      if (n) n.textContent = info.name;
+      if (r) r.innerHTML = `<strong>Rôle :</strong> ${info.role}`;
+      if (d) d.innerHTML = `<strong>Explication simple :</strong> ${info.desc}`;
+    }
+
+    /* =========================================================================
+       SIMULATEUR 5 : AZIMUT (SLIDE 92)
+       ========================================================================= */
+    function setAzimuth(val) {
+      const az = Number(val);
+      const sl = document.getElementById('az-slider');
+      if (sl) sl.value = az;
+      const needle = document.getElementById('az-needle');
+      /* 0° = Plein Sud (bas). -90° = Est (droite => rotate -90°). +90° = Ouest (gauche => rotate +90°) */
+      if (needle) needle.setAttribute('transform', `translate(180, 150) rotate(${az})`);
+
+      let label = `Orientation intermédiaire (${az > 0 ? '+' : ''}${az}°)`;
+      let desc = `Orientation ${az < 0 ? 'vers l’Est (signe négatif)' : 'vers l’Ouest (signe positif)'}.`;
+      if (az === 0) {
+        label = `Plein Sud (0°)`;
+        desc = `Un azimut nul (0°) signifie que la face active du panneau regarde droit vers le Sud.`;
+      } else if (az === -45) {
+        label = `Sud-Est (-45°)`;
+        desc = `Orienté à mi-chemin entre le Sud et l’Est ; le signe est négatif (-45°).`;
+      } else if (az === 45) {
+        label = `Sud-Ouest (+45°)`;
+        desc = `Orienté à mi-chemin entre le Sud et l’Ouest ; le signe est positif (+45°).`;
+      } else if (az === -90) {
+        label = `Plein Est (-90°)`;
+        desc = `Orienté directement vers l’Est ; l’azimut vaut -90°.`;
+      } else if (az === 90) {
+        label = `Plein Ouest (+90°)`;
+        desc = `Orienté directement vers l’Ouest ; l’azimut vaut +90°.`;
+      }
+
+      const ro = document.getElementById('az-readout');
+      const n = document.getElementById('az-insp-name');
+      const r = document.getElementById('az-insp-role');
+      const d = document.getElementById('az-insp-desc');
+      if (ro) ro.textContent = label;
+      if (n) n.textContent = label;
+      if (r) r.innerHTML = `<strong>Rôle :</strong> Indique l’écart horizontal par rapport au Plein Sud (0°).`;
+      if (d) d.innerHTML = `<strong>Explication simple :</strong> ${desc}`;
+    }
+
+    /* =========================================================================
+       SIMULATEUR 6 : DIAGRAMME COURSE DU SOLEIL AGADIR / BEN SARGAOU (SLIDES 93-97)
+       ========================================================================= */
+    const SUNPATH_CURVES = [
+      { id: 1, name: `1 · 22 juin (Solstice d’été)`, delta: 23.45, highlight: true, color: 'var(--primary)' },
+      { id: 2, name: `2 · Mai / Juillet`, delta: 20.0, highlight: false, color: 'var(--data-context)' },
+      { id: 3, name: `3 · Avril / Août`, delta: 11.5, highlight: false, color: 'var(--data-context)' },
+      { id: 4, name: `4 · 20 mars / 23 sept.`, delta: 0.0, highlight: true, color: 'var(--tertiary)' },
+      { id: 5, name: `5 · Février / Octobre`, delta: -11.5, highlight: false, color: 'var(--data-context)' },
+      { id: 6, name: `6 · Janvier / Novembre`, delta: -20.0, highlight: false, color: 'var(--data-context)' },
+      { id: 7, name: `7 · 22 déc. (Solstice d’hiver)`, delta: -23.45, highlight: true, color: 'var(--positive)' }
+    ];
+
+    function calcSolarPosAgadir(deltaDeg, hour) {
+      const phi = (30.38 * Math.PI) / 180;
+      const d = (deltaDeg * Math.PI) / 180;
+      const omega = ((hour - 12) * 15 * Math.PI) / 180;
+      const sinAlt = Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(omega);
+      const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+      const cosAz = (Math.sin(alt) * Math.sin(phi) - Math.sin(d)) / (Math.cos(alt) * Math.cos(phi) + 1e-9);
+      const sinAz = (Math.cos(d) * Math.sin(omega)) / (Math.cos(alt) + 1e-9);
+      const az = Math.atan2(sinAz, Math.max(-1, Math.min(1, cosAz)));
+      return {
+        altDeg: (alt * 180) / Math.PI,
+        azDeg: (az * 180) / Math.PI
+      };
+    }
+
+    function mapSunpathXY(azDeg, altDeg) {
+      const x = 45 + ((azDeg + 120) / 240) * 465;
+      const y = 265 - (altDeg / 90) * 235;
+      return { x: x, y: y };
+    }
+
+    function buildSunpathSvg() {
+      const layers = document.getElementById('sunpath-layers');
+      if (!layers) return;
+      let html = '';
+
+      /* Grille Hauteur 0..90 */
+      for (let alt = 0; alt <= 90; alt += 15) {
+        const y = mapSunpathXY(0, alt).y;
+        html += `<line x1="45" y1="${y.toFixed(1)}" x2="510" y2="${y.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="${alt === 0 ? 1.8 : 1}" />`;
+        html += `<text x="38" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${alt}°</text>`;
+      }
+      /* Grille Azimut -120..+120 */
+      for (let az = -120; az <= 120; az += 30) {
+        const x = mapSunpathXY(az, 0).x;
+        html += `<line x1="${x.toFixed(1)}" y1="30" x2="${x.toFixed(1)}" y2="265" stroke="var(--outline-variant)" stroke-width="${az === 0 ? 1.5 : 1}" />`;
+        html += `<text x="${x.toFixed(1)}" y="282" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${az > 0 ? '+' : ''}${az}°</text>`;
+      }
+
+      html += `<text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">HAUTEUR α</text>`;
+      html += `<text x="278" y="300" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">AZIMUT (EST &lt; 0° · SUD = 0° · OUEST &gt; 0°)</text>`;
+
+      /* Lignes horaires 7h..17h reliant courbe 1 à courbe 7 */
+      for (let hr = 7; hr <= 17; hr++) {
+        let hPath = '';
+        let firstPt = null;
+        SUNPATH_CURVES.forEach(function (c) {
+          const pos = calcSolarPosAgadir(c.delta, hr);
+          if (pos.altDeg >= 0) {
+            const pt = mapSunpathXY(pos.azDeg, pos.altDeg);
+            hPath += (hPath === '' ? 'M ' : ' L ') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1);
+            if (!firstPt) firstPt = pt;
+          }
+        });
+        if (hPath) {
+          html += `<path d="${hPath}" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />`;
+          if (firstPt && hr % 2 === 1) {
+            html += `<text x="${firstPt.x.toFixed(1)}" y="${(firstPt.y - 6).toFixed(1)}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">${hr}h</text>`;
+          }
+        }
+      }
+
+      /* Courbes mensuelles */
+      SUNPATH_CURVES.forEach(function (c) {
+        let p = '';
+        for (let hr = 5.0; hr <= 19.0; hr += 0.25) {
+          const pos = calcSolarPosAgadir(c.delta, hr);
+          if (pos.altDeg >= 0 && pos.azDeg >= -120 && pos.azDeg <= 120) {
+            const pt = mapSunpathXY(pos.azDeg, pos.altDeg);
+            p += (p === '' ? 'M ' : ' L ') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1);
+          }
+        }
+        const sw = c.highlight ? 2.4 : 1.1;
+        html += `<path d="${p}" fill="none" stroke="${c.color}" stroke-width="${sw}" />`;
+        if (c.highlight) {
+          const noon = calcSolarPosAgadir(c.delta, 12);
+          const nPt = mapSunpathXY(noon.azDeg, noon.altDeg);
+          html += `<text x="${(nPt.x + 8).toFixed(1)}" y="${(nPt.y - 6).toFixed(1)}" fill="${c.color}" font-family="var(--font-label)" font-size="10">Courbe ${c.id}</text>`;
+        }
+      });
+
+      /* Nœuds interactifs pour courbes 1, 4, 7 */
+      [1, 4, 7].forEach(function (cid) {
+        const c = SUNPATH_CURVES.find(function (item) { return item.id === cid; });
+        if (!c) return;
+        for (let hr = 7; hr <= 17; hr++) {
+          const pos = calcSolarPosAgadir(c.delta, hr);
+          if (pos.altDeg >= 1) {
+            const pt = mapSunpathXY(pos.azDeg, pos.altDeg);
+            html += `<circle class="svg-interactive" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="${c.color}" stroke="var(--background)" stroke-width="1.5" onclick="highlightSolarPoint(${cid}, ${hr})" onmouseover="highlightSolarPoint(${cid}, ${hr})" />`;
+          }
+        }
+      });
+
+      layers.innerHTML = html;
+      highlightSolarPoint(4, 9);
+    }
+
+    function highlightSolarPoint(curveId, hour) {
+      const c = SUNPATH_CURVES.find(function (item) { return item.id === curveId; });
+      if (!c) return;
+      const pos = calcSolarPosAgadir(c.delta, hour);
+      /* On affiche l'exemple exact du cours pour (4, 9) : hauteur ≈ 37°, azimut ≈ -62° */
+      const dispAlt = (curveId === 4 && hour === 9) ? '~ 37°' : `${Math.round(pos.altDeg)}°`;
+      const dispAz = (curveId === 4 && hour === 9) ? '~ -62°' : `${pos.azDeg > 0 ? '+' : ''}${Math.round(pos.azDeg)}°`;
+
+      const pt = mapSunpathXY(pos.azDeg, Math.max(0, pos.altDeg));
+      const cx = document.getElementById('sp-cross-x');
+      const cy = document.getElementById('sp-cross-y');
+      const dot = document.getElementById('sp-active-dot');
+      if (cx) { cx.setAttribute('y1', pt.y.toFixed(1)); cx.setAttribute('y2', pt.y.toFixed(1)); }
+      if (cy) { cy.setAttribute('x1', pt.x.toFixed(1)); cy.setAttribute('x2', pt.x.toFixed(1)); }
+      if (dot) { dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1)); }
+
+      const oC = document.getElementById('sunpath-out-curve');
+      const oH = document.getElementById('sunpath-out-hour');
+      const oAlt = document.getElementById('sunpath-out-alt');
+      const oAz = document.getElementById('sunpath-out-az');
+      if (oC) oC.textContent = c.name;
+      if (oH) oH.textContent = `${hour} h`;
+      if (oAlt) oAlt.textContent = dispAlt;
+      if (oAz) oAz.textContent = dispAz;
+
+      const iN = document.getElementById('sunpath-insp-name');
+      const iD = document.getElementById('sunpath-insp-desc');
+      if (iN) iN.textContent = `${c.name} à ${hour}h`;
+      if (iD) {
+        if (curveId === 4 && hour === 9) {
+          iD.innerHTML = `<strong>Explication simple :</strong> Exemple exact du cours : sur la courbe 4 (20 mars) à 9h, la projection verticale donne une hauteur d’environ <strong>37°</strong> et la projection horizontale un azimut d’environ <strong>-62°</strong>.`;
+        } else {
+          iD.innerHTML = `<strong>Explication simple :</strong> À ${hour}h sur la courbe ${c.id}, le Soleil se situe à une hauteur α de <strong>${dispAlt}</strong> et un azimut de <strong>${dispAz}</strong>.`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       SIMULATEUR 7 : OMBRAGE ENTRE RANGÉES (SLIDES 98-99)
+       ========================================================================= */
+    const SHADOW_INFO = {
+      l: {
+        name: `Longueur du panneau (l)`,
+        role: `Dimension inclinée d’un module ou d’une table PV.`,
+        desc: `Sert à décomposer le panneau en projection au sol a = l·cos(β) et hauteur h = l·sin(β).`
+      },
+      beta: {
+        name: `Inclinaison (β)`,
+        role: `Angle du panneau par rapport au sol.`,
+        desc: `Plus β est grand, plus la hauteur h augmente et plus l’ombre b s’allonge.`
+      },
+      alpha: {
+        name: `Hauteur solaire critique (α)`,
+        role: `Hauteur du Soleil retenue pour dimensionner l’espacement (ex. 16° le 21 décembre).`,
+        desc: `Plus α est faible, plus le rayon est rasant et plus la distance b = h / tan(α) augmente.`
+      },
+      a: {
+        name: `Projection au sol a = l·cos(β)`,
+        role: `Largeur occupée au sol par la première rangée.`,
+        desc: `Pour l = 2 m et β = 30°, a = 2·cos(30°) = 1,73 m.`
+      },
+      h: {
+        name: `Hauteur verticale h = l·sin(β)`,
+        role: `Élévation du sommet du panneau au-dessus du sol.`,
+        desc: `Pour l = 2 m et β = 30°, h = 2·sin(30°) = 1,00 m.`
+      },
+      b: {
+        name: `Longueur d’ombre b = h / tan(α)`,
+        role: `Distance horizontale d’ombre projetée derrière le panneau.`,
+        desc: `Pour h = 1,00 m et α = 16°, b = 1,00 / tan(16°) = 3,49 m.`
+      },
+      P: {
+        name: `Espacement minimal P = a + b`,
+        role: `Distance minimale entre les pieds de deux rangées consécutives.`,
+        desc: `Pour l = 2 m, β = 30°, α = 16°, P = 1,73 + 3,49 ≈ 5,22 m.`
+      }
+    };
+
+    function inspectShadow(key) {
+      const info = SHADOW_INFO[key];
+      if (!info) return;
+      const n = document.getElementById('sh-insp-name');
+      const r = document.getElementById('sh-insp-role');
+      const d = document.getElementById('sh-insp-desc');
+      if (n) n.textContent = info.name;
+      if (r) r.innerHTML = `<strong>Rôle :</strong> ${info.role}`;
+      if (d) d.innerHTML = `<strong>Explication simple :</strong> ${info.desc}`;
+    }
+
+    function updateShadowSim() {
+      const l = appState.shadow.l;
+      const beta = appState.shadow.beta;
+      const alpha = appState.shadow.alpha;
+
+      const bRad = (beta * Math.PI) / 180;
+      const aRad = (alpha * Math.PI) / 180;
+      const a = l * Math.cos(bRad);
+      const h = l * Math.sin(bRad);
+      const b = h / Math.tan(aRad);
+      const P = a + b;
+
+      const outA = document.getElementById('sh-out-a');
+      const outH = document.getElementById('sh-out-h');
+      const outB = document.getElementById('sh-out-b');
+      const outP = document.getElementById('sh-out-p');
+      if (outA) outA.textContent = `${a.toFixed(2).replace('.', ',')} m`;
+      if (outH) outH.textContent = `${h.toFixed(2).replace('.', ',')} m`;
+      if (outB) outB.textContent = `${b.toFixed(2).replace('.', ',')} m`;
+      if (outP) outP.textContent = `${P.toFixed(2).replace('.', ',')} m`;
+
+      const svg = document.getElementById('svg-shadow');
+      if (!svg) return;
+
+      /* Mise à l'échelle dynamique pour toujours tenir dans 500x265 */
+      const totalSpan = P + a + 0.6;
+      const scale = Math.min(58, 410 / Math.max(2.5, totalSpan));
+      const x0 = 40;
+      const y0 = 205;
+
+      const xTop1 = x0 + a * scale;
+      const yTop1 = y0 - h * scale;
+      const xFoot2 = x0 + P * scale;
+      const xTop2 = xFoot2 + a * scale;
+      const yTop2 = y0 - h * scale;
+
+      /* Prolongement du rayon solaire vers le haut-gauche */
+      const rayExtend = 95;
+      const xSun = xTop1 - rayExtend * Math.cos(aRad);
+      const ySun = yTop1 - rayExtend * Math.sin(aRad);
+
+      let html = '';
+      /* Sol */
+      html += `<line x1="15" y1="${y0}" x2="485" y2="${y0}" stroke="var(--outline)" stroke-width="2.5" />`;
+
+      /* Zone d'ombre */
+      html += `<line x1="${xTop1.toFixed(1)}" y1="${y0}" x2="${xFoot2.toFixed(1)}" y2="${y0}" stroke="var(--primary)" stroke-width="4" opacity="0.45" class="svg-interactive" onclick="inspectShadow('b')" onmouseover="inspectShadow('b')" />`;
+
+      /* Rayon solaire */
+      html += `<line x1="${Math.max(12, xSun).toFixed(1)}" y1="${Math.max(12, ySun).toFixed(1)}" x2="${xFoot2.toFixed(1)}" y2="${y0}" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 4" class="svg-interactive" onclick="inspectShadow('alpha')" onmouseover="inspectShadow('alpha')" />`;
+      if (ySun >= 12 && xSun >= 12) {
+        html += `<circle cx="${xSun.toFixed(1)}" cy="${ySun.toFixed(1)}" r="12" fill="var(--primary)" opacity="0.22" />`;
+        html += `<circle cx="${xSun.toFixed(1)}" cy="${ySun.toFixed(1)}" r="7" fill="var(--primary)" />`;
+      }
+
+      /* Hauteur h */
+      html += `<line x1="${xTop1.toFixed(1)}" y1="${yTop1.toFixed(1)}" x2="${xTop1.toFixed(1)}" y2="${y0}" stroke="var(--positive)" stroke-width="1.8" stroke-dasharray="4 3" class="svg-interactive" onclick="inspectShadow('h')" onmouseover="inspectShadow('h')" />`;
+      html += `<text x="${(xTop1 - 8).toFixed(1)}" y="${((yTop1 + y0) / 2).toFixed(1)}" text-anchor="end" fill="var(--positive)" font-family="var(--font-label)" font-size="11" class="svg-interactive" onclick="inspectShadow('h')">h=${h.toFixed(2)}m</text>`;
+
+      /* Panneau 1 & Panneau 2 */
+      html += `<line x1="${x0}" y1="${y0}" x2="${xTop1.toFixed(1)}" y2="${yTop1.toFixed(1)}" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" class="svg-interactive" onclick="inspectShadow('l')" onmouseover="inspectShadow('l')" />`;
+      html += `<line x1="${xFoot2.toFixed(1)}" y1="${y0}" x2="${xTop2.toFixed(1)}" y2="${yTop2.toFixed(1)}" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" />`;
+
+      /* Étiquette l & beta */
+      html += `<text x="${((x0 + xTop1) / 2 - 8).toFixed(1)}" y="${((y0 + yTop1) / 2 - 10).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" class="svg-interactive" onclick="inspectShadow('l')">l=${l.toFixed(1)}m</text>`;
+      html += `<text x="${(x0 + 20).toFixed(1)}" y="${(y0 - 6).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" class="svg-interactive" onclick="inspectShadow('beta')">β=${beta}°</text>`;
+
+      /* Angle alpha au pied de rangée 2 */
+      html += `<text x="${(xFoot2 - 44).toFixed(1)}" y="${(y0 - 8).toFixed(1)}" fill="var(--primary)" font-family="var(--font-label)" font-size="10" class="svg-interactive" onclick="inspectShadow('alpha')">α=${alpha}°</text>`;
+
+      /* Cotes a, b et P */
+      html += `<line x1="${x0}" y1="${y0 + 18}" x2="${xTop1.toFixed(1)}" y2="${y0 + 18}" stroke="var(--tertiary)" stroke-width="1.6" class="svg-interactive" onclick="inspectShadow('a')" />`;
+      html += `<text x="${((x0 + xTop1) / 2).toFixed(1)}" y="${y0 + 32}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" class="svg-interactive" onclick="inspectShadow('a')">a=${a.toFixed(2)}</text>`;
+
+      html += `<line x1="${xTop1.toFixed(1)}" y1="${y0 + 18}" x2="${xFoot2.toFixed(1)}" y2="${y0 + 18}" stroke="var(--primary)" stroke-width="1.6" class="svg-interactive" onclick="inspectShadow('b')" />`;
+      html += `<text x="${((xTop1 + xFoot2) / 2).toFixed(1)}" y="${y0 + 32}" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" class="svg-interactive" onclick="inspectShadow('b')">b=${b.toFixed(2)}</text>`;
+
+      html += `<line x1="${x0}" y1="${y0 + 44}" x2="${xFoot2.toFixed(1)}" y2="${y0 + 44}" stroke="var(--positive)" stroke-width="2" class="svg-interactive" onclick="inspectShadow('P')" />`;
+      html += `<text x="${((x0 + xFoot2) / 2).toFixed(1)}" y="${y0 + 57}" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11" font-weight="600" class="svg-interactive" onclick="inspectShadow('P')">P = a + b = ${P.toFixed(2)} m</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function onShLSlider(val) {
+      appState.shadow.l = Number(val);
+      const num = document.getElementById('sh-l-number');
+      if (num) num.value = val;
+      updateShadowSim();
+    }
+    function onShLNumber(val) {
+      const v = Math.min(4, Math.max(0.5, Number(val) || 2));
+      appState.shadow.l = v;
+      const sl = document.getElementById('sh-l-slider');
+      if (sl) sl.value = v;
+      updateShadowSim();
+    }
+    function onShBetaSlider(val) {
+      appState.shadow.beta = Number(val);
+      const num = document.getElementById('sh-beta-number');
+      if (num) num.value = val;
+      updateShadowSim();
+    }
+    function onShBetaNumber(val) {
+      const v = Math.min(65, Math.max(5, Number(val) || 30));
+      appState.shadow.beta = v;
+      const sl = document.getElementById('sh-beta-slider');
+      if (sl) sl.value = v;
+      updateShadowSim();
+    }
+    function onShAlphaSlider(val) {
+      appState.shadow.alpha = Number(val);
+      const num = document.getElementById('sh-alpha-number');
+      if (num) num.value = val;
+      updateShadowSim();
+    }
+    function onShAlphaNumber(val) {
+      const v = Math.min(65, Math.max(8, Number(val) || 16));
+      appState.shadow.alpha = v;
+      const sl = document.getElementById('sh-alpha-slider');
+      if (sl) sl.value = v;
+      updateShadowSim();
+    }
+    function resetShadowExample() {
+      appState.shadow = { l: 2, beta: 30, alpha: 16 };
+      const pairs = [['sh-l', 2], ['sh-beta', 30], ['sh-alpha', 16]];
+      pairs.forEach(function (pair) {
+        const s = document.getElementById(pair[0] + '-slider');
+        const n = document.getElementById(pair[0] + '-number');
+        if (s) s.value = pair[1];
+        if (n) n.value = pair[1];
+      });
+      updateShadowSim();
+      savePersistedState();
+    }
+
+    /* =========================================================================
+       ÉVALUATION : QCM + EXAMEN BLANC 1 + EXAMEN BLANC 2
+       ========================================================================= */
+    function switchEvalTab(tab) {
+      ['qcm', 'ex1', 'ex2'].forEach(function (t) {
+        const btn = document.getElementById('tab-btn-' + t);
+        const panel = document.getElementById('eval-panel-' + t);
+        if (btn) btn.classList.toggle('btn-active', t === tab);
+        if (panel) panel.classList.toggle('active', t === tab);
+      });
+      renderMathIn(document.getElementById('sec-evaluation'));
+    }
+
+    const QCM_DATA = [
+      {
+        id: 'q1',
+        meta: `Slide 84 · Modes d’installation`,
+        prompt: `Que permet un suiveur bi-axial par rapport à un suiveur mono-axial ?`,
+        options: [
+          `Il suit uniquement l’azimut d’est en ouest avec 1 moteur.`,
+          `Il ajuste à la fois l’orientation et l’inclinaison grâce à 2 moteurs.`,
+          `Il reste fixe toute l’année à un angle compromis.`,
+          `Il ne fonctionne qu’en solstice d’été.`
+        ],
+        correct: 1,
+        exp: `Slide 84 : le suiveur mono-axial suit est → ouest, alors que le suiveur bi-axial règle orientation + inclinaison avec 2 moteurs.`
+      },
+      {
+        id: 'q2',
+        meta: `Slides 85–86 · Formule de Cooper`,
+        prompt: `Quelle est la valeur de la déclinaison solaire δ le 11 novembre (n = 315) ?`,
+        options: [`+18,17°`, `-23,45°`, `-18,17°`, `0°`],
+        correct: 2,
+        exp: `δ = 23,45° × sin((360/365) × (315 - 81)) = -18,17° (exemple du slide 86).`
+      },
+      {
+        id: 'q3',
+        meta: `Slide 92 · Azimut`,
+        prompt: `Selon la convention du cours, quel est l’azimut d’un panneau orienté Sud-Est ?`,
+        options: [`+45°`, `-45°`, `-90°`, `+90°`],
+        correct: 1,
+        exp: `Slide 92 : Plein Sud = 0°, côté Est négatif (Sud-Est = -45°, Est = -90°), côté Ouest positif (Sud-Ouest = +45°, Ouest = +90°).`
+      },
+      {
+        id: 'q4',
+        meta: `Slide 91 · Application Agadir`,
+        prompt: `À Agadir (φ = 30,3833° N), quelle est l’inclinaison optimale β au solstice d’été (δ = +23,45°) ?`,
+        options: [`53,83° (fortement redressé)`, `83,07°`, `6,93° (presque à plat)`, `30,38°`],
+        correct: 2,
+        exp: `α_été = 90° - 30,3833° + 23,45° = 83,0667°, d’où β_été = 90° - 83,0667° = 6,93° (presque à plat).`
+      },
+      {
+        id: 'q5',
+        meta: `Slide 91 · Application Agadir`,
+        prompt: `À Agadir au solstice d’hiver (δ = -23,45°), que vaut la hauteur maximale α à midi solaire ?`,
+        options: [`36,1667°`, `53,83°`, `83,0667°`, `16°`],
+        correct: 0,
+        exp: `α_hiver = 90° - 30,3833° - 23,45° = 36,1667° (ce qui donne β_hiver = 53,83°).`
+      },
+      {
+        id: 'q6',
+        meta: `Slides 93–97 · Diagramme solaire`,
+        prompt: `Sur le diagramme d’Agadir / Ben Sargaou, quelles coordonnées lit-on le 20 mars (courbe 4) à 9h ?`,
+        options: [
+          `Hauteur ≈ 62°, Azimut ≈ -37°`,
+          `Hauteur ≈ 37°, Azimut ≈ +62°`,
+          `Hauteur ≈ 37°, Azimut ≈ -62°`,
+          `Hauteur ≈ 16°, Azimut ≈ 0°`
+        ],
+        correct: 2,
+        exp: `Exemple exact des slides 93–97 : le 20 mars à 9h, hauteur ≈ 37° et azimut ≈ -62° (côté Est).`
+      },
+      {
+        id: 'q7',
+        meta: `Slides 87–88 · Inclinaison saisonnière`,
+        prompt: `Quel ordre de grandeur d’inclinaison β recommande le cours en été et en hiver ?`,
+        options: [
+          `Été ≈ 60°, Hiver 10°–20°`,
+          `Été 10°–20°, Hiver ≈ 60°`,
+          `Été 0°, Hiver 90°`,
+          `Été 45°, Hiver 45°`
+        ],
+        correct: 1,
+        exp: `Slides 87–88 : en hiver le panneau est fortement redressé (≈ 60°), en été peu incliné (10°–20°).`
+      },
+      {
+        id: 'q8',
+        meta: `Slides 98–99 · Espacement minimal`,
+        prompt: `Pour l = 2 m, β = 30° et α = 16° (21 décembre), que vaut l’espacement minimal P = a + b ?`,
+        options: [`1,73 m`, `3,49 m`, `5,22 m`, `4,49 m`],
+        correct: 2,
+        exp: `a = 2·cos(30°) = 1,73 m ; h = 2·sin(30°) = 1,00 m ; b = 1,00 / tan(16°) = 3,49 m ; P = 1,73 + 3,49 ≈ 5,22 m.`
+      }
+    ];
+
+    function renderQcm() {
+      const box = document.getElementById('qcm-container');
+      if (!box) return;
+      let html = '';
+      QCM_DATA.forEach(function (q, idx) {
+        const chosen = appState.qcmAnswers[q.id];
+        const answered = typeof chosen === 'number';
+        html += `<div class="question-card">
+          <div class="question-header">
+            <span class="question-meta">Question ${idx + 1} · ${q.meta}</span>
+          </div>
+          <div>${q.prompt}</div>
+          <div class="options-list">`;
+        q.options.forEach(function (opt, oi) {
+          let cls = 'option-btn';
+          if (answered) {
+            if (oi === q.correct) cls += ' correct';
+            else if (oi === chosen) cls += ' incorrect';
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQcm('${q.id}', ${oi})">${opt}</button>`;
+        });
+        html += `</div>`;
+        if (answered) {
+          const ok = chosen === q.correct;
+          html += `<div class="feedback-box show ${ok ? 'ok' : 'ko'}">
+            <strong>${ok ? 'Correct.' : 'À revoir.'}</strong> ${q.exp}
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      box.innerHTML = html;
+      updateQcmScore();
+      renderMathIn(box);
+    }
+
+    function answerQcm(qid, optIdx) {
+      appState.qcmAnswers[qid] = optIdx;
+      renderQcm();
+      savePersistedState();
+    }
+
+    function updateQcmScore() {
+      let score = 0;
+      QCM_DATA.forEach(function (q) {
+        if (appState.qcmAnswers[q.id] === q.correct) score++;
+      });
+      const el = document.getElementById('qcm-score-text');
+      if (el) el.textContent = `${score} / ${QCM_DATA.length} bonnes réponses`;
+    }
+
+    function resetQcm() {
+      appState.qcmAnswers = {};
+      renderQcm();
+      savePersistedState();
+    }
+
+    /* ----- EXAMEN BLANC 1 (PROGRESSIF · /20) ----- */
+    const EX1_QCM = [
+      { id: 'e1_1', pts: 2, prompt: `Quel terme désigne l’angle entre le plan de l’équateur et le plan écliptique (23,45°) ?`, options: [`L’azimut`, `L’obliquité`, `La latitude`, `L’angle d’incidence`], correct: 1, exp: `Slide 85 : l’obliquité vaut 23,45°.` },
+      { id: 'e1_2', pts: 2, prompt: `Dans la formule de Cooper, quel jour correspond à n = 1 ?`, options: [`21 mars`, `21 juin`, `1er janvier`, `11 novembre`], correct: 2, exp: `Slide 86 : n = 1 correspond au 1er janvier (et n = 172 vers le 21 juin).` },
+      { id: 'e1_3', pts: 2, prompt: `À Agadir, l’inclinaison hivernale β_hiver vaut 53,83°. Quelle expression donne sa hauteur solaire α_hiver ?`, options: [`90° - 30,3833° + 23,45°`, `90° - 30,3833° - 23,45°`, `30,3833° + 23,45°`, `90° - 53,83° + 23,45°`], correct: 1, exp: `Slide 91 : α = 90° - φ + δ avec δ = -23,45° en hiver, soit 36,1667°.` },
+      { id: 'e1_4', pts: 2, prompt: `À quoi correspond b dans la formule d’espacement P = a + b ?`, options: [`a = l·cos(β)`, `La hauteur verticale h`, `La longueur d’ombre projetée h / tan(α)`, `La largeur totale du toit`], correct: 2, exp: `Slides 98–99 : b = h / tan(α) = l·sin(β) / tan(α) est la longueur d’ombre au sol.` }
+    ];
+
+    const EX1_TF = [
+      { id: 'tf1', pts: 2, prompt: `Vrai ou Faux : Un azimut de +45° correspond à une orientation Sud-Est.`, correct: false, exp: `Faux : Sud-Est vaut -45° (négatif vers l’Est), tandis que +45° correspond au Sud-Ouest.` },
+      { id: 'tf2', pts: 2, prompt: `Vrai ou Faux : Sur le diagramme de Ben Sargaou, la courbe 7 représente le 22 décembre.`, correct: true, exp: `Vrai : Courbe 1 = 22 juin, Courbe 4 = 20 mars / 23 sept., Courbe 7 = 22 déc.` },
+      { id: 'tf3', pts: 2, prompt: `Vrai ou Faux : À midi solaire en été à Agadir, le panneau doit être fortement redressé.`, correct: false, exp: `Faux : En été à Agadir, α_été = 83,0667°, donc β_été = 6,93° (presque à plat).` }
+    ];
+
+    const EX1_MATCH = [
+      { id: 'm1', pts: 1.5, left: `Plein Sud`, options: [`-90°`, `0°`, `+90°`, `-18,17°`], correct: `0°`, exp: `Plein Sud = 0° (référence d’azimut).` },
+      { id: 'm2', pts: 1.5, left: `11 novembre (n = 315)`, options: [`-90°`, `0°`, `+90°`, `-18,17°`], correct: `-18,17°`, exp: `Formule de Cooper pour n = 315 : δ = -18,17°.` },
+      { id: 'm3', pts: 1.5, left: `Orientation Ouest`, options: [`-90°`, `0°`, `+90°`, `-18,17°`], correct: `+90°`, exp: `Ouest = +90° (Est = -90°).` },
+      { id: 'm4', pts: 1.5, left: `Orientation Est`, options: [`-90°`, `0°`, `+90°`, `-18,17°`], correct: `-90°`, exp: `Est = -90°.` }
+    ];
+
+    function renderExam1() {
+      const box = document.getElementById('ex1-container');
+      if (!box) return;
+      let html = '';
+
+      EX1_QCM.forEach(function (q, i) {
+        const sel = appState.ex1Answers.qcm[q.id];
+        html += `<div class="question-card">
+          <div class="question-header"><span class="question-meta">Partie A · QCM ${i + 1} (${q.pts} pts)</span></div>
+          <div>${q.prompt}</div>
+          <div class="options-list">`;
+        q.options.forEach(function (opt, oi) {
+          let cls = 'option-btn';
+          if (appState.ex1Graded) {
+            if (oi === q.correct) cls += ' correct';
+            else if (oi === sel) cls += ' incorrect';
+          } else if (oi === sel) {
+            cls += ' selected';
+          }
+          html += `<button type="button" class="${cls}" onclick="setEx1Qcm('${q.id}', ${oi})">${opt}</button>`;
+        });
+        html += `</div>`;
+        if (appState.ex1Graded) {
+          const ok = sel === q.correct;
+          html += `<div class="feedback-box show ${ok ? 'ok' : 'ko'}"><strong>${ok ? 'Juste (+2 pts).' : 'Correction :'}</strong> ${q.exp}</div>`;
+        }
+        html += `</div>`;
+      });
+
+      EX1_TF.forEach(function (q, i) {
+        const sel = appState.ex1Answers.tf[q.id];
+        html += `<div class="question-card">
+          <div class="question-header"><span class="question-meta">Partie B · Vrai / Faux ${i + 1} (${q.pts} pts)</span></div>
+          <div>${q.prompt}</div>
+          <div class="btn-row">`;
+        [true, false].forEach(function (val) {
+          let cls = 'btn btn-sm';
+          if (appState.ex1Graded) {
+            if (val === q.correct) cls += ' btn-active';
+          } else if (sel === val) {
+            cls += ' btn-active';
+          }
+          html += `<button type="button" class="${cls}" onclick="setEx1Tf('${q.id}', ${val})">${val ? 'Vrai' : 'Faux'}</button>`;
+        });
+        html += `</div>`;
+        if (appState.ex1Graded) {
+          const ok = sel === q.correct;
+          html += `<div class="feedback-box show ${ok ? 'ok' : 'ko'}"><strong>${ok ? 'Juste (+2 pts).' : 'Correction :'}</strong> ${q.exp}</div>`;
+        }
+        html += `</div>`;
+      });
+
+      html += `<div class="question-card">
+        <div class="question-header"><span class="question-meta">Partie C · Associations (6 pts)</span></div>
+        <div style="display: grid; gap: var(--space-sm);">`;
+      EX1_MATCH.forEach(function (m) {
+        const sel = appState.ex1Answers.match[m.id] || '';
+        html += `<div class="match-grid">
+          <label for="ex1-m-${m.id}">${m.left}</label>
+          <select id="ex1-m-${m.id}" onchange="setEx1Match('${m.id}', this.value)">
+            <option value="">— Choisir une valeur —</option>`;
+        m.options.forEach(function (o) {
+          html += `<option value="${o}" ${sel === o ? 'selected' : ''}>${o}</option>`;
+        });
+        html += `</select></div>`;
+        if (appState.ex1Graded) {
+          const ok = sel === m.correct;
+          html += `<div class="feedback-box show ${ok ? 'ok' : 'ko'}">${m.left} $\\to$ <strong>${m.correct}</strong>. ${m.exp}</div>`;
+        }
+      });
+      html += `</div></div>`;
+
+      box.innerHTML = html;
+      updateEx1Banner();
+      renderMathIn(box);
+    }
+
+    function setEx1Qcm(id, idx) {
+      if (appState.ex1Graded) return;
+      appState.ex1Answers.qcm[id] = idx;
+      renderExam1();
+      savePersistedState();
+    }
+    function setEx1Tf(id, val) {
+      if (appState.ex1Graded) return;
+      appState.ex1Answers.tf[id] = val;
+      renderExam1();
+      savePersistedState();
+    }
+    function setEx1Match(id, val) {
+      if (appState.ex1Graded) return;
+      appState.ex1Answers.match[id] = val;
+      savePersistedState();
+    }
+
+    function updateEx1Banner() {
+      const el = document.getElementById('ex1-score-text');
+      if (!el) return;
+      if (!appState.ex1Graded) {
+        el.textContent = `Non corrigé — Barème sur 20 points`;
+        return;
+      }
+      let pts = 0;
+      EX1_QCM.forEach(function (q) { if (appState.ex1Answers.qcm[q.id] === q.correct) pts += q.pts; });
+      EX1_TF.forEach(function (q) { if (appState.ex1Answers.tf[q.id] === q.correct) pts += q.pts; });
+      EX1_MATCH.forEach(function (m) { if (appState.ex1Answers.match[m.id] === m.correct) pts += m.pts; });
+      el.textContent = `Note obtenue : ${pts.toFixed(1).replace('.', ',')} / 20`;
+    }
+
+    function gradeExam1() {
+      appState.ex1Graded = true;
+      renderExam1();
+      savePersistedState();
+    }
+    function resetExam1() {
+      appState.ex1Graded = false;
+      appState.ex1Answers = { qcm: {}, tf: {}, match: {} };
+      renderExam1();
+      savePersistedState();
+    }
+
+    /* ----- EXAMEN BLANC 2 (AVANCÉ · EXERCICES CHIFFRÉS & GRAPHES · /20) ----- */
+    function parseNumFr(str) {
+      if (str === null || str === undefined) return NaN;
+      return Number(String(str).trim().replace(',', '.'));
+    }
+
+    const EX2_ITEMS = [
+      {
+        id: 'ex2_cooper',
+        type: 'num',
+        pts: 3,
+        meta: `Exercice 1A · Formule de Cooper (3 pts)`,
+        prompt: `Calculez la déclinaison solaire $\\delta$ (en degrés) pour le 11 novembre ($n = 315$) avec la formule de Cooper.`,
+        target: -18.17,
+        tol: 0.25,
+        unit: `°`,
+        exp: `$\\delta = 23{,}45^\\circ \\times \\sin\\!\\left(\\frac{360}{365}\\times(315 - 81)\\right) = -18{,}17^\\circ$.`
+      },
+      {
+        id: 'ex2_agadir_alpha_ete',
+        type: 'num',
+        pts: 2.5,
+        meta: `Exercice 2A · Site d’Agadir (2,5 pts)`,
+        prompt: `Pour Agadir ($\\phi = 30{,}3833^\\circ\\,\\text{N}$), calculez $\\alpha_{\\text{été}}$ au solstice d’été ($\\delta = +23{,}45^\\circ$).`,
+        target: 83.07,
+        tol: 0.25,
+        unit: `°`,
+        exp: `$\\alpha_{\\text{été}} = 90^\\circ - 30{,}3833^\\circ + 23{,}45^\\circ = 83{,}0667^\\circ$.`
+      },
+      {
+        id: 'ex2_agadir_beta_hiver',
+        type: 'num',
+        pts: 2.5,
+        meta: `Exercice 2B · Site d’Agadir (2,5 pts)`,
+        prompt: `Déduisez l’inclinaison optimale $\\beta_{\\text{hiver}}$ à Agadir au solstice d’hiver ($\\delta = -23{,}45^\\circ$, $\\alpha_{\\text{hiver}} = 36{,}1667^\\circ$).`,
+        target: 53.83,
+        tol: 0.25,
+        unit: `°`,
+        exp: `$\\beta_{\\text{hiver}} = 90^\\circ - 36{,}1667^\\circ = 53{,}83^\\circ$ (panneau fortement redressé).`
+      },
+      {
+        id: 'ex2_graph_alt',
+        type: 'num',
+        pts: 2,
+        meta: `Exercice 3A · Lecture du diagramme solaire d’Agadir / Ben Sargaou (2 pts)`,
+        prompt: `À partir du diagramme (Lat. $30{,}38^\\circ\\,\\text{N}$, Long. $-9{,}57^\\circ\\,\\text{W}$, Alt. $21\\,\\text{m}$), quelle hauteur $\\alpha$ lit-on le 20 mars (courbe 4) à 9h ?`,
+        target: 37,
+        tol: 2,
+        unit: `°`,
+        exp: `L’intersection de la courbe 4 et de l’horaire 9h donne $\\alpha \\approx 37^\\circ$.`
+      },
+      {
+        id: 'ex2_graph_az',
+        type: 'num',
+        pts: 2,
+        meta: `Exercice 3B · Lecture d’azimut sur le diagramme (2 pts)`,
+        prompt: `Pour ce même instant (20 mars à 9h), quel azimut lit-on sur l’axe horizontal (en degrés) ?`,
+        target: -62,
+        tol: 3,
+        unit: `°`,
+        exp: `L’azimut vaut environ $-62^\\circ$ (négatif car le Soleil est côté Est le matin).`
+      },
+      {
+        id: 'ex2_sh_a',
+        type: 'num',
+        pts: 2,
+        meta: `Exercice 4A · Espacement entre rangées (2 pts)`,
+        prompt: `Pour $l = 2\\,\\text{m}$, $\\beta = 30^\\circ$ et $\\alpha = 16^\\circ$ (21 décembre), calculez l’emprise au sol $a = l\\cos\\beta$ (en $\\text{m}$).`,
+        target: 1.73,
+        tol: 0.05,
+        unit: `m`,
+        exp: `$a = 2\\cos(30^\\circ) = 1{,}73\\,\\text{m}$.`
+      },
+      {
+        id: 'ex2_sh_b',
+        type: 'num',
+        pts: 2,
+        meta: `Exercice 4B · Ombre portée (2 pts)`,
+        prompt: `Calculez la longueur d’ombre $b = \\frac{l\\sin\\beta}{\\tan\\alpha}$ (en $\\text{m}$) avec $h = 1{,}00\\,\\text{m}$ et $\\alpha = 16^\\circ$.`,
+        target: 3.49,
+        tol: 0.08,
+        unit: `m`,
+        exp: `$b = \\frac{1{,}00}{\\tan(16^\\circ)} = 3{,}49\\,\\text{m}$.`
+      },
+      {
+        id: 'ex2_sh_p',
+        type: 'num',
+        pts: 2,
+        meta: `Exercice 4C · Distance minimale (2 pts)`,
+        prompt: `Déduisez l’espacement minimal $P = a + b$ (en $\\text{m}$).`,
+        target: 5.22,
+        tol: 0.1,
+        unit: `m`,
+        exp: `$P = 1{,}73 + 3{,}49 \\approx 5{,}22\\,\\text{m}$.`
+      },
+      {
+        id: 'ex2_sens',
+        type: 'qcm',
+        pts: 2,
+        meta: `Exercice 4D · Interprétation physique (2 pts)`,
+        prompt: `Si l’on redresse davantage les panneaux ($\\beta$ augmente) pour une même hauteur solaire critique $\\alpha$, comment évolue la longueur d’ombre $b$ ?`,
+        options: [
+          `b diminue car a diminue.`,
+          `b augmente car h = l·sin(β) augmente.`,
+          `b reste inchangé car b ne dépend que de α.`
+        ],
+        correct: 1,
+        exp: `Comme $h = l\\sin\\beta$ et $b = h/\\tan\\alpha$, augmenter $\\beta$ augmente $h$ et donc allonge l’ombre $b$.`
+      }
+    ];
+
+    function renderExam2() {
+      const box = document.getElementById('ex2-container');
+      if (!box) return;
+      let html = '';
+      EX2_ITEMS.forEach(function (item) {
+        html += `<div class="question-card">
+          <div class="question-header"><span class="question-meta">${item.meta}</span></div>
+          <div>${item.prompt}</div>`;
+        if (item.type === 'num') {
+          const val = appState.ex2Answers[item.id] !== undefined ? appState.ex2Answers[item.id] : '';
+          html += `<div style="max-width: 240px;">
+            <label class="control-label" for="ex2-in-${item.id}">Réponse (${item.unit})</label>
+            <input type="text" id="ex2-in-${item.id}" value="${val}" oninput="setEx2Input('${item.id}', this.value)">
+          </div>`;
+          if (appState.ex2Graded) {
+            const num = parseNumFr(val);
+            const ok = !isNaN(num) && Math.abs(num - item.target) <= item.tol;
+            html += `<div class="feedback-box show ${ok ? 'ok' : 'ko'}">
+              <strong>${ok ? `Correct (+${item.pts} pts).` : `Correction :`}</strong> ${item.exp}
+            </div>`;
+          }
+        } else {
+          const sel = appState.ex2Answers[item.id];
+          html += `<div class="options-list">`;
+          item.options.forEach(function (opt, oi) {
+            let cls = 'option-btn';
+            if (appState.ex2Graded) {
+              if (oi === item.correct) cls += ' correct';
+              else if (oi === sel) cls += ' incorrect';
+            } else if (oi === sel) {
+              cls += ' selected';
+            }
+            html += `<button type="button" class="${cls}" onclick="setEx2Qcm('${item.id}', ${oi})">${opt}</button>`;
+          });
+          html += `</div>`;
+          if (appState.ex2Graded) {
+            const ok = sel === item.correct;
+            html += `<div class="feedback-box show ${ok ? 'ok' : 'ko'}">
+              <strong>${ok ? `Correct (+${item.pts} pts).` : `Correction :`}</strong> ${item.exp}
+            </div>`;
+          }
+        }
+        html += `</div>`;
+      });
+
+      box.innerHTML = html;
+      updateEx2Banner();
+      renderMathIn(box);
+    }
+
+    function setEx2Input(id, val) {
+      appState.ex2Answers[id] = val;
+      savePersistedState();
+    }
+    function setEx2Qcm(id, idx) {
+      if (appState.ex2Graded) return;
+      appState.ex2Answers[id] = idx;
+      renderExam2();
+      savePersistedState();
+    }
+    function updateEx2Banner() {
+      const el = document.getElementById('ex2-score-text');
+      if (!el) return;
+      if (!appState.ex2Graded) {
+        el.textContent = `Non corrigé — Barème sur 20 points`;
+        return;
+      }
+      let pts = 0;
+      EX2_ITEMS.forEach(function (item) {
+        if (item.type === 'num') {
+          const num = parseNumFr(appState.ex2Answers[item.id]);
+          if (!isNaN(num) && Math.abs(num - item.target) <= item.tol) pts += item.pts;
+        } else {
+          if (appState.ex2Answers[item.id] === item.correct) pts += item.pts;
+        }
+      });
+      el.textContent = `Note obtenue : ${pts.toFixed(1).replace('.', ',')} / 20`;
+    }
+    function gradeExam2() {
+      appState.ex2Graded = true;
+      renderExam2();
+      savePersistedState();
+    }
+    function resetExam2() {
+      appState.ex2Graded = false;
+      appState.ex2Answers = {};
+      renderExam2();
+      savePersistedState();
+    }
+
+    /* =========================================================================
+       RENDU MATHÉMATIQUE KATEX & INITIALISATION
+       ========================================================================= */
+    function renderMathIn(rootEl) {
+      if (!rootEl || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(rootEl, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) { /* Fallback texte brut */ }
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      applyTheme(appState.theme || 'dark');
+      renderSectionButtons();
+
+      /* Initialiser les simulateurs */
+      selectMountMode('fixe');
+      updateMountSun(0);
+
+      drawCooperCurve();
+      setCooperDay(appState.cooperDay || 315);
+
+      updateTiltSvg();
+      setAzimuth(0);
+      buildSunpathSvg();
+
+      const lSl = document.getElementById('sh-l-slider');
+      const lNu = document.getElementById('sh-l-number');
+      const bSl = document.getElementById('sh-beta-slider');
+      const bNu = document.getElementById('sh-beta-number');
+      const aSl = document.getElementById('sh-alpha-slider');
+      const aNu = document.getElementById('sh-alpha-number');
+      if (lSl) lSl.value = appState.shadow.l;
+      if (lNu) lNu.value = appState.shadow.l;
+      if (bSl) bSl.value = appState.shadow.beta;
+      if (bNu) bNu.value = appState.shadow.beta;
+      if (aSl) aSl.value = appState.shadow.alpha;
+      if (aNu) aNu.value = appState.shadow.alpha;
+      updateShadowSim();
+
+      renderQcm();
+      renderExam1();
+      renderExam2();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      renderMathIn(document.body);
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
