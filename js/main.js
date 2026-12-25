@@ -47,6 +47,14 @@ const CHAPTERS = [
     title: "Système photovoltaïque autonome (Off-Grid)",
     desc: "Dimensionnement en 9 étapes, champ PV, batteries, régulateur, onduleur, câbles, étude de cas à Taroudant.",
     slides: "Dimensionnement"
+  },
+  {
+    id: "td1-td2",
+    file: "chapitres/td1-td2.html",
+    tag: "TD 1 & TD 2",
+    title: "TD 1 & TD 2 : Énergie éolienne et photovoltaïque",
+    desc: "Travaux dirigés sur l’éolien et le photovoltaïque.",
+    slides: "Exercices"
   }
 ];
 

@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>TD 1 &amp; TD 2 — Énergie Éolienne &amp; Photovoltaïque</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Wind & Pistache — Jour */
+      --background: #F6F3EC;
+      --surface-container-low: #FFFDF9;
+      --surface-container: #EDE8DC;
+      --surface-container-high: #E2DBD0;
+
+      /* Encre */
+      --on-surface: #18231D;
+      --on-surface-variant: #46544D;
+
+      /* Lignes & grilles */
+      --outline: #737E77;
+      --outline-variant: #D8D1C3;
+
+      /* Accents Wind & Pistache */
+      --primary: #68A67D;
+      --on-primary: #0F1A16;
+      --primary-ink: #2C6641;
+      --primary-container: #E3F1E7;
+      --on-primary-container: #1A4229;
+
+      --secondary: #4A6B7C;
+      --on-secondary: #FFFDF9;
+      --secondary-container: #E4EDF1;
+      --on-secondary-container: #2B4553;
+
+      --tertiary: #C88A2B;
+      --tertiary-ink: #8C5A0B;
+      --tertiary-container: #F9ECD6;
+      --on-tertiary-container: #684106;
+
+      --error: #B3352F;
+      --on-error: #FFFDF9;
+      --positive: #2C6641;
+      --warning: #8C5A0B;
+      --focus: #4A6B7C;
+
+      /* Séries graphiques */
+      --data-1: #68A67D;
+      --data-2: #4A6B7C;
+      --data-3: #C88A2B;
+      --data-4: #2C6641;
+      --data-context: #AEB5AF;
+
+      /* Typographie */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Espacements (base 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Formes & ombres */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+      --shadow-soft: 0 4px 18px rgb(24 35 29 / 0.06);
+      --shadow-soft-hover: 0 8px 26px rgb(24 35 29 / 0.1);
+      --border-soft: 1px solid var(--outline-variant);
+      --focus-ring: 0 0 0 3px var(--focus);
+
+      /* Mouvement */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      --nav-height: 3.5rem;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #0F1A16;
+      --surface-container-low: #15231E;
+      --surface-container: #1C2E27;
+      --surface-container-high: #243A32;
+
+      --on-surface: #ECF2EE;
+      --on-surface-variant: #AFC0B7;
+
+      --outline: #586D63;
+      --outline-variant: #2A3F36;
+
+      --primary: #68A67D;
+      --on-primary: #0F1A16;
+      --primary-ink: #89C69D;
+      --primary-container: #1E3B2C;
+      --on-primary-container: #CBE8D5;
+
+      --secondary: #7CA5B8;
+      --on-secondary: #0F1A16;
+      --secondary-container: #1E333D;
+      --on-secondary-container: #CFE3EC;
+
+      --tertiary: #DDA040;
+      --tertiary-ink: #E8B55F;
+      --tertiary-container: #382A14;
+      --on-tertiary-container: #F6DCAC;
+
+      --error: #E87A74;
+      --on-error: #0F1A16;
+      --positive: #89C69D;
+      --warning: #E8B55F;
+      --focus: #89C69D;
+
+      --data-1: #68A67D;
+      --data-2: #7CA5B8;
+      --data-3: #DDA040;
+      --data-4: #89C69D;
+      --data-context: #4B6056;
+
+      --shadow-soft: 0 6px 22px rgb(0 0 0 / 0.28);
+      --shadow-soft-hover: 0 10px 28px rgb(0 0 0 / 0.4);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + var(--space-lg));
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navigation fixe + barre de progression */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: var(--nav-height);
+      padding: var(--space-xs) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-link.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .diag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .diag-badge.is-error {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .theme-btn:active {
+      transform: translateY(1px);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background-color: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Layout principal */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero */
+    .hero {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary-ink);
+      margin: 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-meta-strip {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .hero-meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .cycle-cells {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .cycle-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border: var(--border-soft);
+    }
+    .cycle-cell.is-wind {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .cycle-cell.is-pv {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* En-têtes de module (TD 1 / TD 2) */
+    .module-divider {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      flex-wrap: wrap;
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .module-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section d'exercice : grille asymétrique démo + SVG interactif */
+    .ex-section {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-md);
+    }
+    .ex-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .ex-kicker.is-pv {
+      color: var(--tertiary-ink);
+    }
+    .ex-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .ex-data-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .data-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .ex-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .ex-layout.is-stacked {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Blocs de démonstration KaTeX */
+    .proof-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .proof-step {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .proof-step.is-wind {
+      border-left-color: var(--secondary);
+    }
+    .proof-step.is-pv {
+      border-left-color: var(--tertiary);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .math-flow {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .math-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+    .math-row:last-child {
+      border-bottom: 0;
+    }
+    .math-stage {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .math-stage.is-result {
+      color: var(--primary-ink);
+    }
+    .math-expr {
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+    .result-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 600;
+    }
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-tertiary-container);
+      background-color: var(--tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0;
+    }
+
+    /* Panneau SVG interactif */
+    .viz-card-wrapper {
+      container-type: inline-size;
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-md));
+    }
+    .viz-card {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .viz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .viz-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .viz-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-ink);
+      background-color: var(--primary-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .svg-frame {
+      width: 100%;
+      min-height: 240px;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-xs);
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Contrôles des simulateurs */
+    .controls-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"] {
+      width: 92px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .preset-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Tuiles KPI temps réel */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .readout-tile.is-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .readout-k {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .readout-tile.is-accent .readout-k {
+      color: var(--on-primary-container);
+    }
+    .readout-v {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Tableaux de données */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+    }
+    .badge-ok {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .badge-warn {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Formulaire de poche final */
+    .formulaire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Classes SVG utilisant uniquement les tokens CSS */
+    .svg-axis { stroke: var(--outline); stroke-width: 1.4; fill: none; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .svg-label { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+    .svg-title { fill: var(--on-surface); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .svg-curve-wind { stroke: var(--secondary); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-pistache { stroke: var(--primary); stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-amber { stroke: var(--tertiary); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-context { stroke: var(--data-context); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+    .svg-area-pistache { fill: var(--primary); opacity: 0.16; }
+    .svg-area-wind { fill: var(--secondary); opacity: 0.14; }
+    .svg-area-amber { fill: var(--tertiary); opacity: 0.16; }
+    .svg-dot-pistache { fill: var(--primary); stroke: var(--surface-container-low); stroke-width: 2; }
+    .svg-dot-wind { fill: var(--secondary); stroke: var(--surface-container-low); stroke-width: 2; }
+    .svg-dot-amber { fill: var(--tertiary); stroke: var(--surface-container-low); stroke-width: 2; }
+    .svg-ref-line { stroke: var(--tertiary); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    .svg-guide-line { stroke: var(--on-surface-variant); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+
+    /* Container queries pour les cartes SVG */
+    @container (max-width: 440px) {
+      .control-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      input[type="number"] {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .ex-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .viz-card-wrapper {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: calc(var(--nav-height) + var(--space-xl)) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .nav-inner {
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .ex-section, .hero {
+        padding: var(--space-md);
+      }
+      .math-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation fixe + barre de progression -->
+  <nav class="site-nav" aria-label="Navigation des exercices">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v7M12 15v7M2 12h7M15 12h7"></path>
+        </svg>
+        <span>TD Éolien &amp; PV</span>
+      </div>
+
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="#td1-ex1">TD1·Ex1</a>
+        <a class="nav-link" href="#td1-ex2">TD1·Ex2</a>
+        <a class="nav-link" href="#td1-ex3">TD1·Ex3</a>
+        <a class="nav-link" href="#td2-ex1">TD2·Ex1</a>
+        <a class="nav-link" href="#td2-ex2">TD2·Ex2</a>
+        <a class="nav-link" href="#td2-ex3">TD2·Ex3</a>
+        <a class="nav-link" href="#formulaire">Formulaire</a>
+      </div>
+
+      <div class="nav-actions">
+        <span class="diag-badge" id="svg-diag-badge" aria-live="polite">Vérification SVG…</span>
+        <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Basculer entre le thème Jour et Nuit">
+          <span id="theme-toggle-label">Mode Nuit</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- En-tête statique -->
+    <header class="hero">
+      <p class="hero-kicker">Recueil corrigé · Démonstrations KaTeX &amp; 6 schémas SVG interactifs</p>
+      <h1 class="hero-title">Énergie Éolienne (TD N°1) &amp; Photovoltaïque (TD N°2)</h1>
+      <div class="hero-meta-strip">
+        <span class="hero-meta-label">ACCÈS RAPIDE PAR EXERCICE</span>
+        <div class="cycle-cells">
+          <a class="cycle-cell is-wind" href="#td1-ex1">TD1·1 V(h), P(h)</a>
+          <a class="cycle-cell is-wind" href="#td1-ex2">TD1·2 Betz 16/27</a>
+          <a class="cycle-cell is-wind" href="#td1-ex3">TD1·3 Rayon R</a>
+          <a class="cycle-cell is-pv" href="#td2-ex1">TD2·1 I=f(U) 50 °C</a>
+          <a class="cycle-cell is-pv" href="#td2-ex2">TD2·2 2P×10S</a>
+          <a class="cycle-cell is-pv" href="#td2-ex3">TD2·3 24S2P</a>
+          <a class="cycle-cell" href="#formulaire">Formulaire</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         MODULE 1 : TD N°1 — ÉNERGIE ÉOLIENNE
+    ========================================================= -->
+    <div class="module-divider">
+      <h2 class="module-title">TD N°1 — Énergie Éolienne</h2>
+      <span class="module-source">Source : corr td 1.pdf</span>
+    </div>
+
+    <!-- TD 1 — EXERCICE 1 -->
+    <section class="ex-section" id="td1-ex1" data-nav-target="td1-ex1">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker">TD 1 · Exercice 1</p>
+          <h3 class="ex-title">Profil logarithmique du vent $V(h)$ et puissance disponible $P_c(h)$</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">$V_1 = 5\text{ m/s}$</span>
+          <span class="data-pill">$h_1 = 7\text{ m}$</span>
+          <span class="data-pill">$z_0 = 0{,}03\text{ m}$</span>
+          <span class="data-pill">$\rho = 1{,}12\text{ kg/m}^3$</span>
+          <span class="data-pill">$R = 5\text{ m}$</span>
+        </div>
+      </div>
+
+      <div class="ex-layout">
+        <div class="proof-column">
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">1. Vitesse du vent à la hauteur du moyeu ($h_2 = 35\text{ m}$)</h4>
+              <span class="step-tag">Loi logarithmique</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$V_2 = V_1 \frac{\ln\!\left(\frac{h_2}{z_0}\right)}{\ln\!\left(\frac{h_1}{z_0}\right)}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Substitution</span>
+                <div class="math-expr">$$V_2 = 5 \times \frac{\ln\!\left(\frac{35}{0{,}03}\right)}{\ln\!\left(\frac{7}{0{,}03}\right)} = 5 \times \frac{\ln(1166{,}67)}{\ln(233{,}33)}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$V_2 = 6{,}47\text{ m/s}$$</div>
+              </div>
+            </div>
+            <p class="source-note">Arrondi source : le calcul direct donne $6{,}4759\text{ m/s} \approx 6{,}48\text{ m/s}$ ; le corrigé retient $6{,}47\text{ m/s}$.</p>
+          </article>
+
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">2. Puissance cinétique disponible pour $h_2 = 35\text{ m}$ et $R = 5\text{ m}$</h4>
+              <span class="step-tag">Flux cinétique</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$P_c = \frac{1}{2}\rho S V_2^3$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Transformation</span>
+                <div class="math-expr">$$S = \pi R^2 \implies P_c = \frac{1}{2}\rho (\pi R^2) V_2^3$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Substitution</span>
+                <div class="math-expr">$$P_c = \frac{1}{2} \times 1{,}12 \times \pi \times 5^2 \times (6{,}47)^3$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$P_c = 11\,963\text{ W} \approx 12\text{ kW}$$</div>
+              </div>
+            </div>
+            <p class="source-note">Note source : la formule littérale manuscrite porte une coquille OCR $\pi R^4$, corrigée à la ligne suivante par $5^2$. Avec $V_2 = 6{,}47\text{ m/s}$ arrondi, on obtient $11\,912\text{ W}$ ; $11\,963\text{ W}$ correspond au maintien des décimales de $V_2$.</p>
+          </article>
+
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">3. Évolution de $V_2$ et $P_c$ pour $h_2 \in [10\,;\,150]\text{ m}$</h4>
+              <span class="step-tag">$P_c \propto V^3$</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Substitution ($10\text{ m}$)</span>
+                <div class="math-expr">$$V_2(10) = 5 \frac{\ln(10/0{,}03)}{\ln(7/0{,}03)} = 5{,}33\text{ m/s} \quad;\quad P_c(10) = \frac{1}{2}\times 1{,}12 \times \pi \times 5^2 \times (5{,}33)^3 = 6\,670\text{ W} \approx 6{,}67\text{ kW}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Bilan $10 \to 150\text{ m}$</span>
+                <div class="math-expr result-highlight">$$\Delta V_2 : 5{,}33 \to 7{,}81\text{ m/s}\;(+46{,}5\%) \qquad;\qquad P_c : 6{,}67 \to 21{,}03\text{ kW}\;(\times 3{,}15)$$</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>$h_2$ (m)</th>
+                    <th class="num">$V_2$ source (m/s)</th>
+                    <th class="num">$P_c$ source (kW)</th>
+                    <th class="num">$P_c$ exact (kW)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>10</td><td class="num">5,33</td><td class="num">6,67</td><td class="num">6,65</td></tr>
+                  <tr><td>35</td><td class="num">6,47</td><td class="num">11,96</td><td class="num">11,94</td></tr>
+                  <tr><td>40</td><td class="num">6,60</td><td class="num">12,64</td><td class="num">12,64</td></tr>
+                  <tr><td>60</td><td class="num">6,67*</td><td class="num">14,89*</td><td class="num">14,89</td></tr>
+                  <tr><td>80</td><td class="num">7,23</td><td class="num">16,71</td><td class="num">16,65</td></tr>
+                  <tr><td>100</td><td class="num">7,44</td><td class="num">19,17*</td><td class="num">18,10</td></tr>
+                  <tr><td>120</td><td class="num">7,61</td><td class="num">19,62</td><td class="num">19,35</td></tr>
+                  <tr><td>140</td><td class="num">7,75</td><td class="num">20,52</td><td class="num">20,45</td></tr>
+                  <tr><td>150</td><td class="num">7,81</td><td class="num">21,03</td><td class="num">20,96</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source-note">*Écarts de lecture OCR manuscrite signalés : à $60\text{ m}$, la loi donne $6{,}97\text{ m/s}$ (OCR « 6,67 ») ; à $100\text{ m}$, $18{,}10\text{ kW}$ (OCR « 19,17 kW »).</p>
+          </article>
+        </div>
+
+        <!-- SVG 1 INTERACTIF -->
+        <div class="viz-card-wrapper">
+          <div class="viz-card">
+            <div class="viz-head">
+              <h4 class="viz-title">SVG 1 · Profil $V(h_2)$ et Puissance $P_c(h_2)$</h4>
+              <span class="viz-status" id="diag-dot-1">SVG #1</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-ex1-1" viewBox="0 0 640 360" role="img" aria-label="Graphique interactif de la vitesse du vent et de la puissance disponible en fonction de la hauteur h2"></svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-h2">Hauteur du moyeu $h_2$ (10 → 150 m)</label>
+                  <input type="range" id="slider-h2" min="10" max="150" step="1" value="35" oninput="syncH2FromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-h2">Valeur (m)</label>
+                  <input type="number" id="input-h2" min="10" max="150" step="1" value="35" oninput="syncH2FromNumber(this.value)">
+                </div>
+              </div>
+              <div class="preset-row" id="presets-ex1-1">
+                <button type="button" class="preset-btn" data-val="10" onclick="setH2Preset(10)">10 m</button>
+                <button type="button" class="preset-btn is-active" data-val="35" id="btn-h2-35" onclick="setH2Preset(35)">35 m (moyeu)</button>
+                <button type="button" class="preset-btn" data-val="80" onclick="setH2Preset(80)">80 m</button>
+                <button type="button" class="preset-btn" data-val="150" onclick="setH2Preset(150)">150 m</button>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Hauteur $h_2$</span>
+                <span class="readout-v" id="out-h2">35 m</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Vitesse $V_2$</span>
+                <span class="readout-v" id="out-v2">6,48 m/s</span>
+              </div>
+              <div class="readout-tile is-accent">
+                <span class="readout-k">Puissance $P_c$</span>
+                <span class="readout-v" id="out-pc">11,94 kW</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Ratio vs 10 m</span>
+                <span class="readout-v" id="out-ratio10">×1,80</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TD 1 — EXERCICE 2 -->
+    <section class="ex-section" id="td1-ex2" data-nav-target="td1-ex2">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker">TD 1 · Exercice 2</p>
+          <h3 class="ex-title">Théorème de Betz : écoulement axial et coefficient $C_{p,\max} = \frac{16}{27} \approx 59{,}3\%$</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">Amont : $V_1$</span>
+          <span class="data-pill">Rotor : $V = \frac{V_1+V_2}{2}$</span>
+          <span class="data-pill">Aval : $V_2$</span>
+        </div>
+      </div>
+
+      <div class="ex-layout">
+        <div class="proof-column">
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">1. Puissance absorbée par le rotor</h4>
+              <span class="step-tag">Quantité de mouvement</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$P = F \cdot V \qquad\text{avec}\qquad \dot{m} = \rho S V$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Force axiale</span>
+                <div class="math-expr">$$F = \dot{m}(V_1 - V_2) = \rho S V (V_1 - V_2)$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$P = \rho S V^2 (V_1 - V_2)\quad [\text{W}]$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">2. Variation d'énergie cinétique par seconde</h4>
+              <span class="step-tag">Bilan énergétique</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$\Delta E_c = \frac{1}{2} m (V_1^2 - V_2^2)$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Transformation</span>
+                <div class="math-expr">$$\frac{\Delta E_c}{\Delta t} = \frac{1}{2}\frac{m}{\Delta t}(V_1^2 - V_2^2) = \frac{1}{2}\frac{\rho S V \Delta t}{\Delta t}(V_1^2 - V_2^2)$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$\frac{\Delta E_c}{\Delta t} = \frac{1}{2}\rho S V (V_1^2 - V_2^2)\quad [\text{W}]$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">3. Puissance en fonction de $V_1$ et $V_2$</h4>
+              <span class="step-tag">Vitesse au rotor</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Égalité</span>
+                <div class="math-expr">$$P = \frac{\Delta E_c}{\Delta t} \implies \rho S V^2 (V_1 - V_2) = \frac{1}{2}\rho S V (V_1^2 - V_2^2)$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Transformation</span>
+                <div class="math-expr">$$V = \frac{V_1 + V_2}{2} \implies P = \frac{1}{2}\rho S \left(\frac{V_1+V_2}{2}\right)(V_1+V_2)(V_1-V_2)$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$P = \frac{1}{4}\rho S (V_1 + V_2)^2 (V_1 - V_2)\quad [\text{W}]$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">4. Vitesse aval $V_2$ pour la puissance maximale</h4>
+              <span class="step-tag">Optimisation</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$\frac{dP}{dV_2} = 0$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Dérivation</span>
+                <div class="math-expr">$$\frac{\rho S}{4}\Big[2(V_1 + V_2)(V_1 - V_2) - (V_1 + V_2)^2\Big] = 0$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Factorisation</span>
+                <div class="math-expr">$$\frac{\rho S}{4}(V_1 + V_2)(V_1 - 3V_2) = 0 \implies V_2 = -V_1\;\text{(écartée)}\;\text{ou}\; V_2 = \frac{V_1}{3}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$V_2 = \frac{V_1}{3}$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">5. &amp; 6. Puissance maximale $P_{\max}$ et $C_{p,\max}$ (Betz)</h4>
+              <span class="step-tag">Limite de Betz</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Substitution</span>
+                <div class="math-expr">$$P_{\max} = \frac{1}{4}\rho S \left(V_1 + \frac{V_1}{3}\right)^2\left(V_1 - \frac{V_1}{3}\right) = \frac{1}{4}\rho S \left(\frac{4}{3}V_1\right)^2\left(\frac{2}{3}V_1\right) = \frac{8}{27}\rho S V_1^3$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Transformation</span>
+                <div class="math-expr">$$C_{p,\max} = \frac{P_{\max}}{P_{\text{cinétique}}} = \frac{\frac{8}{27}\rho S V_1^3}{\frac{1}{2}\rho S V_1^3} = \frac{16}{27}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$C_{p,\max} = \frac{16}{27} \approx 0{,}593 = 59{,}3\%$$</div>
+              </div>
+            </div>
+            <p class="source-note">Arrondi source : $\frac{16}{27} \approx 0{,}5926 = 59{,}26\%$, arrondi à $59{,}3\%$ dans le corrigé.</p>
+          </article>
+        </div>
+
+        <!-- SVG 2 INTERACTIF -->
+        <div class="viz-card-wrapper">
+          <div class="viz-card">
+            <div class="viz-head">
+              <h4 class="viz-title">SVG 2 · Écoulement rotor &amp; Courbe $C_p(V_2/V_1)$</h4>
+              <span class="viz-status" id="diag-dot-2">SVG #2</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-ex1-2" viewBox="0 0 640 360" role="img" aria-label="Tube de courant du rotor éolien et courbe du coefficient de puissance Cp avec limite de Betz à 59,3%"></svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-betz">Rapport de ralentissement $r = V_2 / V_1$ (0,00 → 1,00)</label>
+                  <input type="range" id="slider-betz" min="0.05" max="1" step="0.005" value="0.333" oninput="syncBetzFromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-betz">$V_2 / V_1$</label>
+                  <input type="number" id="input-betz" min="0.05" max="1" step="0.01" value="0.333" oninput="syncBetzFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="preset-row" id="presets-ex1-2">
+                <button type="button" class="preset-btn is-active" data-val="0.3333" onclick="setBetzPreset(0.3333)">Optimum Betz ($V_2 = V_1/3$)</button>
+                <button type="button" class="preset-btn" data-val="0.5" onclick="setBetzPreset(0.5)">Freinage modéré ($0{,}50$)</button>
+                <button type="button" class="preset-btn" data-val="0.8" onclick="setBetzPreset(0.8)">Faible captation ($0{,}80$)</button>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Rapport $V_2/V_1$</span>
+                <span class="readout-v" id="out-betz-r">0,333</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Vitesse rotor $V/V_1$</span>
+                <span class="readout-v" id="out-betz-v">0,667</span>
+              </div>
+              <div class="readout-tile is-accent">
+                <span class="readout-k">Coefficient $C_p$</span>
+                <span class="readout-v" id="out-betz-cp">59,3 %</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Fraction Betz</span>
+                <span class="readout-v" id="out-betz-frac">100,0 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TD 1 — EXERCICE 3 -->
+    <section class="ex-section" id="td1-ex3" data-nav-target="td1-ex3">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker">TD 1 · Exercice 3</p>
+          <h3 class="ex-title">Calcul du rayon $R$ du rotor à partir de $C_p$ et $P_m$</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">$\rho = 1{,}2\text{ kg/m}^3$</span>
+          <span class="data-pill">$V = 13{,}8\text{ m/s}$</span>
+          <span class="data-pill">$C_p = 0{,}2$</span>
+          <span class="data-pill">Repère $R \approx 27{,}5\text{ m}$</span>
+        </div>
+      </div>
+
+      <div class="ex-layout">
+        <div class="proof-column">
+          <article class="proof-step is-wind">
+            <div class="step-head">
+              <h4 class="step-title">Expression analytique et calcul de $R$</h4>
+              <span class="step-tag">Dimensionnement</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$C_p = \frac{P_m}{P_c} = \frac{P_m}{\frac{1}{2}\rho S V^3} = \frac{P_m}{\frac{1}{2}\rho (\pi R^2) V^3}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Transformation</span>
+                <div class="math-expr">$$R^2 = \frac{2 P_m}{\rho \pi V^3 C_p} \implies R = \sqrt{\frac{2 P_m}{\rho \pi V^3 C_p}}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Substitution</span>
+                <div class="math-expr">$$R = \sqrt{\frac{2 \times 750 \times 10^3}{1{,}2 \times \pi \times (13{,}8)^3 \times 0{,}2}}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$R \approx 27{,}5\text{ m}$$</div>
+              </div>
+            </div>
+            <p class="source-note">Note de lecture source (OCR manuscrit) : le corrigé indique $R \approx 27{,}5\text{ m}$, $\rho = 1{,}2\text{ kg/m}^3$, $V = 13{,}8\text{ m/s}$ (lu « 138 ») et $C_p = 0{,}2$. Le numérateur OCR « 2.150.10 » donnerait $12{,}3\text{ m}$ avec $P_m = 150\text{ kW}$, alors que $P_m = 750\text{ kW}$ (« 7 » manuscrit lu « 1 ») restitue exactement $R = 27{,}51\text{ m} \approx 27{,}5\text{ m}$.</p>
+          </article>
+        </div>
+
+        <!-- SVG 3 INTERACTIF -->
+        <div class="viz-card-wrapper">
+          <div class="viz-card">
+            <div class="viz-head">
+              <h4 class="viz-title">SVG 3 · Dimensionnement interactif du rayon $R$</h4>
+              <span class="viz-status" id="diag-dot-3">SVG #3</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-ex1-3" viewBox="0 0 640 340" role="img" aria-label="Comparaison visuelle du rotor et courbe R en fonction de V avec repère à 27,5 mètres"></svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-pm">Puissance mécanique $P_m$ (100 → 1500 kW)</label>
+                  <input type="range" id="slider-pm" min="100" max="1500" step="10" value="750" oninput="syncPmFromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-pm">$P_m$ (kW)</label>
+                  <input type="number" id="input-pm" min="100" max="1500" step="10" value="750" oninput="syncPmFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-v3">Vitesse du vent $V$ (5,0 → 20,0 m/s)</label>
+                  <input type="range" id="slider-v3" min="5" max="20" step="0.1" value="13.8" oninput="syncV3FromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-v3">$V$ (m/s)</label>
+                  <input type="number" id="input-v3" min="5" max="20" step="0.1" value="13.8" oninput="syncV3FromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-cp3">Coefficient de puissance $C_p$ (0,10 → 0,59)</label>
+                  <input type="range" id="slider-cp3" min="0.1" max="0.59" step="0.01" value="0.2" oninput="syncCp3FromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-cp3">$C_p$</label>
+                  <input type="number" id="input-cp3" min="0.1" max="0.59" step="0.01" value="0.2" oninput="syncCp3FromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="preset-row" id="presets-ex1-3">
+                <button type="button" class="preset-btn is-active" data-pm="750" data-v="13.8" data-cp="0.2" onclick="setR3Preset(750, 13.8, 0.2)">Repère source ($R \approx 27{,}5\text{ m}$)</button>
+                <button type="button" class="preset-btn" data-pm="150" data-v="13.8" data-cp="0.2" onclick="setR3Preset(150, 13.8, 0.2)">Lecture OCR brute ($150\text{ kW}$)</button>
+                <button type="button" class="preset-btn" data-pm="750" data-v="13.8" data-cp="0.45" onclick="setR3Preset(750, 13.8, 0.45)">Rotor optimisé ($C_p=0{,}45$)</button>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile is-accent">
+                <span class="readout-k">Rayon calculé $R$</span>
+                <span class="readout-v" id="out-r3">27,51 m</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Surface $S = \pi R^2$</span>
+                <span class="readout-v" id="out-s3">2378 m²</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Puissance $P_c$</span>
+                <span class="readout-v" id="out-pc3">3750 kW</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODULE 2 : TD N°2 — ÉNERGIE SOLAIRE PHOTOVOLTAÏQUE
+    ========================================================= -->
+    <div class="module-divider">
+      <h2 class="module-title">TD N°2 — Énergie Solaire Photovoltaïque</h2>
+      <span class="module-source">Source : corr série 2</span>
+    </div>
+
+    <!-- TD 2 — EXERCICE 1 -->
+    <section class="ex-section" id="td2-ex1" data-nav-target="td2-ex1">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker is-pv">TD 2 · Exercice 1</p>
+          <h3 class="ex-title">Courbe caractéristique $I = f(U)$ à $50\,^\circ\text{C}$ et effet thermique ($25\,^\circ\text{C}$ vs $50\,^\circ\text{C}$)</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">$G = 1000\text{ W/m}^2$</span>
+          <span class="data-pill">$S = 0{,}185\text{ m}^2$</span>
+          <span class="data-pill">$T = 50\,^\circ\text{C}$ &amp; $25\,^\circ\text{C}$</span>
+        </div>
+      </div>
+
+      <div class="ex-layout">
+        <div class="proof-column">
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">1. Points caractéristiques à $T = 50\,^\circ\text{C}$ et calcul de $I_{MPP}$</h4>
+              <span class="step-tag">Points A, B, C</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Points lus</span>
+                <div class="math-expr">$$A(0\text{ V}\,;\; 2{,}50\text{ A}) \quad;\quad B(18{,}4\text{ V}\,;\; 0\text{ A}) \quad;\quad C(14{,}4\text{ V}\,;\; I_{MPP}),\; P_{\max}=32{,}5\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Formule</span>
+                <div class="math-expr">$$P_{\max} = U_{MPP} \times I_{MPP}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Transformation</span>
+                <div class="math-expr">$$I_{MPP} = \frac{P_{\max}}{U_{MPP}}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Substitution</span>
+                <div class="math-expr">$$I_{MPP} = \frac{32{,}5}{14{,}4}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Résultat</span>
+                <div class="math-expr result-highlight">$$I_{MPP} \approx 2{,}26\text{ A}$$</div>
+              </div>
+            </div>
+            <p class="source-note">Arrondi source : $\frac{32{,}5}{14{,}4} = 2{,}2569\text{ A} \approx 2{,}26\text{ A}$.</p>
+          </article>
+
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">2. Charge connectée à $U = 10\text{ V}$ ($T = 50\,^\circ\text{C}$)</h4>
+              <span class="step-tag">Point de fonctionnement</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Lecture tableau</span>
+                <div class="math-expr">$$U = 10\text{ V} \implies I = 2{,}28\text{ A}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Puissance utile</span>
+                <div class="math-expr">$$P = U \times I = 10 \times 2{,}28 = 22{,}8\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Incidente</span>
+                <div class="math-expr">$$P_{\text{inc}} = G \times S = 1000 \times 0{,}185 = 185\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Rendement</span>
+                <div class="math-expr result-highlight">$$\eta = \frac{P}{P_{\text{inc}}} = \frac{22{,}8}{185} \approx 0{,}1232 = 12{,}32\%$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">3. Comparaison entre $25\,^\circ\text{C}$ et $50\,^\circ\text{C}$</h4>
+              <span class="step-tag">Sensibilité thermique</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Grandeur</th>
+                    <th class="num">$T = 25\,^\circ\text{C}$</th>
+                    <th class="num">$T = 50\,^\circ\text{C}$</th>
+                    <th>Évolution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>$I_{cc}$</td><td class="num">2,45 A</td><td class="num">2,50 A</td><td><span class="badge-ok">$+0{,}05\text{ A}$ (légère hausse)</span></td></tr>
+                  <tr><td>$U_{co}$</td><td class="num">20,3 V</td><td class="num">18,4 V</td><td><span class="badge-warn">$-1{,}9\text{ V}$ (forte baisse)</span></td></tr>
+                  <tr><td>$U_{MPP}$</td><td class="num">16,3 V</td><td class="num">14,4 V</td><td><span class="badge-warn">$-1{,}9\text{ V}$ (baisse)</span></td></tr>
+                  <tr><td>$P_{\max}$</td><td class="num">36 W</td><td class="num">32,5 W</td><td><span class="badge-warn">$-3{,}5\text{ W}$ (baisse)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source-note">À $25\,^\circ\text{C}$, $I_{MPP} = \frac{P_{\max}}{U_{MPP}} = \frac{36}{16{,}3} \approx 2{,}21\text{ A}$ (utilisé pour tracer la courbe $25\,^\circ\text{C}$ ci-contre).</p>
+          </article>
+        </div>
+
+        <!-- SVG 4 INTERACTIF -->
+        <div class="viz-card-wrapper">
+          <div class="viz-card">
+            <div class="viz-head">
+              <h4 class="viz-title">SVG 4 · Courbe $I = f(U)$ à $50\,^\circ\text{C}$ &amp; comparatif $25\,^\circ\text{C}$</h4>
+              <span class="viz-status" id="diag-dot-4">SVG #4</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-ex2-1" viewBox="0 0 640 350" role="img" aria-label="Caractéristique courant-tension du module photovoltaïque à 50°C avec points A, B, C, point de charge 10V et comparaison 25°C"></svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-u1">Tension de fonctionnement $U$ à $50\,^\circ\text{C}$ (0 → 18,4 V)</label>
+                  <input type="range" id="slider-u1" min="0" max="18.4" step="0.1" value="10" oninput="syncU1FromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-u1">$U$ (V)</label>
+                  <input type="number" id="input-u1" min="0" max="18.4" step="0.1" value="10" oninput="syncU1FromNumber(this.value)">
+                </div>
+              </div>
+              <div class="preset-row" id="presets-ex2-1">
+                <button type="button" class="preset-btn" data-val="0" onclick="setU1Preset(0)">Point A ($0\text{ V}$)</button>
+                <button type="button" class="preset-btn is-active" data-val="10" onclick="setU1Preset(10)">Charge ($10\text{ V}$)</button>
+                <button type="button" class="preset-btn" data-val="14.4" onclick="setU1Preset(14.4)">Point C / MPP ($14{,}4\text{ V}$)</button>
+                <button type="button" class="preset-btn" data-val="18.4" onclick="setU1Preset(18.4)">Point B ($18{,}4\text{ V}$)</button>
+                <button type="button" class="preset-btn is-active" id="btn-cmp-25" onclick="toggleCompare25()">Comparatif 25 °C : ON</button>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Tension $U$</span>
+                <span class="readout-v" id="out-u1">10,0 V</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Courant $I$</span>
+                <span class="readout-v" id="out-i1">2,28 A</span>
+              </div>
+              <div class="readout-tile is-accent">
+                <span class="readout-k">Puissance $P$</span>
+                <span class="readout-v" id="out-p1">22,8 W</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Rendement $\eta$</span>
+                <span class="readout-v" id="out-eta1">12,32 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TD 2 — EXERCICE 2 -->
+    <section class="ex-section" id="td2-ex2" data-nav-target="td2-ex2">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker is-pv">TD 2 · Exercice 2</p>
+          <h3 class="ex-title">Associations série/parallèle et panneau $2\text{P} \times 10\text{S}$</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">$I_{cc}=1\text{ A}$</span>
+          <span class="data-pill">$V_{co}=2\text{ V}$</span>
+          <span class="data-pill">$V_{pm}=1{,}6\text{ V}$</span>
+          <span class="data-pill">$FF=0{,}78$</span>
+          <span class="data-pill">$A_{\text{eff}}=49\times 10^{-4}\text{ m}^2$</span>
+        </div>
+      </div>
+
+      <div class="ex-layout">
+        <div class="proof-column">
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">Calculs préalables (1 cellule)</h4>
+              <span class="step-tag">Paramètres cellule</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Formule $P_{\max,1}$</span>
+                <div class="math-expr">$$P_{\max,1} = FF \times V_{co} \times I_{cc} = 0{,}78 \times 2 \times 1 = 1{,}56\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Courant $I_{pm,1}$</span>
+                <div class="math-expr result-highlight">$$I_{pm,1} = \frac{P_{\max,1}}{V_{pm}} = \frac{1{,}56}{1{,}6} = 0{,}975\text{ A}$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">1. Comparatif des caractéristiques $I = f(U)$</h4>
+              <span class="step-tag">1 cellule / 2S / 2P</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Configuration</th>
+                    <th class="num">$I_{cc}$ (A)</th>
+                    <th class="num">$V_{co}$ (V)</th>
+                    <th class="num">MPP $(V_{pm}\,;\;I_{pm})$</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 cellule</td><td class="num">1</td><td class="num">2</td><td class="num">(1,6 V ; 0,975 A)</td></tr>
+                  <tr><td>2 en série</td><td class="num">1</td><td class="num">4</td><td class="num">(3,2 V ; 0,975 A)</td></tr>
+                  <tr><td>2 en parallèle</td><td class="num">2</td><td class="num">2</td><td class="num">(1,6 V ; 1,95 A)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">2. Panneau de $N_p = 2$ strings en parallèle $\times$ $N_s = 10$ cellules en série</h4>
+              <span class="step-tag">STC ($G = 1000\text{ W/m}^2$)</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">Courant $I_{cc}$</span>
+                <div class="math-expr">$$I_{cc,\text{panneau}} = N_p \times I_{cc} = 2 \times 1 = 2\text{ A}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Tension $V_{co}$</span>
+                <div class="math-expr">$$V_{co,\text{panneau}} = N_s \times V_{co} = 10 \times 2 = 20\text{ V}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Puissance $P_{\max}$</span>
+                <div class="math-expr">$$P_{\max,\text{panneau}} = FF \times V_{co,\text{panneau}} \times I_{cc,\text{panneau}} = 0{,}78 \times 20 \times 2 = 31{,}2\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">Surface totale</span>
+                <div class="math-expr">$$S_{\text{panneau}} = 20 \times 49 \times 10^{-4} = 0{,}098\text{ m}^2 \implies P_{\text{inc}} = 1000 \times 0{,}098 = 98\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">Rendement $\eta$</span>
+                <div class="math-expr result-highlight">$$\eta = \frac{P_{\max,\text{panneau}}}{P_{\text{inc}}} = \frac{31{,}2}{98} \approx 0{,}3184 = 31{,}84\%$$</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SVG 5 INTERACTIF -->
+        <div class="viz-card-wrapper">
+          <div class="viz-card">
+            <div class="viz-head">
+              <h4 class="viz-title">SVG 5 · Courbes $I=f(U)$ &amp; Schéma $2\text{P}\times 10\text{S}$</h4>
+              <span class="viz-status" id="diag-dot-5">SVG #5</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-ex2-2" viewBox="0 0 640 380" role="img" aria-label="Courbes courant-tension pour une cellule, deux en série, deux en parallèle et schéma du panneau 2P x 10S"></svg>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" id="btn-assoc-1" onclick="setAssocFocus('1c')">1 cellule</button>
+              <button type="button" class="preset-btn" id="btn-assoc-2s" onclick="setAssocFocus('2s')">2 en série</button>
+              <button type="button" class="preset-btn" id="btn-assoc-2p" onclick="setAssocFocus('2p')">2 en parallèle</button>
+              <button type="button" class="preset-btn" id="btn-assoc-all" onclick="setAssocFocus('all')">Toutes + $2\text{P}\times 10\text{S}$</button>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Sélection</span>
+                <span class="readout-v" id="out-assoc-name">1 cellule</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Courant $I_{cc}$</span>
+                <span class="readout-v" id="out-assoc-icc">1,00 A</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Tension $V_{co}$</span>
+                <span class="readout-v" id="out-assoc-vco">2,00 V</span>
+              </div>
+              <div class="readout-tile is-accent">
+                <span class="readout-k">Panneau $2\text{P}\times 10\text{S}$</span>
+                <span class="readout-v">31,2 W · 31,84 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TD 2 — EXERCICE 3 -->
+    <section class="ex-section" id="td2-ex3" data-nav-target="td2-ex3">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker is-pv">TD 2 · Exercice 3</p>
+          <h3 class="ex-title">Dimensionnement $24\text{S}2\text{P}$ ($48$ cellules Solarfun SF125M150-A1) pour ampoule $12\text{ V}/60\text{ W}$</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">Lampe : $12\text{ V}$, $60\text{ W}$</span>
+          <span class="data-pill">$V_{pm}=0{,}517\text{ V}$</span>
+          <span class="data-pill">$I_{pm}=4{,}91\text{ A}$</span>
+          <span class="data-pill">$P_{pm}=2{,}541\text{ W}$</span>
+          <span class="data-pill">$125\times 125\text{ mm}$</span>
+          <span class="data-pill">$\eta_{\text{cell}}=17{,}0\text{–}17{,}2\%$</span>
+        </div>
+      </div>
+
+      <div class="ex-layout">
+        <div class="proof-column">
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">1. à 3. Besoin en courant, $N_s$ et $N_p$</h4>
+              <span class="step-tag">Dimensionnement</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">1. Courant lampe</span>
+                <div class="math-expr">$$I_{\text{lampe}} = \frac{P_{\text{lampe}}}{V_{\text{lampe}}} = \frac{60}{12} = 5\text{ A}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">2. Série $N_s$</span>
+                <div class="math-expr">$$N_s \ge \frac{V_{\text{lampe}}}{V_{pm}} = \frac{12}{0{,}517} \approx 23{,}21 \implies N_s = 24\text{ cellules en série}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">3. Parallèle $N_p$</span>
+                <div class="math-expr result-highlight">$$N_p \ge \frac{I_{\text{lampe}}}{I_{pm}} = \frac{5}{4{,}91} \approx 1{,}02 \implies N_p = 2\text{ branches en parallèle}$$</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">4. &amp; 5. Configuration $24\text{S}2\text{P}$, grandeurs MPP et vérification</h4>
+              <span class="step-tag">48 cellules</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">4a–b. Structure</span>
+                <div class="math-expr">$$N_{\text{total}} = N_s \times N_p = 24 \times 2 = 48\text{ cellules} \quad (\text{configuration } \mathbf{24S2P})$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">4c. Tension $V_{pm}$</span>
+                <div class="math-expr">$$V_{pm,\text{panneau}} = N_s \times V_{pm} = 24 \times 0{,}517 = 12{,}41\text{ V}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">4d. Courant $I_{pm}$</span>
+                <div class="math-expr">$$I_{pm,\text{panneau}} = N_p \times I_{pm} = 2 \times 4{,}91 = 9{,}82\text{ A}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">4e. Puissance $P_{\max}$</span>
+                <div class="math-expr">$$P_{\max,\text{panneau}} = 12{,}408 \times 9{,}82 \approx 121{,}85\text{ W}$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">5. Vérification</span>
+                <div class="math-expr result-highlight">$$12{,}41\text{ V} \ge 12\text{ V} \quad;\quad 9{,}82\text{ A} \ge 5\text{ A} \quad;\quad 121{,}85\text{ W} \ge 60\text{ W}$$</div>
+              </div>
+            </div>
+            <p class="source-note">Écart d'arrondi : $24 \times 0{,}517 = 12{,}408\text{ V}$ (arrondi à $12{,}41\text{ V}$). Via $48 \times P_{pm} = 48 \times 2{,}541 = 121{,}97\text{ W}$, léger écart de $0{,}12\text{ W}$ dû aux arrondis de $V_{pm}$ et $I_{pm}$.</p>
+          </article>
+
+          <article class="proof-step is-pv">
+            <div class="step-head">
+              <h4 class="step-title">6. à 8. Surface, rendement global et écart avec le rendement cellule</h4>
+              <span class="step-tag">Bilan STC</span>
+            </div>
+            <div class="math-flow">
+              <div class="math-row">
+                <span class="math-stage">6. Surface totale</span>
+                <div class="math-expr">$$S_{\text{cellule}} = 0{,}125 \times 0{,}125 = 0{,}015625\text{ m}^2 \implies S_{\text{totale}} = 48 \times 0{,}015625 = 0{,}75\text{ m}^2$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage">7. Incidente &amp; $\eta$</span>
+                <div class="math-expr">$$P_{\text{inc}} = 1000 \times 0{,}75 = 750\text{ W} \implies \eta_{\text{panneau}} = \frac{121{,}85}{750} \approx 0{,}1625 = 16{,}25\%$$</div>
+              </div>
+              <div class="math-row">
+                <span class="math-stage is-result">8. Écart annoncé</span>
+                <div class="math-expr result-highlight">$$\eta_{\text{panneau}} \approx 16{,}25\% \quad\text{vs}\quad \eta_{\text{cellule}} = 17{,}0\text{–}17{,}2\% \quad(\Delta \approx -0{,}75\text{ à }-0{,}95\text{ pt})$$</div>
+              </div>
+            </div>
+            <p class="source-note">Cause source : cellules pseudo-carrées à coins coupés (surface active réelle $&lt; 156{,}25\text{ cm}^2$) et arrondis du tableau ($P_{pm}, V_{pm}, I_{pm}$). Avec $121{,}97\text{ W}$, $\eta_{\text{panneau}} \approx 16{,}26\%$.</p>
+          </article>
+        </div>
+
+        <!-- SVG 6 INTERACTIF -->
+        <div class="viz-card-wrapper">
+          <div class="viz-card">
+            <div class="viz-head">
+              <h4 class="viz-title">SVG 6 · Architecture $24\text{S}2\text{P}$ (48 cellules)</h4>
+              <span class="viz-status" id="diag-dot-6">SVG #6</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-ex2-3" viewBox="0 0 640 370" role="img" aria-label="Schéma interactif de l'architecture 24S2P de 48 cellules Solarfun alimentant l'ampoule 12V 60W"></svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-ns3">Cellules en série $N_s$ (10 → 30)</label>
+                  <input type="range" id="slider-ns3" min="10" max="30" step="1" value="24" oninput="syncNs3FromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-ns3">$N_s$</label>
+                  <input type="number" id="input-ns3" min="10" max="30" step="1" value="24" oninput="syncNs3FromNumber(this.value)">
+                </div>
+              </div>
+              <div class="control-row">
+                <div>
+                  <label class="control-label" for="slider-np3">Branches en parallèle $N_p$ (1 → 4)</label>
+                  <input type="range" id="slider-np3" min="1" max="4" step="1" value="2" oninput="syncNp3FromSlider(this.value)">
+                </div>
+                <div>
+                  <label class="control-label" for="input-np3">$N_p$</label>
+                  <input type="number" id="input-np3" min="1" max="4" step="1" value="2" oninput="syncNp3FromNumber(this.value)">
+                </div>
+              </div>
+              <div class="preset-row" id="presets-ex2-3">
+                <button type="button" class="preset-btn is-active" data-ns="24" data-np="2" onclick="setArchPreset(24, 2)">Solution source : 24S2P (48 cell.)</button>
+                <button type="button" class="preset-btn" data-ns="24" data-np="1" onclick="setArchPreset(24, 1)">Sous-dimensionné : 24S1P</button>
+                <button type="button" class="preset-btn" data-ns="20" data-np="2" onclick="setArchPreset(20, 2)">Tension insuffisante : 20S2P</button>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Config / Total</span>
+                <span class="readout-v" id="out-arch-cfg">24S2P · 48</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">$V_{pm}$ (cible $\ge 12\text{ V}$)</span>
+                <span class="readout-v" id="out-arch-v">12,41 V</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">$I_{pm}$ (cible $\ge 5\text{ A}$)</span>
+                <span class="readout-v" id="out-arch-i">9,82 A</span>
+              </div>
+              <div class="readout-tile is-accent">
+                <span class="readout-k">$P_{\max}$ / $\eta$</span>
+                <span class="readout-v" id="out-arch-p">121,85 W · 16,25 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RÉSUMÉ & FORMULAIRE DE POCHE
+    ========================================================= -->
+    <section class="ex-section" id="formulaire" data-nav-target="formulaire">
+      <div class="ex-header">
+        <div>
+          <p class="ex-kicker">Synthèse stricte des sources</p>
+          <h3 class="ex-title">Résumé &amp; Formulaire de poche</h3>
+        </div>
+        <div class="ex-data-strip">
+          <span class="data-pill">TD 1 (Éolien) + TD 2 (Photovoltaïque)</span>
+        </div>
+      </div>
+
+      <div class="formulaire-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Éolien (TD 1) · Grandeur</th>
+                <th>Équation</th>
+                <th>Unités</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Loi logarithmique du vent</td>
+                <td>$V_2 = V_1 \dfrac{\ln(h_2/z_0)}{\ln(h_1/z_0)}$</td>
+                <td>$V$ : m/s ; $h, z_0$ : m</td>
+              </tr>
+              <tr>
+                <td>Puissance cinétique disponible</td>
+                <td>$P_c = \frac{1}{2}\rho S V^3 = \frac{1}{2}\rho \pi R^2 V^3$</td>
+                <td>$P_c$ : W ; $\rho$ : kg/m³ ; $S$ : m²</td>
+              </tr>
+              <tr>
+                <td>Débit massique</td>
+                <td>$\dot{m} = \rho S V$</td>
+                <td>$\dot{m}$ : kg/s</td>
+              </tr>
+              <tr>
+                <td>Force axiale &amp; puissance rotor</td>
+                <td>$F = \rho S V(V_1 - V_2)$ ; $P = \rho S V^2(V_1 - V_2)$</td>
+                <td>$F$ : N ; $P$ : W</td>
+              </tr>
+              <tr>
+                <td>Vitesse au rotor (Betz)</td>
+                <td>$V = \dfrac{V_1 + V_2}{2}$ ; optimum $V_2 = \dfrac{V_1}{3}$</td>
+                <td>$V, V_1, V_2$ : m/s</td>
+              </tr>
+              <tr>
+                <td>Puissance &amp; $C_{p,\max}$ (Betz)</td>
+                <td>$P_{\max} = \frac{8}{27}\rho S V_1^3$ ; $C_{p,\max} = \frac{16}{27} \approx 59{,}3\%$</td>
+                <td>$C_p$ : sans dimension</td>
+              </tr>
+              <tr>
+                <td>Rayon du rotor</td>
+                <td>$R = \sqrt{\dfrac{2 P_m}{\rho \pi V^3 C_p}}$</td>
+                <td>$R$ : m ; $P_m$ : W</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Photovoltaïque (TD 2) · Grandeur</th>
+                <th>Équation</th>
+                <th>Unités</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Puissance électrique</td>
+                <td>$P = U \times I$ ; $P_{\max} = U_{MPP} \times I_{MPP}$</td>
+                <td>$P$ : W ; $U$ : V ; $I$ : A</td>
+              </tr>
+              <tr>
+                <td>Facteur de forme ($FF$)</td>
+                <td>$P_{\max} = FF \times V_{co} \times I_{cc}$</td>
+                <td>$FF$ : sans dimension</td>
+              </tr>
+              <tr>
+                <td>Puissance solaire incidente</td>
+                <td>$P_{\text{inc}} = G \times S$</td>
+                <td>$G$ : W/m² ; $S$ : m² ; $P_{\text{inc}}$ : W</td>
+              </tr>
+              <tr>
+                <td>Rendement énergétique</td>
+                <td>$\eta = \dfrac{P}{P_{\text{inc}}}$ (ou $\dfrac{P_{\max}}{P_{\text{inc}}}$)</td>
+                <td>$\eta$ : sans dim. ou %</td>
+              </tr>
+              <tr>
+                <td>Association série–parallèle</td>
+                <td>$V_{\text{panneau}} = N_s \times V_{\text{cell}}$ ; $I_{\text{panneau}} = N_p \times I_{\text{cell}}$</td>
+                <td>$N_s, N_p \in \mathbb{N}^*$</td>
+              </tr>
+              <tr>
+                <td>Dimensionnement $N_s, N_p$</td>
+                <td>$N_s \ge \dfrac{V_{\text{charge}}}{V_{pm}}$ ; $N_p \ge \dfrac{I_{\text{charge}}}{I_{pm}}$ ; $N_{\text{total}} = N_s N_p$</td>
+                <td>$I_{\text{charge}} = P_{\text{charge}}/V_{\text{charge}}$</td>
+              </tr>
+              <tr>
+                <td>Effet thermique ($25 \to 50\,^\circ\text{C}$)</td>
+                <td>$T \uparrow \implies I_{cc} \uparrow$ légère, $U_{co} \downarrow$ et $P_{\max} \downarrow$ nettes</td>
+                <td>$T$ : °C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    const appState = {
+      theme: 'light',
+      h2: 35,
+      betzRatio: 1 / 3,
+      pm3: 750,
+      v3: 13.8,
+      cp3: 0.20,
+      u1: 10.0,
+      compare25: true,
+      assocFocus: '1c',
+      ns3: 24,
+      np3: 2
+    };
+
+    function createSvgEl(tag, attrs, textContent) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        for (const key of Object.keys(attrs)) {
+          el.setAttribute(key, String(attrs[key]));
+        }
+      }
+      if (textContent !== undefined) {
+        el.textContent = textContent;
+      }
+      return el;
+    }
+
+    function clearEl(el) {
+      while (el.firstChild) {
+        el.removeChild(el.firstChild);
+      }
+    }
+
+    function fmt(val, decimals) {
+      return Number(val).toFixed(decimals).replace('.', ',');
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors outside host
+        }
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      const label = document.getElementById('theme-toggle-label');
+      if (label) {
+        label.textContent = appState.theme === 'dark' ? `Mode Jour` : `Mode Nuit`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      persistState();
+    }
+
+    /* =========================================================
+       SVG 1 : TD 1 EX 1 — V(h) & P_c(h)
+    ========================================================= */
+    function calcV2(h) {
+      return 5 * Math.log(h / 0.03) / Math.log(7 / 0.03);
+    }
+
+    function calcPcKw(h) {
+      const v = calcV2(h);
+      return (0.5 * 1.12 * Math.PI * 25 * Math.pow(v, 3)) / 1000;
+    }
+
+    function renderSvg1() {
+      const svg = document.getElementById('svg-ex1-1');
+      if (!svg) return;
+      clearEl(svg);
+
+      const hCur = appState.h2;
+      const vCur = calcV2(hCur);
+      const pCur = calcPcKw(hCur);
+      const p10 = calcPcKw(10);
+
+      const x0 = 60;
+      const x1 = 610;
+      const w = x1 - x0;
+
+      // Top plot : V(h) [5 .. 8.2 m/s] -> y in [28 .. 152]
+      const yT0 = 28;
+      const yT1 = 152;
+      // Bottom plot : P(h) [0 .. 24 kW] -> y in [196 .. 322]
+      const yB0 = 196;
+      const yB1 = 322;
+
+      function mapX(h) { return x0 + ((h - 10) / 140) * w; }
+      function mapYT(v) { return yT1 - ((v - 4.8) / (8.2 - 4.8)) * (yT1 - yT0); }
+      function mapYB(p) { return yB1 - (p / 24) * (yB1 - yB0); }
+
+      // Titles
+      svg.appendChild(createSvgEl('text', { x: x0, y: 18, class: 'svg-title' }, `Vitesse V₂(h₂) [m/s]`));
+      svg.appendChild(createSvgEl('text', { x: x0, y: 186, class: 'svg-title' }, `Puissance cinétique disponible Pc(h₂) [kW]`));
+
+      // Gridlines Top
+      [5, 6, 7, 8].forEach(function(vTick) {
+        const yy = mapYT(vTick);
+        svg.appendChild(createSvgEl('line', { x1: x0, y1: yy, x2: x1, y2: yy, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: x0 - 8, y: yy + 4, 'text-anchor': 'end', class: 'svg-label' }, fmt(vTick, 0)));
+      });
+
+      // Gridlines Bottom
+      [0, 6, 12, 18, 24].forEach(function(pTick) {
+        const yy = mapYB(pTick);
+        svg.appendChild(createSvgEl('line', { x1: x0, y1: yy, x2: x1, y2: yy, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: x0 - 8, y: yy + 4, 'text-anchor': 'end', class: 'svg-label' }, fmt(pTick, 0)));
+      });
+
+      // Vertical h ticks
+      [10, 35, 60, 80, 100, 120, 150].forEach(function(hTick) {
+        const xx = mapX(hTick);
+        svg.appendChild(createSvgEl('line', { x1: xx, y1: yT0, x2: xx, y2: yT1, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('line', { x1: xx, y1: yB0, x2: xx, y2: yB1, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: xx, y: yB1 + 18, 'text-anchor': 'middle', class: 'svg-label' }, `${hTick} m`));
+      });
+
+      // Axes
+      svg.appendChild(createSvgEl('line', { x1: x0, y1: yT1, x2: x1, y2: yT1, class: 'svg-axis' }));
+      svg.appendChild(createSvgEl('line', { x1: x0, y1: yB1, x2: x1, y2: yB1, class: 'svg-axis' }));
+
+      // Curves & area
+      let pathV = '';
+      let pathP = '';
+      let areaP = `M ${mapX(10)} ${yB1} `;
+      for (let h = 10; h <= 150; h += 2) {
+        const xx = mapX(h);
+        const yv = mapYT(calcV2(h));
+        const yp = mapYB(calcPcKw(h));
+        pathV += (h === 10 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yv.toFixed(1)} `;
+        pathP += (h === 10 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yp.toFixed(1)} `;
+        areaP += `L ${xx.toFixed(1)} ${yp.toFixed(1)} `;
+      }
+      areaP += `L ${mapX(150)} ${yB1} Z`;
+
+      svg.appendChild(createSvgEl('path', { d: areaP, class: 'svg-area-pistache' }));
+      svg.appendChild(createSvgEl('path', { d: pathV, class: 'svg-curve-wind' }));
+      svg.appendChild(createSvgEl('path', { d: pathP, class: 'svg-curve-pistache' }));
+
+      // Source anchor points
+      const sourcePts = [
+        [10, 5.33, 6.67], [35, 6.47, 11.96], [40, 6.60, 12.64],
+        [80, 7.23, 16.71], [120, 7.61, 19.62], [140, 7.75, 20.52], [150, 7.81, 21.03]
+      ];
+      sourcePts.forEach(function(pt) {
+        svg.appendChild(createSvgEl('circle', { cx: mapX(pt[0]), cy: mapYT(pt[1]), r: 3, class: 'svg-dot-wind' }));
+        svg.appendChild(createSvgEl('circle', { cx: mapX(pt[0]), cy: mapYB(pt[2]), r: 3, class: 'svg-dot-pistache' }));
+      });
+
+      // Active crosshair
+      const xCur = mapX(hCur);
+      const yTCur = mapYT(vCur);
+      const yBCur = mapYB(pCur);
+      svg.appendChild(createSvgEl('line', { x1: xCur, y1: yT0, x2: xCur, y2: yB1, class: 'svg-ref-line' }));
+      svg.appendChild(createSvgEl('circle', { cx: xCur, cy: yTCur, r: 5.5, class: 'svg-dot-amber' }));
+      svg.appendChild(createSvgEl('circle', { cx: xCur, cy: yBCur, r: 5.5, class: 'svg-dot-amber' }));
+
+      const anchor = hCur > 115 ? 'end' : 'start';
+      const dx = hCur > 115 ? -10 : 10;
+      svg.appendChild(createSvgEl('text', { x: xCur + dx, y: yTCur - 8, 'text-anchor': anchor, class: 'svg-title' }, `${fmt(vCur, 2)} m/s`));
+      svg.appendChild(createSvgEl('text', { x: xCur + dx, y: yBCur - 8, 'text-anchor': anchor, class: 'svg-title' }, `${fmt(pCur, 2)} kW`));
+
+      // Update DOM readouts
+      const elH = document.getElementById('out-h2');
+      const elV = document.getElementById('out-v2');
+      const elP = document.getElementById('out-pc');
+      const elR = document.getElementById('out-ratio10');
+      if (elH) elH.textContent = `${hCur} m`;
+      if (elV) elV.textContent = `${fmt(vCur, 2)} m/s`;
+      if (elP) elP.textContent = `${fmt(pCur, 2)} kW`;
+      if (elR) elR.textContent = `×${fmt(pCur / p10, 2)}`;
+
+      const p1Row = document.getElementById('presets-ex1-1');
+      if (p1Row) {
+        p1Row.querySelectorAll('.preset-btn').forEach(function(btn) {
+          btn.classList.toggle('is-active', Number(btn.getAttribute('data-val')) === hCur);
+        });
+      }
+    }
+
+    function syncH2FromSlider(val) {
+      const n = Math.min(150, Math.max(10, Number(val)));
+      appState.h2 = n;
+      const numEl = document.getElementById('input-h2');
+      if (numEl) numEl.value = n;
+      renderSvg1();
+      persistState();
+    }
+
+    function syncH2FromNumber(val) {
+      const n = Math.min(150, Math.max(10, Number(val) || 10));
+      appState.h2 = n;
+      const slEl = document.getElementById('slider-h2');
+      if (slEl) slEl.value = n;
+      renderSvg1();
+      persistState();
+    }
+
+    function setH2Preset(val) {
+      appState.h2 = val;
+      const slEl = document.getElementById('slider-h2');
+      const numEl = document.getElementById('input-h2');
+      if (slEl) slEl.value = val;
+      if (numEl) numEl.value = val;
+      renderSvg1();
+      persistState();
+    }
+
+    /* =========================================================
+       SVG 2 : TD 1 EX 2 — Tube de courant & Courbe Cp(V2/V1)
+    ========================================================= */
+    function calcCp(r) {
+      return 0.5 * Math.pow(1 + r, 2) * (1 - r);
+    }
+
+    function renderSvg2() {
+      const svg = document.getElementById('svg-ex1-2');
+      if (!svg) return;
+      clearEl(svg);
+
+      const r = appState.betzRatio;
+      const vRotor = 0.5 * (1 + r);
+      const cp = calcCp(r);
+      const cpMax = 16 / 27;
+
+      // Left Zone : Tube de courant (x: 16..276, y: 30..320)
+      const cx = 148;
+      const cy = 175;
+      svg.appendChild(createSvgEl('text', { x: 20, y: 22, class: 'svg-title' }, `Tube de courant (V = (V₁+V₂)/2)`));
+
+      // Expansion tube geometry based on continuity S1*V1 = S*V = S2*V2
+      const halfRotor = 54;
+      const halfIn = halfRotor * Math.sqrt(vRotor);
+      const halfOut = Math.min(115, halfRotor * Math.sqrt(vRotor / Math.max(0.18, r)));
+
+      const tubePath = `M 28 ${cy - halfIn} Q ${cx - 45} ${cy - halfIn} ${cx} ${cy - halfRotor} Q ${cx + 55} ${cy - halfOut} 274 ${cy - halfOut} L 274 ${cy + halfOut} Q ${cx + 55} ${cy + halfOut} ${cx} ${cy + halfRotor} Q ${cx - 45} ${cy + halfIn} 28 ${cy + halfIn} Z`;
+      svg.appendChild(createSvgEl('path', { d: tubePath, class: 'svg-area-wind' }));
+
+      const topEdge = `M 28 ${cy - halfIn} Q ${cx - 45} ${cy - halfIn} ${cx} ${cy - halfRotor} Q ${cx + 55} ${cy - halfOut} 274 ${cy - halfOut}`;
+      const botEdge = `M 28 ${cy + halfIn} Q ${cx - 45} ${cy + halfIn} ${cx} ${cy + halfRotor} Q ${cx + 55} ${cy + halfOut} 274 ${cy + halfOut}`;
+      svg.appendChild(createSvgEl('path', { d: topEdge, class: 'svg-curve-wind' }));
+      svg.appendChild(createSvgEl('path', { d: botEdge, class: 'svg-curve-wind' }));
+      svg.appendChild(createSvgEl('line', { x1: 28, y1: cy, x2: 274, y2: cy, class: 'svg-grid' }));
+
+      // Rotor disc & tower
+      svg.appendChild(createSvgEl('line', { x1: cx, y1: cy, x2: cx, y2: 315, class: 'svg-axis' }));
+      svg.appendChild(createSvgEl('rect', { x: cx - 4, y: cy - halfRotor, width: 8, height: halfRotor * 2, rx: 4, fill: 'var(--primary)' }));
+      svg.appendChild(createSvgEl('circle', { cx: cx, cy: cy, r: 6, class: 'svg-dot-amber' }));
+
+      // Velocity arrows V1, V, V2
+      const lenV1 = 50;
+      const lenV = 50 * vRotor;
+      const lenV2 = 50 * r;
+      svg.appendChild(createSvgEl('line', { x1: 30, y1: cy - 12, x2: 30 + lenV1, y2: cy - 12, class: 'svg-curve-wind' }));
+      svg.appendChild(createSvgEl('text', { x: 30, y: cy - 20, class: 'svg-label' }, `V₁`));
+
+      svg.appendChild(createSvgEl('line', { x1: cx - lenV / 2, y1: cy + halfRotor + 22, x2: cx + lenV / 2, y2: cy + halfRotor + 22, class: 'svg-curve-pistache' }));
+      svg.appendChild(createSvgEl('text', { x: cx, y: cy + halfRotor + 36, 'text-anchor': 'middle', class: 'svg-label' }, `V = ${fmt(vRotor, 2)}·V₁`));
+
+      svg.appendChild(createSvgEl('line', { x1: 220, y1: cy - 12, x2: 220 + lenV2, y2: cy - 12, class: 'svg-curve-amber' }));
+      svg.appendChild(createSvgEl('text', { x: 220, y: cy - 20, class: 'svg-label' }, `V₂ = ${fmt(r, 2)}·V₁`));
+
+      // Right Zone : Courbe Cp(r) (x: 330..615, y: 45..305)
+      const rx0 = 335;
+      const rx1 = 612;
+      const ry0 = 48;
+      const ry1 = 305;
+      function mapRX(val) { return rx0 + val * (rx1 - rx0); }
+      function mapRY(c) { return ry1 - (c / 0.70) * (ry1 - ry0); }
+
+      svg.appendChild(createSvgEl('text', { x: rx0, y: 22, class: 'svg-title' }, `Courbe Cp en fonction de V₂ / V₁`));
+
+      [0, 0.2, 0.4, 0.593].forEach(function(ct) {
+        const yy = mapRY(ct);
+        svg.appendChild(createSvgEl('line', { x1: rx0, y1: yy, x2: rx1, y2: yy, class: ct === 0.593 ? 'svg-ref-line' : 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: rx0 - 6, y: yy + 4, 'text-anchor': 'end', class: 'svg-label' }, `${fmt(ct * 100, ct === 0.593 ? 1 : 0)}%`));
+      });
+
+      [0, 0.333, 0.5, 1.0].forEach(function(xt) {
+        const xx = mapRX(xt);
+        svg.appendChild(createSvgEl('line', { x1: xx, y1: ry0, x2: xx, y2: ry1, class: xt === 0.333 ? 'svg-ref-line' : 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: xx, y: ry1 + 18, 'text-anchor': 'middle', class: 'svg-label' }, xt === 0.333 ? `1/3` : fmt(xt, 1)));
+      });
+
+      svg.appendChild(createSvgEl('line', { x1: rx0, y1: ry1, x2: rx1, y2: ry1, class: 'svg-axis' }));
+      svg.appendChild(createSvgEl('line', { x1: rx0, y1: ry0, x2: rx0, y2: ry1, class: 'svg-axis' }));
+
+      let cpPath = '';
+      let cpArea = `M ${rx0} ${ry1} `;
+      for (let i = 0; i <= 100; i++) {
+        const rr = i / 100;
+        const xx = mapRX(rr);
+        const yy = mapRY(calcCp(rr));
+        cpPath += (i === 0 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yy.toFixed(1)} `;
+        cpArea += `L ${xx.toFixed(1)} ${yy.toFixed(1)} `;
+      }
+      cpArea += `L ${rx1} ${ry1} Z`;
+
+      svg.appendChild(createSvgEl('path', { d: cpArea, class: 'svg-area-pistache' }));
+      svg.appendChild(createSvgEl('path', { d: cpPath, class: 'svg-curve-pistache' }));
+
+      // Betz peak marker
+      const bx = mapRX(1 / 3);
+      const by = mapRY(cpMax);
+      svg.appendChild(createSvgEl('circle', { cx: bx, cy: by, r: 4.5, class: 'svg-dot-pistache' }));
+      svg.appendChild(createSvgEl('text', { x: bx + 8, y: by - 8, class: 'svg-label' }, `Betz 16/27 (59,3%)`));
+
+      // Active point
+      const ax = mapRX(r);
+      const ay = mapRY(cp);
+      svg.appendChild(createSvgEl('circle', { cx: ax, cy: ay, r: 6, class: 'svg-dot-amber' }));
+      svg.appendChild(createSvgEl('text', { x: ax, y: Math.max(ry0 + 14, ay - 12), 'text-anchor': r > 0.7 ? 'end' : 'start', class: 'svg-title' }, `${fmt(cp * 100, 1)}%`));
+
+      // DOM readouts
+      const elR = document.getElementById('out-betz-r');
+      const elV = document.getElementById('out-betz-v');
+      const elC = document.getElementById('out-betz-cp');
+      const elF = document.getElementById('out-betz-frac');
+      if (elR) elR.textContent = fmt(r, 3);
+      if (elV) elV.textContent = fmt(vRotor, 3);
+      if (elC) elC.textContent = `${fmt(cp * 100, 1)} %`;
+      if (elF) elF.textContent = `${fmt((cp / cpMax) * 100, 1)} %`;
+
+      const p2Row = document.getElementById('presets-ex1-2');
+      if (p2Row) {
+        p2Row.querySelectorAll('.preset-btn').forEach(function(btn) {
+          const target = Number(btn.getAttribute('data-val'));
+          btn.classList.toggle('is-active', Math.abs(target - r) < 0.004);
+        });
+      }
+    }
+
+    function syncBetzFromSlider(val) {
+      const n = Math.min(1, Math.max(0.05, Number(val)));
+      appState.betzRatio = n;
+      const numEl = document.getElementById('input-betz');
+      if (numEl) numEl.value = n.toFixed(3);
+      renderSvg2();
+      persistState();
+    }
+
+    function syncBetzFromNumber(val) {
+      const n = Math.min(1, Math.max(0.05, Number(val) || 0.333));
+      appState.betzRatio = n;
+      const slEl = document.getElementById('slider-betz');
+      if (slEl) slEl.value = n;
+      renderSvg2();
+      persistState();
+    }
+
+    function setBetzPreset(val) {
+      appState.betzRatio = val;
+      const slEl = document.getElementById('slider-betz');
+      const numEl = document.getElementById('input-betz');
+      if (slEl) slEl.value = val;
+      if (numEl) numEl.value = val.toFixed(3);
+      renderSvg2();
+      persistState();
+    }
+
+    /* =========================================================
+       SVG 3 : TD 1 EX 3 — Calcul interactif de R (repère 27,5 m)
+    ========================================================= */
+    function calcRadius(pmKw, v, cp) {
+      return Math.sqrt((2 * pmKw * 1000) / (1.2 * Math.PI * Math.pow(v, 3) * cp));
+    }
+
+    function renderSvg3() {
+      const svg = document.getElementById('svg-ex1-3');
+      if (!svg) return;
+      clearEl(svg);
+
+      const pm = appState.pm3;
+      const v = appState.v3;
+      const cp = appState.cp3;
+      const rCalc = calcRadius(pm, v, cp);
+      const sCalc = Math.PI * rCalc * rCalc;
+      const pcKw = pm / cp;
+
+      // Left Zone : Rotor comparison circle (cx=145, cy=175)
+      const cx = 145;
+      const cy = 172;
+      const scale = 2.6; // 1 m -> 2.6 px
+      const rRefPx = 27.51 * scale;
+      const rCurPx = Math.min(125, Math.max(8, rCalc * scale));
+
+      svg.appendChild(createSvgEl('text', { x: 20, y: 22, class: 'svg-title' }, `Disque balayé vs repère 27,5 m`));
+
+      // Tower & nacelle
+      svg.appendChild(createSvgEl('line', { x1: cx, y1: cy, x2: cx, y2: 318, class: 'svg-axis' }));
+      // Reference circle 27.5 m
+      svg.appendChild(createSvgEl('circle', { cx: cx, cy: cy, r: rRefPx, class: 'svg-ref-line' }));
+      // Active swept circle
+      svg.appendChild(createSvgEl('circle', { cx: cx, cy: cy, r: rCurPx, class: 'svg-area-pistache' }));
+      svg.appendChild(createSvgEl('circle', { cx: cx, cy: cy, r: rCurPx, class: 'svg-curve-pistache' }));
+
+      // 3 blades
+      [0, 120, 240].forEach(function(deg) {
+        const rad = (deg - 90) * Math.PI / 180;
+        svg.appendChild(createSvgEl('line', {
+          x1: cx, y1: cy,
+          x2: cx + rCurPx * Math.cos(rad),
+          y2: cy + rCurPx * Math.sin(rad),
+          class: 'svg-curve-wind'
+        }));
+      });
+      svg.appendChild(createSvgEl('circle', { cx: cx, cy: cy, r: 5, class: 'svg-dot-amber' }));
+
+      // Radius annotation
+      svg.appendChild(createSvgEl('line', { x1: cx, y1: cy, x2: cx + rCurPx, y2: cy, class: 'svg-curve-amber' }));
+      svg.appendChild(createSvgEl('text', { x: cx, y: 315, 'text-anchor': 'middle', class: 'svg-title' }, `R = ${fmt(rCalc, 2)} m (repère 27,5 m)`));
+
+      // Right Zone : Curve R(V) for V in [5..20]
+      const rx0 = 335;
+      const rx1 = 615;
+      const ry0 = 45;
+      const ry1 = 298;
+      function mapX(vv) { return rx0 + ((vv - 5) / 15) * (rx1 - rx0); }
+      function mapY(rr) { return ry1 - (Math.min(120, rr) / 120) * (ry1 - ry0); }
+
+      svg.appendChild(createSvgEl('text', { x: rx0, y: 22, class: 'svg-title' }, `Sensibilité R(V) pour Pm=${pm} kW, Cp=${fmt(cp, 2)}`));
+
+      [0, 27.5, 60, 90, 120].forEach(function(rt) {
+        const yy = mapY(rt);
+        svg.appendChild(createSvgEl('line', { x1: rx0, y1: yy, x2: rx1, y2: yy, class: rt === 27.5 ? 'svg-ref-line' : 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: rx0 - 6, y: yy + 4, 'text-anchor': 'end', class: 'svg-label' }, `${fmt(rt, rt === 27.5 ? 1 : 0)}m`));
+      });
+
+      [5, 10, 13.8, 15, 20].forEach(function(vt) {
+        const xx = mapX(vt);
+        svg.appendChild(createSvgEl('line', { x1: xx, y1: ry0, x2: xx, y2: ry1, class: vt === 13.8 ? 'svg-ref-line' : 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: xx, y: ry1 + 18, 'text-anchor': 'middle', class: 'svg-label' }, `${fmt(vt, vt === 13.8 ? 1 : 0)}`));
+      });
+
+      svg.appendChild(createSvgEl('line', { x1: rx0, y1: ry1, x2: rx1, y2: ry1, class: 'svg-axis' }));
+      svg.appendChild(createSvgEl('line', { x1: rx0, y1: ry0, x2: rx0, y2: ry1, class: 'svg-axis' }));
+
+      let rPath = '';
+      for (let vv = 5; vv <= 20; vv += 0.25) {
+        const xx = mapX(vv);
+        const yy = mapY(calcRadius(pm, vv, cp));
+        rPath += (vv === 5 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yy.toFixed(1)} `;
+      }
+      svg.appendChild(createSvgEl('path', { d: rPath, class: 'svg-curve-wind' }));
+
+      // Benchmark dot (13.8 m/s, 27.51 m)
+      svg.appendChild(createSvgEl('circle', { cx: mapX(13.8), cy: mapY(27.51), r: 4.5, class: 'svg-dot-pistache' }));
+      // Active dot
+      const ax = mapX(v);
+      const ay = mapY(rCalc);
+      svg.appendChild(createSvgEl('circle', { cx: ax, cy: ay, r: 6, class: 'svg-dot-amber' }));
+      svg.appendChild(createSvgEl('text', { x: ax + (v > 15 ? -10 : 10), y: Math.max(ry0 + 14, ay - 10), 'text-anchor': v > 15 ? 'end' : 'start', class: 'svg-title' }, `${fmt(rCalc, 2)} m`));
+
+      const elR = document.getElementById('out-r3');
+      const elS = document.getElementById('out-s3');
+      const elPc = document.getElementById('out-pc3');
+      if (elR) elR.textContent = `${fmt(rCalc, 2)} m`;
+      if (elS) elS.textContent = `${Math.round(sCalc)} m²`;
+      if (elPc) elPc.textContent = `${Math.round(pcKw)} kW`;
+
+      const p3Row = document.getElementById('presets-ex1-3');
+      if (p3Row) {
+        p3Row.querySelectorAll('.preset-btn').forEach(function(btn) {
+          const match = Math.abs(Number(btn.getAttribute('data-pm')) - pm) < 1 &&
+                        Math.abs(Number(btn.getAttribute('data-v')) - v) < 0.05 &&
+                        Math.abs(Number(btn.getAttribute('data-cp')) - cp) < 0.005;
+          btn.classList.toggle('is-active', match);
+        });
+      }
+    }
+
+    function syncPmFromSlider(val) {
+      const n = Math.min(1500, Math.max(100, Number(val)));
+      appState.pm3 = n;
+      const el = document.getElementById('input-pm');
+      if (el) el.value = n;
+      renderSvg3();
+      persistState();
+    }
+    function syncPmFromNumber(val) {
+      const n = Math.min(1500, Math.max(100, Number(val) || 100));
+      appState.pm3 = n;
+      const el = document.getElementById('slider-pm');
+      if (el) el.value = n;
+      renderSvg3();
+      persistState();
+    }
+    function syncV3FromSlider(val) {
+      const n = Math.min(20, Math.max(5, Number(val)));
+      appState.v3 = n;
+      const el = document.getElementById('input-v3');
+      if (el) el.value = n;
+      renderSvg3();
+      persistState();
+    }
+    function syncV3FromNumber(val) {
+      const n = Math.min(20, Math.max(5, Number(val) || 5));
+      appState.v3 = n;
+      const el = document.getElementById('slider-v3');
+      if (el) el.value = n;
+      renderSvg3();
+      persistState();
+    }
+    function syncCp3FromSlider(val) {
+      const n = Math.min(0.59, Math.max(0.10, Number(val)));
+      appState.cp3 = n;
+      const el = document.getElementById('input-cp3');
+      if (el) el.value = n;
+      renderSvg3();
+      persistState();
+    }
+    function syncCp3FromNumber(val) {
+      const n = Math.min(0.59, Math.max(0.10, Number(val) || 0.10));
+      appState.cp3 = n;
+      const el = document.getElementById('slider-cp3');
+      if (el) el.value = n;
+      renderSvg3();
+      persistState();
+    }
+    function setR3Preset(pm, v, cp) {
+      appState.pm3 = pm;
+      appState.v3 = v;
+      appState.cp3 = cp;
+      const sPm = document.getElementById('slider-pm');
+      const iPm = document.getElementById('input-pm');
+      const sV = document.getElementById('slider-v3');
+      const iV = document.getElementById('input-v3');
+      const sC = document.getElementById('slider-cp3');
+      const iC = document.getElementById('input-cp3');
+      if (sPm) sPm.value = pm;
+      if (iPm) iPm.value = pm;
+      if (sV) sV.value = v;
+      if (iV) iV.value = v;
+      if (sC) sC.value = cp;
+      if (iC) iC.value = cp;
+      renderSvg3();
+      persistState();
+    }
+
+    /* =========================================================
+       SVG 4 : TD 2 EX 1 — I=f(U) à 50 °C + comparatif 25 °C
+    ========================================================= */
+    // Interpolation monotone passant strictement par les points source à 50 °C :
+    // A(0, 2.50), (10, 2.28), C(14.4, 2.26), B(18.4, 0)
+    function interpI50(u) {
+      if (u <= 0) return 2.50;
+      if (u <= 10) return 2.50 - 0.22 * (u / 10);
+      if (u <= 14.4) return 2.28 - 0.02 * ((u - 10) / 4.4);
+      if (u <= 18.4) {
+        const t = (u - 14.4) / 4.0;
+        return 2.26 * (1 - Math.pow(t, 2.2));
+      }
+      return 0;
+    }
+
+    // Courbe comparative à 25 °C passant par (0, 2.45), MPP(16.3, 36/16.3 ≈ 2.2086), (20.3, 0)
+    function interpI25(u) {
+      if (u <= 0) return 2.45;
+      if (u <= 16.3) return 2.45 - (2.45 - 2.2086) * Math.pow(u / 16.3, 1.3);
+      if (u <= 20.3) {
+        const t = (u - 16.3) / 4.0;
+        return 2.2086 * (1 - Math.pow(t, 2.2));
+      }
+      return 0;
+    }
+
+    function renderSvg4() {
+      const svg = document.getElementById('svg-ex2-1');
+      if (!svg) return;
+      clearEl(svg);
+
+      const uCur = appState.u1;
+      const iCur = interpI50(uCur);
+      const pCur = uCur * iCur;
+      const etaCur = (pCur / 185) * 100;
+
+      const x0 = 58;
+      const x1 = 605;
+      const y0 = 36;
+      const y1 = 300;
+      function mapX(u) { return x0 + (u / 22) * (x1 - x0); }
+      function mapY(i) { return y1 - (i / 2.8) * (y1 - y0); }
+
+      svg.appendChild(createSvgEl('text', { x: x0, y: 20, class: 'svg-title' }, `Caractéristique I = f(U) à G = 1000 W/m², S = 0,185 m²`));
+
+      [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(function(it) {
+        const yy = mapY(it);
+        svg.appendChild(createSvgEl('line', { x1: x0, y1: yy, x2: x1, y2: yy, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: x0 - 8, y: yy + 4, 'text-anchor': 'end', class: 'svg-label' }, `${fmt(it, 1)} A`));
+      });
+
+      [0, 5, 10, 14.4, 18.4, 20.3].forEach(function(ut) {
+        const xx = mapX(ut);
+        svg.appendChild(createSvgEl('line', { x1: xx, y1: y0, x2: xx, y2: y1, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: xx, y: y1 + 18, 'text-anchor': 'middle', class: 'svg-label' }, `${fmt(ut, ut % 1 === 0 ? 0 : 1)}V`));
+      });
+
+      svg.appendChild(createSvgEl('line', { x1: x0, y1: y1, x2: x1, y2: y1, class: 'svg-axis' }));
+      svg.appendChild(createSvgEl('line', { x1: x0, y1: y0, x2: x0, y2: y1, class: 'svg-axis' }));
+
+      // Power rectangle U * I
+      if (uCur > 0 && iCur > 0) {
+        svg.appendChild(createSvgEl('rect', {
+          x: x0,
+          y: mapY(iCur),
+          width: mapX(uCur) - x0,
+          height: y1 - mapY(iCur),
+          class: 'svg-area-pistache'
+        }));
+      }
+
+      // 25 °C comparison curve
+      if (appState.compare25) {
+        let p25 = '';
+        for (let u = 0; u <= 20.3; u += 0.2) {
+          const xx = mapX(u);
+          const yy = mapY(interpI25(u));
+          p25 += (u === 0 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yy.toFixed(1)} `;
+        }
+        p25 += `L ${mapX(20.3).toFixed(1)} ${mapY(0).toFixed(1)}`;
+        svg.appendChild(createSvgEl('path', { d: p25, class: 'svg-curve-wind' }));
+        svg.appendChild(createSvgEl('circle', { cx: mapX(16.3), cy: mapY(2.2086), r: 4.5, class: 'svg-dot-wind' }));
+        svg.appendChild(createSvgEl('text', { x: mapX(16.3) + 8, y: mapY(2.2086) - 6, class: 'svg-label' }, `25 °C (MPP 36 W)`));
+      }
+
+      // 50 °C curve
+      let p50 = '';
+      for (let u = 0; u <= 18.4; u += 0.2) {
+        const xx = mapX(u);
+        const yy = mapY(interpI50(u));
+        p50 += (u === 0 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yy.toFixed(1)} `;
+      }
+      p50 += `L ${mapX(18.4).toFixed(1)} ${mapY(0).toFixed(1)}`;
+      svg.appendChild(createSvgEl('path', { d: p50, class: 'svg-curve-amber' }));
+
+      // Points A, B, C, Charge 10V
+      const keyPts = [
+        { u: 0, i: 2.50, lbl: 'A (0; 2,50)', dx: 8, dy: -8 },
+        { u: 10, i: 2.28, lbl: '(10V; 2,28A)', dx: -10, dy: -10 },
+        { u: 14.4, i: 2.26, lbl: 'C MPP (14,4; 2,26)', dx: -6, dy: 18 },
+        { u: 18.4, i: 0, lbl: 'B (18,4; 0)', dx: -8, dy: -10 }
+      ];
+      keyPts.forEach(function(pt) {
+        svg.appendChild(createSvgEl('circle', { cx: mapX(pt.u), cy: mapY(pt.i), r: 4.5, class: 'svg-dot-amber' }));
+        svg.appendChild(createSvgEl('text', { x: mapX(pt.u) + pt.dx, y: mapY(pt.i) + pt.dy, class: 'svg-label' }, pt.lbl));
+      });
+
+      // Active cursor
+      svg.appendChild(createSvgEl('circle', { cx: mapX(uCur), cy: mapY(iCur), r: 6.5, class: 'svg-dot-pistache' }));
+
+      const elU = document.getElementById('out-u1');
+      const elI = document.getElementById('out-i1');
+      const elP = document.getElementById('out-p1');
+      const elE = document.getElementById('out-eta1');
+      if (elU) elU.textContent = `${fmt(uCur, 1)} V`;
+      if (elI) elI.textContent = `${fmt(iCur, 2)} A`;
+      if (elP) elP.textContent = `${fmt(pCur, 1)} W`;
+      if (elE) elE.textContent = `${fmt(etaCur, 2)} %`;
+
+      const p4Row = document.getElementById('presets-ex2-1');
+      if (p4Row) {
+        p4Row.querySelectorAll('.preset-btn[data-val]').forEach(function(btn) {
+          btn.classList.toggle('is-active', Math.abs(Number(btn.getAttribute('data-val')) - uCur) < 0.05);
+        });
+      }
+    }
+
+    function syncU1FromSlider(val) {
+      const n = Math.min(18.4, Math.max(0, Number(val)));
+      appState.u1 = n;
+      const el = document.getElementById('input-u1');
+      if (el) el.value = n.toFixed(1);
+      renderSvg4();
+      persistState();
+    }
+    function syncU1FromNumber(val) {
+      const n = Math.min(18.4, Math.max(0, Number(val) || 0));
+      appState.u1 = n;
+      const el = document.getElementById('slider-u1');
+      if (el) el.value = n;
+      renderSvg4();
+      persistState();
+    }
+    function setU1Preset(u) {
+      appState.u1 = u;
+      const sl = document.getElementById('slider-u1');
+      const nm = document.getElementById('input-u1');
+      if (sl) sl.value = u;
+      if (nm) nm.value = u.toFixed(1);
+      renderSvg4();
+      persistState();
+    }
+    function toggleCompare25() {
+      appState.compare25 = !appState.compare25;
+      const btn = document.getElementById('btn-cmp-25');
+      if (btn) {
+        btn.textContent = appState.compare25 ? `Comparatif 25 °C : ON` : `Comparatif 25 °C : OFF`;
+        btn.classList.toggle('is-active', appState.compare25);
+      }
+      renderSvg4();
+      persistState();
+    }
+
+    /* =========================================================
+       SVG 5 : TD 2 EX 2 — I=f(U) (1c, 2S, 2P) + Schéma 2P x 10S
+    ========================================================= */
+    function cellCurveI(u, ns, np) {
+      const vco = 2 * ns;
+      const vpm = 1.6 * ns;
+      const icc = 1 * np;
+      const ipm = 0.975 * np;
+      if (u <= 0) return icc;
+      if (u <= vpm) return icc - (icc - ipm) * (u / vpm);
+      if (u <= vco) return ipm * (1 - Math.pow((u - vpm) / (vco - vpm), 2.1));
+      return 0;
+    }
+
+    function renderSvg5() {
+      const svg = document.getElementById('svg-ex2-2');
+      if (!svg) return;
+      clearEl(svg);
+
+      const focus = appState.assocFocus;
+
+      // Left Zone : I=f(U) (x: 46..300, y: 40..235)
+      const x0 = 46;
+      const x1 = 300;
+      const y0 = 40;
+      const y1 = 235;
+      function mapX(u) { return x0 + (u / 4.4) * (x1 - x0); }
+      function mapY(i) { return y1 - (i / 2.3) * (y1 - y0); }
+
+      svg.appendChild(createSvgEl('text', { x: x0, y: 20, class: 'svg-title' }, `Caractéristiques I = f(U)`));
+
+      [0, 1, 2].forEach(function(it) {
+        const yy = mapY(it);
+        svg.appendChild(createSvgEl('line', { x1: x0, y1: yy, x2: x1, y2: yy, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: x0 - 6, y: yy + 4, 'text-anchor': 'end', class: 'svg-label' }, `${it}A`));
+      });
+      [0, 1.6, 2, 3.2, 4].forEach(function(ut) {
+        const xx = mapX(ut);
+        svg.appendChild(createSvgEl('line', { x1: xx, y1: y0, x2: xx, y2: y1, class: 'svg-grid' }));
+        svg.appendChild(createSvgEl('text', { x: xx, y: y1 + 16, 'text-anchor': 'middle', class: 'svg-label' }, `${fmt(ut, ut % 1 === 0 ? 0 : 1)}V`));
+      });
+
+      svg.appendChild(createSvgEl('line', { x1: x0, y1: y1, x2: x1, y2: y1, class: 'svg-axis' }));
+      svg.appendChild(createSvgEl('line', { x1: x0, y1: y0, x2: x0, y2: y1, class: 'svg-axis' }));
+
+      const curves = [
+        { id: '1c', ns: 1, np: 1, cls: 'svg-curve-pistache', dot: 'svg-dot-pistache', lbl: `1 cell.` },
+        { id: '2s', ns: 2, np: 1, cls: 'svg-curve-wind', dot: 'svg-dot-wind', lbl: `2 Série` },
+        { id: '2p', ns: 1, np: 2, cls: 'svg-curve-amber', dot: 'svg-dot-amber', lbl: `2 Parallèle` }
+      ];
+
+      curves.forEach(function(c) {
+        const isHi = focus === 'all' || focus === c.id;
+        let d = '';
+        const vMax = 2 * c.ns;
+        for (let u = 0; u <= vMax; u += 0.05) {
+          const xx = mapX(u);
+          const yy = mapY(cellCurveI(u, c.ns, c.np));
+          d += (u === 0 ? 'M ' : 'L ') + `${xx.toFixed(1)} ${yy.toFixed(1)} `;
+        }
+        d += `L ${mapX(vMax).toFixed(1)} ${mapY(0).toFixed(1)}`;
+        svg.appendChild(createSvgEl('path', { d: d, class: isHi ? c.cls : 'svg-curve-context' }));
+        if (isHi) {
+          svg.appendChild(createSvgEl('circle', { cx: mapX(1.6 * c.ns), cy: mapY(0.975 * c.np), r: 4.5, class: c.dot }));
+          svg.appendChild(createSvgEl('text', { x: mapX(1.6 * c.ns) + 6, y: mapY(0.975 * c.np) - 6, class: 'svg-label' }, c.lbl));
+        }
+      });
+
+      // Right + Bottom Zone : Schéma du panneau 2P x 10S (2 strings de 10 cellules)
+      svg.appendChild(createSvgEl('text', { x: 340, y: 20, class: 'svg-title' }, `Schéma panneau 2P × 10S (20 cellules)`));
+      const sx = 348;
+      const syTop = 64;
+      const syBot = 148;
+      const stepX = 25;
+
+      // Busbars (+ and -)
+      svg.appendChild(createSvgEl('line', { x1: sx - 14, y1: syTop, x2: sx - 14, y2: syBot, class: 'svg-curve-pistache' }));
+      svg.appendChild(createSvgEl('line', { x1: sx + 10 * stepX + 6, y1: syTop, x2: sx + 10 * stepX + 6, y2: syBot, class: 'svg-curve-pistache' }));
+      svg.appendChild(createSvgEl('text', { x: sx - 14, y: syTop - 16, 'text-anchor': 'middle', class: 'svg-title' }, `−`));
+      svg.appendChild(createSvgEl('text', { x: sx + 10 * stepX + 6, y: syTop - 16, 'text-anchor': 'middle', class: 'svg-title' }, `+`));
+
+      [syTop, syBot].forEach(function(yy, idx) {
+        svg.appendChild(createSvgEl('line', { x1: sx - 14, y1: yy, x2: sx + 10 * stepX + 6, y2: yy, class: 'svg-axis' }));
+        svg.appendChild(createSvgEl('text', { x: sx, y: yy - 18, class: 'svg-label' }, `String ${idx + 1} : 10 cellules en série (10 × 2 V = 20 V ; 1 A)`));
+        for (let k = 0; k < 10; k++) {
+          svg.appendChild(createSvgEl('rect', {
+            x: sx + k * stepX,
+            y: yy - 10,
+            width: 19,
+            height: 20,
+            rx: 3,
+            fill: idx === 0 ? 'var(--primary-container)' : 'var(--secondary-container)',
+            stroke: idx === 0 ? 'var(--primary)' : 'var(--secondary)',
+            'stroke-width': 1.4
+          }));
+          svg.appendChild(createSvgEl('text', {
+            x: sx + k * stepX + 9.5,
+            y: yy + 3.5,
+            'text-anchor': 'middle',
+            class: 'svg-label'
+          }, `${k + 1}`));
+        }
+      });
+
+      // Summary box inside SVG bottom
+      svg.appendChild(createSvgEl('rect', {
+        x: 46, y: 274, width: 568, height: 84, rx: 10,
+        fill: 'var(--primary-container)', stroke: 'var(--primary)', 'stroke-width': 1.4
+      }));
+      svg.appendChild(createSvgEl('text', { x: 64, y: 300, class: 'svg-title' }, `Bilan panneau 2P × 10S (STC : G = 1000 W/m²)`));
+      svg.appendChild(createSvgEl('text', { x: 64, y: 322, class: 'svg-label' }, `Icc = 2 × 1 = 2 A  |  Vco = 10 × 2 = 20 V  |  Pmax = 0,78 × 20 × 2 = 31,2 W`));
+      svg.appendChild(createSvgEl('text', { x: 64, y: 342, class: 'svg-label' }, `Surface S = 20 × 49×10⁻⁴ = 0,098 m²  |  Pinc = 98 W  |  Rendement η = 31,2 / 98 = 31,84 %`));
+
+      // Update buttons & readouts
+      const mapBtn = { '1c': 'btn-assoc-1', '2s': 'btn-assoc-2s', '2p': 'btn-assoc-2p', 'all': 'btn-assoc-all' };
+      Object.keys(mapBtn).forEach(function(k) {
+        const b = document.getElementById(mapBtn[k]);
+        if (b) b.classList.toggle('is-active', focus === k);
+      });
+
+      const info = {
+        '1c': { name: `1 cellule`, icc: `1,00 A`, vco: `2,00 V` },
+        '2s': { name: `2 en série`, icc: `1,00 A`, vco: `4,00 V` },
+        '2p': { name: `2 en parallèle`, icc: `2,00 A`, vco: `2,00 V` },
+        'all': { name: `2P × 10S`, icc: `2,00 A`, vco: `20,0 V` }
+      }[focus];
+
+      const elN = document.getElementById('out-assoc-name');
+      const elI = document.getElementById('out-assoc-icc');
+      const elV = document.getElementById('out-assoc-vco');
+      if (elN) elN.textContent = info.name;
+      if (elI) elI.textContent = info.icc;
+      if (elV) elV.textContent = info.vco;
+    }
+
+    function setAssocFocus(mode) {
+      appState.assocFocus = mode;
+      renderSvg5();
+      persistState();
+    }
+
+    /* =========================================================
+       SVG 6 : TD 2 EX 3 — Architecture 24S2P (48 cellules)
+    ========================================================= */
+    function renderSvg6() {
+      const svg = document.getElementById('svg-ex2-3');
+      if (!svg) return;
+      clearEl(svg);
+
+      const ns = appState.ns3;
+      const np = appState.np3;
+      const total = ns * np;
+      const vpmExact = ns * 0.517;
+      const ipm = np * 4.91;
+      const pmax = vpmExact * ipm;
+      const sTot = total * 0.015625;
+      const eta = (pmax / (1000 * sTot)) * 100;
+
+      const okV = vpmExact >= 12;
+      const okI = ipm >= 5;
+      const okP = pmax >= 60;
+      const allOk = okV && okI && okP;
+
+      svg.appendChild(createSvgEl('text', { x: 20, y: 22, class: 'svg-title' }, `Architecture ${ns}S${np}P (${total} cellules Solarfun 125×125 mm) → Lampe 12 V / 60 W`));
+
+      // Draw Np parallel branches of Ns cells (compact cell grid)
+      const startX = 36;
+      const endX = 468;
+      const busLeft = 24;
+      const busRight = 482;
+      const topY = 58;
+      const rowStep = np <= 2 ? 78 : np === 3 ? 62 : 48;
+
+      svg.appendChild(createSvgEl('line', { x1: busLeft, y1: topY, x2: busLeft, y2: topY + (np - 1) * rowStep, class: 'svg-curve-pistache' }));
+      svg.appendChild(createSvgEl('line', { x1: busRight, y1: topY, x2: busRight, y2: topY + (np - 1) * rowStep, class: 'svg-curve-pistache' }));
+
+      const cellGap = (endX - startX) / ns;
+      const cellW = Math.max(8, cellGap - 2.5);
+      const cellH = np <= 2 ? 26 : 20;
+
+      for (let b = 0; b < np; b++) {
+        const yy = topY + b * rowStep;
+        svg.appendChild(createSvgEl('line', { x1: busLeft, y1: yy, x2: busRight, y2: yy, class: 'svg-axis' }));
+        svg.appendChild(createSvgEl('text', { x: startX, y: yy - cellH / 2 - 5, class: 'svg-label' }, `Branche ${b + 1} : ${ns}S (${fmt(vpmExact, 2)} V ; 4,91 A)`));
+
+        for (let c = 0; c < ns; c++) {
+          svg.appendChild(createSvgEl('rect', {
+            x: startX + c * cellGap,
+            y: yy - cellH / 2,
+            width: cellW,
+            height: cellH,
+            rx: 2,
+            fill: 'var(--primary-container)',
+            stroke: 'var(--primary)',
+            'stroke-width': 1
+          }));
+        }
+      }
+
+      // Connection to 12V / 60W lamp on right
+      const loadX = 560;
+      const loadY = 128;
+      svg.appendChild(createSvgEl('line', { x1: busRight, y1: topY, x2: loadX, y2: topY, class: 'svg-curve-amber' }));
+      svg.appendChild(createSvgEl('line', { x1: loadX, y1: topY, x2: loadX, y2: loadY - 28, class: 'svg-curve-amber' }));
+      svg.appendChild(createSvgEl('line', { x1: busLeft, y1: topY + (np - 1) * rowStep, x2: busLeft, y2: 248, class: 'svg-curve-wind' }));
+      svg.appendChild(createSvgEl('line', { x1: busLeft, y1: 248, x2: loadX, y2: 248, class: 'svg-curve-wind' }));
+      svg.appendChild(createSvgEl('line', { x1: loadX, y1: 248, x2: loadX, y2: loadY + 28, class: 'svg-curve-wind' }));
+
+      svg.appendChild(createSvgEl('circle', {
+        cx: loadX, cy: loadY, r: 28,
+        fill: allOk ? 'var(--tertiary-container)' : 'var(--surface-container)',
+        stroke: allOk ? 'var(--tertiary)' : 'var(--outline)',
+        'stroke-width': 2.5
+      }));
+      svg.appendChild(createSvgEl('text', { x: loadX, y: loadY - 2, 'text-anchor': 'middle', class: 'svg-title' }, `60 W`));
+      svg.appendChild(createSvgEl('text', { x: loadX, y: loadY + 13, 'text-anchor': 'middle', class: 'svg-label' }, `12 V · 5 A`));
+
+      // Verification banner at bottom
+      svg.appendChild(createSvgEl('rect', {
+        x: 24, y: 274, width: 592, height: 78, rx: 10,
+        fill: allOk ? 'var(--primary-container)' : 'var(--tertiary-container)',
+        stroke: allOk ? 'var(--primary)' : 'var(--tertiary)',
+        'stroke-width': 1.5
+      }));
+      svg.appendChild(createSvgEl('text', { x: 42, y: 298, class: 'svg-title' }, allOk ? `Alimentation conforme (cahier des charges respecté)` : `Alimentation insuffisante pour l'ampoule 12 V / 60 W`));
+      svg.appendChild(createSvgEl('text', { x: 42, y: 318, class: 'svg-label' }, `Vpm = ${fmt(vpmExact, 2)} V (${okV ? 'OK ≥ 12 V' : 'Insuff. < 12 V'})  |  Ipm = ${fmt(ipm, 2)} A (${okI ? 'OK ≥ 5 A' : 'Insuff. < 5 A'})  |  Pmax = ${fmt(pmax, 2)} W (${okP ? 'OK ≥ 60 W' : 'Insuff. < 60 W'})`));
+      svg.appendChild(createSvgEl('text', { x: 42, y: 338, class: 'svg-label' }, `Surface S = ${fmt(sTot, 3)} m²  |  Pinc = ${Math.round(1000 * sTot)} W  |  Rendement η = ${fmt(eta, 2)} %`));
+
+      const elCfg = document.getElementById('out-arch-cfg');
+      const elV = document.getElementById('out-arch-v');
+      const elI = document.getElementById('out-arch-i');
+      const elP = document.getElementById('out-arch-p');
+      if (elCfg) elCfg.textContent = `${ns}S${np}P · ${total}`;
+      if (elV) elV.textContent = `${fmt(vpmExact, 2)} V`;
+      if (elI) elI.textContent = `${fmt(ipm, 2)} A`;
+      if (elP) elP.textContent = `${fmt(pmax, 2)} W · ${fmt(eta, 2)} %`;
+
+      const p6Row = document.getElementById('presets-ex2-3');
+      if (p6Row) {
+        p6Row.querySelectorAll('.preset-btn').forEach(function(btn) {
+          const match = Number(btn.getAttribute('data-ns')) === ns && Number(btn.getAttribute('data-np')) === np;
+          btn.classList.toggle('is-active', match);
+        });
+      }
+    }
+
+    function syncNs3FromSlider(val) {
+      const n = Math.min(30, Math.max(10, Number(val)));
+      appState.ns3 = n;
+      const el = document.getElementById('input-ns3');
+      if (el) el.value = n;
+      renderSvg6();
+      persistState();
+    }
+    function syncNs3FromNumber(val) {
+      const n = Math.min(30, Math.max(10, Number(val) || 10));
+      appState.ns3 = n;
+      const el = document.getElementById('slider-ns3');
+      if (el) el.value = n;
+      renderSvg6();
+      persistState();
+    }
+    function syncNp3FromSlider(val) {
+      const n = Math.min(4, Math.max(1, Number(val)));
+      appState.np3 = n;
+      const el = document.getElementById('input-np3');
+      if (el) el.value = n;
+      renderSvg6();
+      persistState();
+    }
+    function syncNp3FromNumber(val) {
+      const n = Math.min(4, Math.max(1, Number(val) || 1));
+      appState.np3 = n;
+      const el = document.getElementById('slider-np3');
+      if (el) el.value = n;
+      renderSvg6();
+      persistState();
+    }
+    function setArchPreset(ns, np) {
+      appState.ns3 = ns;
+      appState.np3 = np;
+      const sNs = document.getElementById('slider-ns3');
+      const iNs = document.getElementById('input-ns3');
+      const sNp = document.getElementById('slider-np3');
+      const iNp = document.getElementById('input-np3');
+      if (sNs) sNs.value = ns;
+      if (iNs) iNs.value = ns;
+      if (sNp) sNp.value = np;
+      if (iNp) iNp.value = np;
+      renderSvg6();
+      persistState();
+    }
+
+    /* =========================================================
+       AUTO-DIAGNOSTIC 6/6 SVG OK & BARRE DE PROGRESSION
+    ========================================================= */
+    function runSvgDiagnostic() {
+      const ids = ['svg-ex1-1', 'svg-ex1-2', 'svg-ex1-3', 'svg-ex2-1', 'svg-ex2-2', 'svg-ex2-3'];
+      let okCount = 0;
+      ids.forEach(function(id, idx) {
+        const el = document.getElementById(id);
+        const dot = document.getElementById(`diag-dot-${idx + 1}`);
+        const valid = Boolean(el && el.childElementCount > 0 && el.getAttribute('viewBox'));
+        if (valid) okCount += 1;
+        if (dot) dot.textContent = valid ? `SVG #${idx + 1} · OK` : `SVG #${idx + 1} · ERR`;
+      });
+      const badge = document.getElementById('svg-diag-badge');
+      if (badge) {
+        badge.textContent = `${okCount}/6 SVG OK`;
+        badge.classList.toggle('is-error', okCount !== 6);
+      }
+    }
+
+    function updateProgressBar() {
+      const fill = document.getElementById('progress-fill');
+      if (!fill) return;
+      const docEl = document.documentElement;
+      const maxScroll = docEl.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      fill.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    function setupScrollSpy() {
+      const sections = document.querySelectorAll('[data-nav-target]');
+      const links = document.querySelectorAll('.nav-link');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const target = entry.target.getAttribute('data-nav-target');
+            links.forEach(function(link) {
+              link.classList.toggle('is-active', link.getAttribute('href') === `#${target}`);
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+      sections.forEach(function(sec) { observer.observe(sec); });
+    }
+
+    function renderAllSvgs() {
+      renderSvg1();
+      renderSvg2();
+      renderSvg3();
+      renderSvg4();
+      renderSvg5();
+      renderSvg6();
+      runSvgDiagnostic();
+    }
+
+    function restoreControlsFromState() {
+      applyTheme(appState.theme);
+      setH2Preset(appState.h2);
+      setBetzPreset(appState.betzRatio);
+      setR3Preset(appState.pm3, appState.v3, appState.cp3);
+      setU1Preset(appState.u1);
+      const cmpBtn = document.getElementById('btn-cmp-25');
+      if (cmpBtn) {
+        cmpBtn.textContent = appState.compare25 ? `Comparatif 25 °C : ON` : `Comparatif 25 °C : OFF`;
+        cmpBtn.classList.toggle('is-active', appState.compare25);
+      }
+      setArchPreset(appState.ns3, appState.np3);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            Object.assign(appState, saved);
+          }
+        } catch (err) {
+          // Ignore host read failure
+        }
+      }
+
+      restoreControlsFromState();
+      renderAllSvgs();
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      window.addEventListener('scroll', updateProgressBar, { passive: true });
+      updateProgressBar();
+      setupScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
